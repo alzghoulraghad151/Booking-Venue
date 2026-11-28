@@ -6,11 +6,11 @@
 @section('content')
     <h1>Edit Package</h1>
 
-    <form class="admin-edit-form owner-editor" method="POST" action="{{ route('owner.packages.update', ['id' => $package->id]) }}">
+    <form class="admin-edit-form owner-editor package-editor package-editor--edit" method="POST" action="{{ route('owner.packages.update', ['id' => $package->id]) }}">
         @csrf
         @method('PATCH')
 
-        <div>
+        <div class="package-name-field">
             <label for="name">Package Name</label>
             <input id="name" name="name" type="text" maxlength="255"
                    value="{{ old('name', $package->name) }}" required>
@@ -20,11 +20,6 @@
             <label for="price">Price (JOD)</label>
             <input id="price" name="price" type="number" min="0.01" step="0.01"
                    value="{{ old('price', $package->price) }}" required>
-        </div>
-
-        <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description', $package->description) }}</textarea>
         </div>
 
         <div>
@@ -45,54 +40,51 @@
                    value="{{ old('max_guests', $package->max_guests) }}" required>
         </div>
 
-        <fieldset aria-describedby="space_ids_hint">
-            <legend>Eligible Spaces</legend>
+        <div class="package-form-wide">
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="2">{{ old('description', $package->description) }}</textarea>
+        </div>
 
-            @forelse ($spaces as $space)
-                <div>
-                    <label>
-                        <input type="checkbox" name="space_ids[]" value="{{ $space->id }}"
-                               @checked(in_array($space->id, (array) old('space_ids', $errors->any() ? [] : $selectedSpaceIds)))>
-                        {{ $space->name }}
-                    </label>
+        @include('owner.packages._eligible-spaces', ['checkedSpaces' => (array) old('space_ids', $errors->any() ? [] : $selectedSpaceIds)])
+
+        <div class="package-form-wide">
+            @php
+                $checkedEventTypes = (array) old('event_type_ids', $errors->any() ? [] : $selectedEventTypeIds);
+                $checkedEventTypeNames = $eventTypes->whereIn('id', $checkedEventTypes)->pluck('name')->join(', ');
+            @endphp
+            <span id="package-event-type-label" class="package-dropdown-label">Event Types</span>
+            <details class="package-dropdown" data-selection-dropdown>
+                <summary aria-labelledby="package-event-type-label package-event-type-selection">
+                    <span id="package-event-type-selection" data-selection-summary>{{ $checkedEventTypeNames !== '' ? $checkedEventTypeNames : 'Select event types' }}</span>
+                </summary>
+                <div class="package-dropdown-options" role="group" aria-labelledby="package-event-type-label">
+                    @forelse ($eventTypes as $eventType)
+                        <label class="package-choice">
+                            <input type="checkbox" name="event_type_ids[]" value="{{ $eventType->id }}"
+                                   @checked(in_array($eventType->id, $checkedEventTypes))>
+                            <span>{{ $eventType->name }}</span>
+                        </label>
+                    @empty
+                        <p class="package-field-hint">No event types available.</p>
+                    @endforelse
                 </div>
-            @empty
-                <p>No spaces available. Add a space first.</p>
-            @endforelse
-
-            <p id="space_ids_hint">
-                Select at least one eligible space to make this package bookable.
-            </p>
-
-            @error('space_ids')
-                <p role="alert">{{ $message }}</p>
-            @enderror
-        </fieldset>
-
-        <div>
-            <label for="event_type_ids">Event Types</label>
-            <select id="event_type_ids" name="event_type_ids[]" multiple>
-                @foreach ($eventTypes as $eventType)
-                    <option value="{{ $eventType->id }}"
-                            @selected(in_array($eventType->id, (array) old('event_type_ids', $errors->any() ? [] : $selectedEventTypeIds)))>
-                        {{ $eventType->name }}
-                    </option>
-                @endforeach
-            </select>
+            </details>
         </div>
 
         <fieldset>
             <legend>Included Services</legend>
 
             @foreach ($services as $service)
-                <div>
-                    <label for="service_{{ $service->id }}">Service name</label>
-                    <input id="service_{{ $service->id }}" type="text"
-                           name="services[{{ $service->id }}][name]"
-                           value="{{ old('services.' . $service->id . '.name', $service->name) }}"
-                           maxlength="255">
+                <div class="package-service-row">
+                    <div>
+                        <label for="service_{{ $service->id }}">Service name</label>
+                        <input id="service_{{ $service->id }}" type="text"
+                               name="services[{{ $service->id }}][name]"
+                               value="{{ old('services.' . $service->id . '.name', $service->name) }}"
+                               maxlength="255">
+                    </div>
 
-                    <label>
+                    <label class="package-choice">
                         <input type="checkbox"
                                name="services[{{ $service->id }}][remove]"
                                value="1"
