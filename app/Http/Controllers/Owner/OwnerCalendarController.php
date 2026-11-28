@@ -43,7 +43,7 @@ class OwnerCalendarController extends Controller
             ->whereHas('booking', fn ($query) => $query->whereIn('venue_id', clone $venues))
             ->where('start_at', '<', $end->utc())
             ->where('end_at', '>', $start->utc())
-            ->with(['booking', 'space'])
+            ->with(['booking.customer:id,name', 'space.venue:id,name'])
             ->orderBy('start_at')
             ->orderBy('id')
             ->get();
@@ -74,8 +74,10 @@ class OwnerCalendarController extends Controller
         }
         unset($day);
 
+        $bookingCounts = $details->pluck('booking')->unique('id')->countBy('status');
+
         return view('owner.calendar', compact(
-            'anchor', 'today', 'mode', 'start', 'end', 'previous', 'spaceId', 'spaces', 'days',
+            'anchor', 'today', 'mode', 'start', 'end', 'previous', 'spaceId', 'spaces', 'days', 'bookingCounts',
         ));
     }
 
