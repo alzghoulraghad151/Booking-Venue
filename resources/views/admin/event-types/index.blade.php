@@ -26,8 +26,8 @@
 
     <section class="dashboard-panel" aria-label="Manage event types">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Event types table">
-            <table class="dashboard-table cv-table-balanced" data-table-kind="admin-event-types-index">
-            <colgroup><col><col style="width: 128px"></colgroup>
+            <table class="dashboard-table cv-admin-list-table cv-admin-list-table--simple" data-table-kind="admin-event-types-index">
+                <colgroup><col><col class="cv-admin-actions-col cv-admin-actions-col--two"></colgroup>
                 <thead>
                     <tr>
                         <th scope="col">Name</th>
