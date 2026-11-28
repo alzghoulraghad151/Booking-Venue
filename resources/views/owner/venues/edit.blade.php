@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Edit Venue')
+@section('title', __('Edit Venue'))
 @section('hide-layout-heading', '1')
 
 @push('styles')

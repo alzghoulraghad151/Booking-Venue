@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Event Types')
+@section('title', __('Event Types'))
 
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Event Types" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
+    <x-admin.list-heading title="{{ __('Event Types') }}" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
 
     @if (session('status'))
         <p role="status">{{ session('status') }}</p>
@@ -16,11 +16,11 @@
     @enderror
 
     <form action="{{ route('admin.event-types.index') }}" method="GET">
-        <label for="event-type-search">Search by name</label>
+        <label for="event-type-search">{{ __('Search by name') }}</label>
         <input id="event-type-search" name="search" value="{{ $search }}" maxlength="100">
-        <button class="admin-button admin-button--outline" type="submit">Search</button>
+        <button class="admin-button admin-button--outline" type="submit">{{ __('Search') }}</button>
         @if ($search !== '')
-            <a class="admin-button admin-button--text" href="{{ route('admin.event-types.index') }}">Clear</a>
+            <a class="admin-button admin-button--text" href="{{ route('admin.event-types.index') }}">{{ __('Clear') }}</a>
         @endif
     </form>
 
@@ -29,8 +29,8 @@
             <table class="dashboard-table">
                 <thead>
                     <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col" class="admin-table-actions">Actions</th>
+                        <th scope="col">{{ __('Name') }}</th>
+                        <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -39,7 +39,7 @@
                             <th scope="row">{{ $eventType->name }}</th>
                             <td class="admin-table-actions">
                                 <div class="admin-table-action-group">
-                                    <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.event-types.edit', $eventType) }}" aria-label="Edit {{ $eventType->name }}" title="Edit">
+                                    <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.event-types.edit', $eventType) }}" aria-label="Edit {{ $eventType->name }}" title="{{ __('Edit') }}">
                                         <x-admin.table-action-icon name="edit" />
                                     </a>
                                     <form action="{{ route('admin.event-types.destroy', $eventType) }}" method="POST"
@@ -48,7 +48,7 @@
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="admin-button admin-table-icon admin-table-icon--danger"
-                                                aria-label="Delete {{ $eventType->name }}" title="Delete">
+                                                aria-label="Delete {{ $eventType->name }}" title="{{ __('Delete') }}">
                                             <x-admin.table-action-icon name="delete" />
                                         </button>
                                     </form>

@@ -3,7 +3,7 @@
 @section('title', "Forgot password")
 
 @section('auth-form')
-        <h1>Forgot password</h1>
+        <h1>{{ __('Forgot password') }}</h1>
         <p>Enter your email to request a password reset link.</p>
 
         @if (session('status'))
@@ -14,7 +14,7 @@
             @csrf
 
             <div>
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email"
                        value="{{ old('email') }}" autocomplete="email"
                        maxlength="255" required>
@@ -29,7 +29,7 @@
             </button>
         </form>
 
-        <a href="{{ route('login') }}">Back to sign in</a>
+        <a href="{{ route('login') }}">{{ __('Back to sign in') }}</a>
 @endsection
 
 @push('scripts')

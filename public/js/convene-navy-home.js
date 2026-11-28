@@ -15,7 +15,7 @@
     };
     const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)');
     const isCalm = () => html.classList.contains('nv-calm') || (reduceQuery.matches && !html.classList.contains('nv-motion'));
-    let lang = 'en';
+    const lang = html.lang;
     const T = (en, ar) => (lang === 'ar' ? ar : en);
 
     /* ---------------- header ---------------- */
@@ -235,42 +235,8 @@
         onScroll();
     });
 
-    /* ---------------- language ---------------- */
-    const langBtn = $('#nvh-lang');
-    const enHtml = new Map();
-    $$('[data-en]', root).forEach((el) => enHtml.set(el, el.getAttribute('data-en')));
-    const enPh = new Map();
-    $$('[data-ph-ar]', root).forEach((el) => enPh.set(el, el.placeholder));
-    const original = { lang: html.lang, dir: html.dir };
-
-    function applyLang(next, first) {
-        lang = next;
-        const ar = lang === 'ar';
-        html.lang = ar ? 'ar' : (original.lang || 'en');
-        html.dir = ar ? 'rtl' : (original.dir || 'ltr');
-        $$('[data-en]', root).forEach((el) => {
-            const value = ar ? el.getAttribute('data-ar') : enHtml.get(el);
-            if (value === null) return;
-            if (el.tagName === 'OPTION') el.textContent = value; else el.innerHTML = value;
-        });
-        $$('[data-ph-ar]', root).forEach((el) => { el.placeholder = ar ? el.dataset.phAr : enPh.get(el); });
-        const langField = $('#landing-lang');
-        if (langField) langField.value = ar ? 'ar' : 'en';
-        langBtn.textContent = ar ? 'EN' : 'ع';
-        langBtn.setAttribute('lang', ar ? 'en' : 'ar');
-        langBtn.setAttribute('aria-label', ar ? 'Switch to English' : 'التبديل إلى العربية');
-        setHero(hi, true);
-        paintShow(si);
-        if (!first) { curTip = ''; updateTip(true); }
-    }
-    langBtn.addEventListener('click', () => {
-        const next = lang === 'ar' ? 'en' : 'ar';
-        store.set('convene-lang', next);
-        applyLang(next);
-    });
-
-    /* ---------------- init ---------------- */
-    applyLang(store.get('convene-lang') === 'ar' ? 'ar' : 'en', true);
+    setHero(hi, true);
+    paintShow(si);
     restartHero();
     onScroll();
     updateTip(true);

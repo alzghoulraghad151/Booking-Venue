@@ -1,13 +1,13 @@
 @extends('layouts.owner')
 
-@section('title', 'My profile')
+@section('title', __('My profile'))
 @section('hide-layout-heading', '1')
 
 @section('content')
     <div class="admin-record dar-admin-profile">
         <header class="dar-admin-profile-heading">
-            <p>Venue partner account</p>
-            <h1>My profile</h1>
+            <p>{{ __('Venue partner account') }}</p>
+            <h1>{{ __('My profile') }}</h1>
         </header>
 
         @if (session('success'))
@@ -19,7 +19,7 @@
             @method('PATCH')
 
             <div class="dar-profile-field">
-                <label for="profile-name">Full name</label>
+                <label for="profile-name">{{ __('Full name') }}</label>
                 <input id="profile-name" name="name" autocomplete="name" value="{{ old('name', $user->name) }}"
                        required maxlength="255" @error('name') aria-invalid="true" aria-describedby="profile-name-error" @enderror>
                 @error('name')
@@ -28,7 +28,7 @@
             </div>
 
             <div class="dar-profile-field">
-                <label for="profile-email">Email address</label>
+                <label for="profile-email">{{ __('Email address') }}</label>
                 <input id="profile-email" name="email" type="email" autocomplete="email" value="{{ old('email', $user->email) }}"
                        required maxlength="255" @error('email') aria-invalid="true" aria-describedby="profile-email-error" @enderror>
                 @error('email')
@@ -37,7 +37,7 @@
             </div>
 
             <div class="dar-profile-field">
-                <label for="profile-phone">Phone number</label>
+                <label for="profile-phone">{{ __('Phone number') }}</label>
                 <input id="profile-phone" name="phone" type="tel" autocomplete="tel" value="{{ old('phone', $user->phone) }}"
                        maxlength="10" placeholder="079XXXXXXX" required @error('phone') aria-invalid="true" aria-describedby="profile-phone-error" @enderror>
                 @error('phone')
@@ -49,7 +49,7 @@
                 <p class="dashboard-note">Member since {{ $user->created_at->format('M Y') }}</p>
             @endif
 
-            <x-admin.edit-actions :back-url="route('owner.dashboard')" back-label="Cancel" save-label="Save changes" />
+            <x-admin.edit-actions :back-url="route('owner.dashboard')" back-label="{{ __('Cancel') }}" save-label="{{ __('Save changes') }}" />
         </form>
     </div>
 @endsection

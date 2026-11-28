@@ -1,7 +1,7 @@
 @extends('layouts.owner')
 
-@section('title', 'Bookings')
-@section('subtitle', 'Review requests for your venues and make booking decisions.')
+@section('title', __('Bookings'))
+@section('subtitle', __('Review requests for your venues and make booking decisions.'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-bookings.css') }}">
@@ -26,19 +26,19 @@
         <section class="panel">
             <div class="panel-heading">
                 <div>
-                    <h2>Search and filters</h2>
+                    <h2>{{ __('Search and filters') }}</h2>
                     <p>Find bookings for your venues by organizer, status, space, or event date.</p>
                 </div>
             </div>
             <form id="owner-booking-filters" class="filter-grid" action="{{ route('owner.bookings.index') }}" method="GET">
                 <div class="field">
-                    <label for="organizer">Organizer</label>
+                    <label for="organizer">{{ __('Organizer') }}</label>
                     <input id="organizer" name="organizer" type="search" value="{{ $filters['organizer'] ?? '' }}" placeholder="Name or email">
                 </div>
                 <div class="field">
-                    <label for="status">Booking status</label>
+                    <label for="status">{{ __('Booking status') }}</label>
                     <select id="status" name="status">
-                        <option value="">All statuses</option>
+                        <option value="">{{ __('All statuses') }}</option>
                         @foreach ($statuses as $status)
                             <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
                         @endforeach
@@ -60,7 +60,7 @@
                     <input id="date" name="date" type="date" value="{{ $filters['date'] ?? '' }}">
                 </div>
                 <div class="field">
-                    <label for="sort">Sort by</label>
+                    <label for="sort">{{ __('Sort by') }}</label>
                     <select id="sort" name="sort">
                         @foreach ([
                             'newest' => 'Newest first',
@@ -75,8 +75,8 @@
                     </select>
                 </div>
                 <div class="filter-actions">
-                    <button class="button admin-filter-submit" type="submit">Apply filters</button>
-                    <a class="admin-filter-reset" href="{{ route('owner.bookings.index') }}">Reset</a>
+                    <button class="button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
+                    <a class="admin-filter-reset" href="{{ route('owner.bookings.index') }}">{{ __('Reset') }}</a>
                 </div>
             </form>
         </section>
@@ -84,7 +84,7 @@
         <section class="panel">
             <div class="panel-heading panel-heading--row">
                 <div>
-                    <h2>Your venue bookings</h2>
+                    <h2>{{ __('Your venue bookings') }}</h2>
                     <p>Booking status is shared by all details in this booking.</p>
                 </div>
                 <span class="result-count">{{ number_format($bookings->total()) }} results</span>
@@ -94,14 +94,14 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Booking</th>
-                            <th>Organizer</th>
-                            <th>Venue</th>
+                            <th>{{ __('Booking') }}</th>
+                            <th>{{ __('Organizer') }}</th>
+                            <th>{{ __('Venue') }}</th>
                             <th>Event date</th>
                             <th>Spaces</th>
                             <th>Total</th>
-                            <th>Status</th>
-                            <th scope="col" class="admin-table-actions">Actions</th>
+                            <th>{{ __('Status') }}</th>
+                            <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -132,7 +132,7 @@
                                 <td colspan="8">
                                     <div class="empty-state">
                                         <span class="empty-mark" aria-hidden="true">E</span>
-                                        <strong>No bookings found</strong>
+                                        <strong>{{ __('No bookings found') }}</strong>
                                         <span>No bookings were found for your venues. Try changing your filters.</span>
                                     </div>
                                 </td>

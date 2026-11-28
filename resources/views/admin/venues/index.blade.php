@@ -33,21 +33,21 @@
         <p>{{ $message }}</p>
     @enderror
 
-    <label for="status">Status</label>
+    <label for="status">{{ __('Status') }}</label>
     <select id="status" name="status">
-        <option value="">All statuses</option>
-        <option value="pending" @selected($status === 'pending')>Pending</option>
-        <option value="approved" @selected($status === 'approved')>Approved</option>
-        <option value="rejected" @selected($status === 'rejected')>Rejected</option>
-        <option value="inactive" @selected($status === 'inactive')>Inactive</option>
+        <option value="">{{ __('All statuses') }}</option>
+        <option value="pending" @selected($status === 'pending')>{{ __('Pending') }}</option>
+        <option value="approved" @selected($status === 'approved')>{{ __('Approved') }}</option>
+        <option value="rejected" @selected($status === 'rejected')>{{ __('Rejected') }}</option>
+        <option value="inactive" @selected($status === 'inactive')>{{ __('Inactive') }}</option>
     </select>
     @error('status')
         <p>{{ $message }}</p>
     @enderror
 
     <div class="admin-venue-filter-actions">
-        <button class="admin-button admin-filter-submit" type="submit">Apply filters</button>
-        <a class="admin-filter-reset" href="{{ route('admin.venues.index') }}">Reset</a>
+        <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
+        <a class="admin-filter-reset" href="{{ route('admin.venues.index') }}">{{ __('Reset') }}</a>
     </div>
 </form>
 
@@ -57,12 +57,12 @@
         <table>
             <thead>
                 <tr>
-                    <th scope="col">Venue</th>
-                    <th scope="col">Owner</th>
-                    <th scope="col">Address</th>
+                    <th scope="col">{{ __('Venue') }}</th>
+                    <th scope="col">{{ __('Owner') }}</th>
+                    <th scope="col">{{ __('Address') }}</th>
                     <th scope="col">Registered on</th>
-                    <th scope="col">Status</th>
-                    <th scope="col" class="admin-table-actions">Actions</th>
+                    <th scope="col">{{ __('Status') }}</th>
+                    <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -85,7 +85,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">No venues found.</td>
+                        <td colspan="6">{{ __('No venues found.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

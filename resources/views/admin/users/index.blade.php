@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin - Manage Users')
+@section('title', __('Admin - Manage Users'))
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Manage Users" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="Create user" />
+    <x-admin.list-heading title="{{ __('Manage Users') }}" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="{{ __('Create user') }}" />
 
     @if (session('success'))
         <p role="status">{{ session('success') }}</p>
@@ -15,10 +15,10 @@
 
             <input type="search" name="search" aria-label="Search users" placeholder="Name, email, or phone" value="{{ $filters['search'] }}">
 
-            <select name="role" aria-label="Role">
-                <option value="">All Roles</option>
+            <select name="role" aria-label="{{ __('Role') }}">
+                <option value="">{{ __('All Roles') }}</option>
                 <option value="organizer" @selected($filters['role'] === 'organizer')>
-                    Organizer
+                    {{ __('Organizer') }}
                 </option>
                 <option value="venue_owner" @selected($filters['role'] === 'venue_owner')>
                     Venue Owner
@@ -28,40 +28,40 @@
                 </option>
             </select>
 
-            <select name="status" aria-label="Status">
+            <select name="status" aria-label="{{ __('Status') }}">
                 <option value="">All Statuses</option>
                 <option value="active" @selected($filters['status'] === 'active')>
-                    Active
+                    {{ __('Active') }}
                 </option>
                 <option value="suspended" @selected($filters['status'] === 'suspended')>
                     Suspended
                 </option>
             </select>
 
-            <select name="sort" aria-label="Sort by">
+            <select name="sort" aria-label="{{ __('Sort by') }}">
                 <option value="created_at" @selected($filters['sort'] === 'created_at')>
                     Registration Date
                 </option>
                 <option value="name" @selected($filters['sort'] === 'name')>
-                    Name
+                    {{ __('Name') }}
                 </option>
                 <option value="email" @selected($filters['sort'] === 'email')>
-                    Email
+                    {{ __('Email') }}
                 </option>
                 <option value="role" @selected($filters['sort'] === 'role')>
-                    Role
+                    {{ __('Role') }}
                 </option>
                 <option value="status" @selected($filters['sort'] === 'status')>
-                    Status
+                    {{ __('Status') }}
                 </option>
             </select>
 
             <select name="direction" aria-label="Sort direction">
                 <option value="asc" @selected($filters['direction'] === 'asc')>
-                    Ascending
+                    {{ __('Ascending') }}
                 </option>
                 <option value="desc" @selected($filters['direction'] === 'desc')>
-                    Descending
+                    {{ __('Descending') }}
                 </option>
             </select>
 
@@ -80,7 +80,7 @@
                 </option>
             </select>
 
-            <button class="admin-button admin-filter-submit" type="submit">Apply filters</button>
+            <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
 
         </form>
     </div>
@@ -93,13 +93,13 @@
         <thead>
             <tr>
                 <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Role</th>
-                <th>Status</th>
+                <th>{{ __('Name') }}</th>
+                <th>{{ __('Email') }}</th>
+                <th>{{ __('Phone') }}</th>
+                <th>{{ __('Role') }}</th>
+                <th>{{ __('Status') }}</th>
                 <th>Registration Date</th>
-                <th scope="col" class="admin-table-actions">Actions</th>
+                <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
         </thead>
 
@@ -118,7 +118,7 @@
                             <a class="admin-table-icon" href="{{ route('admin.users.show', $user) }}" aria-label="View {{ $user->name }}" title="View">
                                         <x-admin.table-action-icon name="view" />
                                     </a>
-                            <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="Edit">
+                            <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="{{ __('Edit') }}">
                                 <x-admin.table-action-icon name="edit" />
                             </a>
                             @if (auth()->id() !== $user->id && Route::has('admin.users.status'))
@@ -138,7 +138,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="8">No users found.</td>
+                    <td colspan="8">{{ __('No users found.') }}</td>
                 </tr>
             @endforelse
         </tbody>

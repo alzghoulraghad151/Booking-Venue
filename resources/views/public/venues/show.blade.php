@@ -13,7 +13,7 @@
 
         @if ($venue->images->isNotEmpty())
             <section>
-                <h2>Venue Gallery</h2>
+                <h2>{{ __('Venue Gallery') }}</h2>
 
                 @foreach ($venue->images as $image)
                     <img src="{{ $image->image_url }}"
@@ -51,7 +51,7 @@
                         <p>{{ $space->hourly_rate }} JOD per hour</p>
                     @endif
 
-                    <h4>Space Layouts</h4>
+                    <h4>{{ __('Space Layouts') }}</h4>
 
                     <ul>
                         @forelse ($space->spaceLayouts as $layout)

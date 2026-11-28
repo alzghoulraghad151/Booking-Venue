@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin - User Details')
+@section('title', __('Admin - User Details'))
 @section('hide-layout-heading', '1')
 
 @section('content')
@@ -19,7 +19,7 @@
 
         <header class="admin-record-header">
             <div>
-                <h1>User Details</h1>
+                <h1>{{ __('User Details') }}</h1>
                 <p class="admin-description">Review the account’s contact details, access role, and current status.</p>
             </div>
 
@@ -27,7 +27,7 @@
             <a class="admin-button admin-button--outline" href="{{ route('admin.users.index') }}">
                 Back to Users
             </a>
-            <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">Edit user</a>
+            <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">{{ __('Edit user') }}</a>
             <form data-delete-message="Move this user to trash? They will be hidden from active user lists." data-delete-action="Move to trash" action="{{ route('admin.users.destroy', $user) }}" method="POST"
                 data-confirm-title="Move this user to trash?" data-confirm="They will be hidden from the active user lists." data-confirm-button="Move to trash">
                 @csrf
@@ -41,22 +41,22 @@
             <h2>{{ $user->name }}</h2>
 
             <dl>
-                <dt>User ID</dt>
+                <dt>{{ __('User ID') }}</dt>
                 <dd>{{ $user->id }}</dd>
 
-                <dt>Name</dt>
+                <dt>{{ __('Name') }}</dt>
                 <dd>{{ $user->name }}</dd>
 
-                <dt>Email</dt>
+                <dt>{{ __('Email') }}</dt>
                 <dd>{{ $user->email }}</dd>
 
-                <dt>Phone</dt>
+                <dt>{{ __('Phone') }}</dt>
                 <dd>{{ $user->phone ?? 'Not provided' }}</dd>
 
-                <dt>Role</dt>
+                <dt>{{ __('Role') }}</dt>
                 <dd>{{ $user->role }}</dd>
 
-                <dt>Status</dt>
+                <dt>{{ __('Status') }}</dt>
                 <dd>{{ $user->status }}</dd>
 
                 <dt>Registration Date</dt>

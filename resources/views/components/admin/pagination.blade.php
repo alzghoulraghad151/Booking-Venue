@@ -3,9 +3,9 @@
         <p>Showing {{ $paginator->firstItem() }}–{{ $paginator->lastItem() }} of {{ $paginator->total() }}</p>
         <div class="admin-pagination-links">
             @if ($paginator->onFirstPage())
-                <span aria-disabled="true">Previous</span>
+                <span aria-disabled="true">{{ __('Previous') }}</span>
             @else
-                <a href="{{ $paginator->previousPageUrl() }}" rel="prev">Previous</a>
+                <a href="{{ $paginator->previousPageUrl() }}" rel="prev">{{ __('Previous') }}</a>
             @endif
 
             @foreach ($elements as $element)
@@ -23,9 +23,9 @@
             @endforeach
 
             @if ($paginator->hasMorePages())
-                <a href="{{ $paginator->nextPageUrl() }}" rel="next">Next</a>
+                <a href="{{ $paginator->nextPageUrl() }}" rel="next">{{ __('Next') }}</a>
             @else
-                <span aria-disabled="true">Next</span>
+                <span aria-disabled="true">{{ __('Next') }}</span>
             @endif
         </div>
     </nav>
