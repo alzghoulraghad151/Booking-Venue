@@ -10,29 +10,24 @@
 @section('content')
     <x-admin.list-heading title="My Venues" description="Manage your venue listings and their availability."
         :action-url="route('owner.venues.create')" action-label="Add venue" />
+    <div class="cv-data-list">
+
 <div class="venue-page">
-    <x-owner.filter-panel form-id="owner-venues-filters" :action="route('owner.venues.index')">
-        <div>
-            <label for="venue-search">Venue name</label>
-            <input id="venue-search" name="search" value="{{ $filters['search'] ?? '' }}" maxlength="255">
+    <x-admin.table-filters :action="route('owner.venues.index')">
+        <div class="cv-field cv-field--search">
+            <label for="owner-venues-index-search">Search</label>
+            <input type="search" placeholder="Venue name" id="owner-venues-index-search" name="search" value="{{ $filters['search'] ?? '' }}" maxlength="255">
         </div>
-        <div>
-            <label for="venue-status">Status</label>
-            <select id="venue-status" name="status">
+        <div class="cv-field">
+            <label for="owner-venues-index-status">Status</label>
+            <select id="owner-venues-index-status" name="status">
                 <option value="">All statuses</option>
                 @foreach (['pending', 'approved', 'rejected', 'inactive'] as $status)
                     <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
                 @endforeach
             </select>
         </div>
-        <div>
-            <label for="venue-sort">Date added</label>
-            <select id="venue-sort" name="sort">
-                <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>Newest first</option>
-                <option value="oldest" @selected(($filters['sort'] ?? '') === 'oldest')>Oldest first</option>
-            </select>
-        </div>
-    </x-owner.filter-panel>
+    </x-admin.table-filters>
 
         @if (session('success'))
     <p role="status">{{ session('success') }}</p>
@@ -40,7 +35,8 @@
 
 <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="My Venues table">
-        <table class="dashboard-table">
+        <table class="dashboard-table cv-table-aligned" data-table-kind="owner-venues-index">
+            <colgroup><col style="width: 35%"><col style="width: 35%"><col style="width: 15%"><col style="width: 15%"></colgroup>
     <thead>
         <tr>
             <th scope="col">Venue</th>
@@ -52,7 +48,7 @@
     <tbody>
         @forelse ($venues as $venue)
             <tr>
-                <th scope="row">{{ $venue->name }}</th>
+                <th scope="row"><x-admin.table-identity :name="$venue->name" /></th>
                 <td>{{ $venue->address }}</td>
                 <td><span class="venue-status venue-status--{{ $venue->status }}">{{ ucfirst($venue->status) }}</span></td>
                 <td class="admin-table-actions">
@@ -74,5 +70,7 @@
     </div>
 
         
+    </div>
+
     </div>
 @endsection

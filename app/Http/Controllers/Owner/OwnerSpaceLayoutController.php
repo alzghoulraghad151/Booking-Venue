@@ -31,7 +31,7 @@ class OwnerSpaceLayoutController extends Controller
             $query->where('space_id', $spaceId);
         }
 
-        $layouts = $query->orderBy('name')->get();
+        $layouts = $query->orderBy('name')->orderBy('id')->paginate(6)->withQueryString();
         $spaces = $this->ownerSpaces()->orderBy('name')->get(['id', 'name']);
 
         return view('owner.space-layouts.index', compact('layouts', 'spaces', 'search', 'spaceId'));
