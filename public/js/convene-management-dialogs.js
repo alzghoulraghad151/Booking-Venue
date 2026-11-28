@@ -82,12 +82,12 @@
             history.replaceState(history.state, '', link.href);
             renderEdit(document.adoptNode(page));
 
-            const preview = page.querySelector('script[data-venue-preview]');
-            if (preview) {
+            // Re-create the form's helper scripts (photos, map location) so they run inside the dialog.
+            page.querySelectorAll('script[data-venue-preview]').forEach((preview) => {
                 const script = document.createElement('script');
                 script.src = preview.src;
                 preview.replaceWith(script);
-            }
+            });
         } catch {
             if (!request.signal.aborted) location.assign(link.href);
         }
