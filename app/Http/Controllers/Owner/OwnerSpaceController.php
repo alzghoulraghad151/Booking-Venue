@@ -29,7 +29,6 @@ class OwnerSpaceController extends Controller
             'status' => '',
             'sort' => 'created_at',
             'direction' => 'desc',
-            'per_page' => '10',
         ], array_filter(
             $request->validate([
                 'space' => ['nullable', 'integer', 'min:1'],
@@ -37,7 +36,6 @@ class OwnerSpaceController extends Controller
                 'status' => ['nullable', Rule::in(['active', 'inactive', 'maintenance'])],
                 'sort' => ['nullable', Rule::in($allowedSorts)],
                 'direction' => ['nullable', Rule::in(['asc', 'desc'])],
-                'per_page' => ['nullable', Rule::in(['5', '10', '20', '50'])],
             ]),
             static fn ($value) => $value !== null && $value !== ''
         ));
@@ -65,7 +63,7 @@ class OwnerSpaceController extends Controller
 
         $spaces = $query
             ->orderBy($filters['sort'], $filters['direction'])
-            ->paginate((int) $filters['per_page'])
+            ->paginate(6)
             ->withQueryString();
 
         return view('owner.spaces.index', compact('spaces', 'filters'));
