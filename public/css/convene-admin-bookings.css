@@ -380,6 +380,69 @@
 #admin-content .admin-bookings .ob-fact--negative dd { color: var(--ob-error); }
 #admin-content .admin-bookings .ob-fact--positive dd { color: var(--ob-success); }
 
+#admin-content .admin-bookings .ob-booking-summary .ob-facts {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: 14px;
+}
+
+@media (min-width: 720px) {
+    #admin-content .admin-bookings .ob-booking-summary {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+    }
+
+    #admin-content .admin-bookings .ob-booking-summary .ob-facts {
+        padding-block-start: 0;
+        padding-inline-start: 20px;
+        border-top: 0;
+        border-inline-start: 1px solid var(--ob-line);
+    }
+}
+
+#admin-content .admin-bookings .ob-organizer-email {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    color: var(--ob-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-underline-offset: .15em;
+}
+
+#admin-content .admin-bookings .ob-reservation-space { width: 32%; }
+#admin-content .admin-bookings .ob-reservation-event { width: 22%; }
+#admin-content .admin-bookings--details .ob-table { min-width: 0; }
+
+#admin-content .admin-bookings .ob-payment-amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+}
+
+#admin-content .admin-bookings .ob-reference-button {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    min-height: 32px;
+    cursor: pointer;
+}
+
+#admin-content .admin-bookings .ob-reference-status:not(:empty) {
+    display: block;
+    color: var(--ob-secondary);
+    font-size: 12px;
+    white-space: normal;
+}
+
+#admin-content .admin-bookings .ob-reference-fallback {
+    width: min(100%, 11rem);
+    max-width: 100%;
+    font: inherit;
+}
+
+#admin-content .admin-bookings .ob-reference-fallback[hidden] { display: none; }
+
 #admin-content .admin-bookings .ob-note { margin: 0; color: var(--ob-muted); font: 400 14px/1.55 var(--ob-body); }
 
 /* ---------- Booking total / commission strip ---------- */
