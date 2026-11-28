@@ -90,7 +90,6 @@ class OwnerBookingController extends Controller
             );
         }
 
-
         if (!empty($filters['organizer'])) {
             $search = '%' . $filters['organizer'] . '%';
 
@@ -150,7 +149,7 @@ class OwnerBookingController extends Controller
             ->with([
                 ...self::RELATIONS,
                 'review',
-             
+       
                 'payments' => fn ($payments) => $payments->where('status', 'paid')->orderBy('id'),
             ])
             ->whereKey($booking->getKey())
@@ -167,18 +166,16 @@ class OwnerBookingController extends Controller
         );
     }
 
-  
     private function totals(Booking $booking): array
     {
         $amount = round((float) $booking->details->sum('total_price'), 2);
         $rejected = $booking->status === 'rejected';
 
- 
         $commission = $rejected
             ? 0.0
             : round((float) $booking->details->sum('commission_amount'), 2);
 
-      
+    
         if (! $rejected && $commission <= 0 && $amount > 0) {
             $commission = round($amount * BookingPriceCalculator::COMMISSION_RATE / 100, 2);
         }
@@ -187,7 +184,7 @@ class OwnerBookingController extends Controller
             ? round($commission / $amount * 100, 2)
             : (float) BookingPriceCalculator::COMMISSION_RATE;
 
-        // The relation only holds paid payments (see show()).
+      
         $payment = $booking->payments->first();
         $isPaid = $payment !== null;
 
