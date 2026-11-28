@@ -86,6 +86,24 @@
 .convene-admin-ui #admin-content .owner-editor fieldset label:has(input[type="checkbox"]) { margin: 0; }
 .convene-admin-ui #admin-content .owner-editor button[type="submit"] { justify-self: start; }
 .convene-admin-ui #admin-content .owner-editor [role="alert"] { margin: 4px 0 0; }
+
+.convene-admin-ui #admin-content .space-editor {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.space-editor > :is(fieldset, .space-editor-wide, .management-edit-actions) { grid-column: 1 / -1; }
+
+.convene-admin-ui #admin-content .owner-editor #space-images-hint {
+    margin: 0;
+    color: var(--convene-sage);
+    font-size: .875rem;
+}
+
+@media (max-width: 600px) {
+    .convene-admin-ui #admin-content .space-editor { grid-template-columns: minmax(0, 1fr); }
+}
+
 .convene-admin-ui #admin-content .owner-editor .owner-space-images {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));

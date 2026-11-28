@@ -238,7 +238,6 @@
     .convene-admin-ui.convene-dar-management #admin-content :is(.admin-filter-submit, .admin-filter-reset) { min-height: 44px; }
 }
 
-.convene-dar-management #admin-content .management-dialog { border-radius: 8px; }
 .convene-dar-management #admin-content .management-dialog-footer { background: var(--dar-stone); }
 
 .convene-dar-management #admin-content .bookings-page { --bk-line: var(--admin-ui-border); }

@@ -98,7 +98,7 @@
 
 
     </div>
-    <dialog id="admin-review-comment-dialog" class="management-dialog" aria-labelledby="admin-review-comment-title">
+    <dialog id="admin-review-comment-dialog" class="management-dialog management-dialog--preview" aria-labelledby="admin-review-comment-title">
         <header class="management-dialog-header">
             <h2 id="admin-review-comment-title">Organizer comment</h2>
             <form method="dialog">

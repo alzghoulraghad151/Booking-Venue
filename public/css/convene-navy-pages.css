@@ -237,6 +237,7 @@
 .nvp-panel { padding: 26px 28px; border-radius: 22px; background: #F7F5F0; box-shadow: 0 6px 20px rgba(14, 31, 56, 0.07); }
 .nvp-panel h2 { margin: 0 0 12px; font: 500 26px/1.2 var(--nv-serif) !important; }
 .nvp-panel > p { margin: 0; color: #414E60; line-height: 1.75; }
+
 .nvp-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 20px 0 0; }
 .nvp-dl div { padding: 14px 16px; border-radius: 16px; background: #EBEAE7; }
 .nvp-dl dt { color: #707985; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
@@ -330,30 +331,72 @@
 .package-pagination button[aria-current="page"] { background: #0E1F38; border-color: #0E1F38; color: #F7F5F0; }
 
 /* ---------- Dialogs (package details, reviews, account dialogs) ---------- */
-.convene-site dialog {
-    width: min(560px, calc(100% - 32px)); max-height: min(86vh, 760px);
-    padding: 30px 28px 26px;
-    border: 0; border-radius: 24px;
-    background: #F7F5F0; color: #0E1F38;
-    box-shadow: 0 40px 120px rgba(14, 31, 56, 0.45);
+.convene-site dialog.site-dialog {
+    box-sizing: border-box;
+    width: min(560px, calc(100% - 24px));
+    max-height: min(calc(100dvh - 24px), 760px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--nv-line);
+    border-radius: 14px;
+    background: var(--nv-cream);
+    color: var(--nv-navy);
+    box-shadow: 0 20px 64px rgba(14, 31, 56, .23);
+    overflow: hidden;
+}
+.site-dialog[open] { display: flex; flex-direction: column; }
+body:has(.site-dialog[open]) { overflow: hidden; }
+.site-dialog::backdrop { background: rgba(14, 31, 56, .45); }
+.site-dialog__header {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px clamp(14px, 4vw, 20px);
+    border-bottom: 1px solid var(--nv-line);
+}
+.convene-site dialog.site-dialog .site-dialog__header :is(h2, h3) {
+    margin: 0;
+    min-width: 0;
+    font: 500 24px/1.2 var(--nv-serif);
+    overflow-wrap: anywhere;
+}
+.site-dialog__header form { margin: 0; }
+.site-dialog__header .site-dialog__close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--nv-navy);
+    font: 24px/1 system-ui, sans-serif;
+    cursor: pointer;
+}
+.site-dialog__close:hover { background: var(--nv-sand); }
+.site-dialog__body {
+    min-height: 0;
     overflow: auto;
+    overscroll-behavior: contain;
+    padding: 16px clamp(14px, 4vw, 20px);
+    overflow-wrap: anywhere;
 }
-.convene-site dialog[open] { animation: nvp-pop .35s var(--nv-ease, ease) both; }
-@keyframes nvp-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-.convene-site dialog::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--nv-sh) center / 200px repeat; }
-.convene-site dialog::backdrop { background: rgba(14, 31, 56, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.convene-site dialog :is(h2, h3) { margin: 0 0 10px; font: 500 26px/1.2 var(--nv-serif) !important; }
-.convene-site dialog h4 { margin: 18px 0 8px; color: #8A1F2C; font: 600 12px var(--nv-body); letter-spacing: .1em; text-transform: uppercase; }
-.convene-site dialog ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.convene-site dialog li { padding: 10px 14px; border-radius: 14px; background: #EBEAE7; }
-.convene-site dialog p { color: #414E60; line-height: 1.65; }
-.convene-site dialog :is([data-package-close], .space-details__more, button[value="cancel"]) {
-    float: inline-end; min-height: 36px; padding: 6px 16px;
-    border: 1px solid rgba(14, 31, 56, 0.16); border-radius: 999px; background: transparent;
-    color: #0E1F38; font: 600 13px var(--nv-body); cursor: pointer;
+.site-dialog__body > :first-child { margin-top: 0; }
+.site-dialog__body > :last-child { margin-bottom: 0; }
+.site-dialog h4 { margin: 16px 0 8px; color: var(--nv-wine); }
+.site-dialog ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.site-dialog li { padding: 8px 12px; border-radius: 8px; background: var(--nv-sand); }
+.site-dialog li p, .site-dialog article p { margin: 4px 0 0; }
+.space-reviews-dialog article + article { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--nv-line); }
+.site-dialog :is(.profile-dialog-actions, .settings-dialog-actions) {
+    padding-top: 12px;
+    border-top: 1px solid var(--nv-line);
 }
-.convene-site dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.convene-site dialog header form { margin: 0; }
 
 /* ---------- Booking confirmation page (bc-*) ---------- */
 .convene-site .bc-wrap { background: #EBEAE7; }

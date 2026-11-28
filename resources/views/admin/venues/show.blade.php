@@ -47,6 +47,7 @@
 
 @if ($venue->status === 'pending')
     <form method="POST" action="{{ route('admin.venues.approve', $venue) }}"
+          data-delete-message="Approve this venue and make it eligible for bookings?" data-delete-action="Approve venue" data-delete-tone="primary"
           onsubmit="return confirm('Approve this venue?')">
         @csrf
         @method('PATCH')
@@ -55,6 +56,7 @@
     </form>
 
     <form method="POST" action="{{ route('admin.venues.reject', $venue) }}"
+          data-delete-message="Reject this venue listing?" data-delete-action="Reject venue"
           onsubmit="return confirm('Reject this venue?')">
         @csrf
         @method('PATCH')
@@ -75,6 +77,9 @@
 
 @if (in_array($venue->status, ['approved', 'inactive'], true))
     <form method="POST" action="{{ route('admin.venues.status', $venue) }}"
+          data-delete-message="{{ $venue->status === 'approved' ? 'Deactivate this venue listing?' : 'Activate this venue listing?' }}"
+          data-delete-action="{{ $venue->status === 'approved' ? 'Deactivate venue' : 'Activate venue' }}"
+          @if ($venue->status === 'inactive') data-delete-tone="primary" @endif
           onsubmit="return confirm('Change the status of this venue?')">
         @csrf
         @method('PATCH')

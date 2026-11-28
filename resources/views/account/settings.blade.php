@@ -56,13 +56,15 @@
         </section>
     @endif
 
-    <dialog id="password-dialog" aria-labelledby="password-dialog-title"
+    <dialog id="password-dialog" class="site-dialog" aria-labelledby="password-dialog-title"
             @if ($errors->has('current_password') || $errors->has('password') || $errors->has('password_confirmation'))
                 data-show-errors
             @endif>
-        <h2 id="password-dialog-title">Change Password</h2>
+        <header class="site-dialog__header">
+            <h2 id="password-dialog-title">Change Password</h2>
+        </header>
 
-        <form method="POST" action="{{ route('account.password.update') }}">
+        <form class="site-dialog__body" method="POST" action="{{ route('account.password.update') }}">
             @csrf
             @method('PATCH')
 
