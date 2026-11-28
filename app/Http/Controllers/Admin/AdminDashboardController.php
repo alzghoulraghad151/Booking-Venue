@@ -4,15 +4,14 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
-use Carbon\CarbonImmutable;
 use App\Models\User;
 use App\Models\Venue;
-use Illuminate\Support\Facades\DB;
+use App\Services\DashboardFinancials;
 use Illuminate\View\View;
 
 class AdminDashboardController extends Controller
 {
-    public function index(): View
+    public function index(DashboardFinancials $financials): View
     {
         $totalUsers = User::count();
         $totalVenues = Venue::count();
@@ -21,10 +20,10 @@ class AdminDashboardController extends Controller
         $pendingVenues = Venue::where('status', 'pending')->count();
         $pendingBookings = Booking::where('status', 'pending')->count();
 
-        $recentBookings = Booking::with(['customer', 'venue'])
+        $recentBookings = Booking::with('venue')
             ->latest()
             ->orderByDesc('id')
-            ->limit(5)
+            ->limit(8)
             ->get();
 
         $venuesAwaitingReview = Venue::where('status', 'pending')
@@ -32,28 +31,6 @@ class AdminDashboardController extends Controller
             ->orderByDesc('id')
             ->limit(5)
             ->get();
-
-        $monthStart = CarbonImmutable::now('Asia/Amman')->startOfMonth();
-        $monthEnd = $monthStart->addMonth();
-        $monthLabel = $monthStart->format('F Y');
-
-        $monthlyPaid = DB::table('payments')
-            ->where('status', 'paid')
-            ->where('paid_at', '>=', $monthStart->utc())
-            ->where('paid_at', '<', $monthEnd->utc())
-            ->sum('amount');
-
-        $paymentCounts = DB::table('payments')
-            ->selectRaw('status, COUNT(*) as total')
-            ->groupBy('status')
-            ->pluck('total', 'status');
-
-        $monthlyCommission = DB::table('booking_details')
-            ->join('bookings', 'bookings.id', '=', 'booking_details.booking_id')
-            ->whereIn('bookings.status', ['confirmed', 'completed'])
-            ->where('booking_details.start_at', '>=', $monthStart->utc())
-            ->where('booking_details.start_at', '<', $monthEnd->utc())
-            ->sum('booking_details.commission_amount');
 
         return view('admin.dashboard', compact(
             'totalUsers',
@@ -64,10 +41,6 @@ class AdminDashboardController extends Controller
             'pendingBookings',
             'recentBookings',
             'venuesAwaitingReview',
-            'monthlyPaid',
-            'paymentCounts',
-            'monthlyCommission',
-            'monthLabel',
-        ));
+        ) + $financials->forDashboard());
     }
 }
