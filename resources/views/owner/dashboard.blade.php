@@ -59,7 +59,7 @@
                                 <td>{{ $booking->customer?->name ?? '—' }}</td>
                                 <td>{{ $booking->venue?->name ?? '—' }}</td>
                                 <td>{{ $booking->created_at?->format('d M Y') ?? '—' }}</td>
-                                <td><span class="dashboard-badge">{{ ucfirst($booking->status) }}</span></td>
+                                <td><span class="dashboard-badge status-badge status-badge--{{ $booking->status }}">{{ ucfirst($booking->status) }}</span></td>
                             </tr>
                         @empty
                             <tr><td colspan="5">No bookings yet.</td></tr>

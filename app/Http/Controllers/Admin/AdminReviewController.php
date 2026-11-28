@@ -56,7 +56,7 @@ class AdminReviewController extends Controller
             default => $query->latest()->orderByDesc('id'),
         };
 
-        $reviews = $query->paginate(10)->withQueryString();
+        $reviews = $query->paginate(6)->withQueryString();
         $averageRating = Review::avg('rating');
 
         return view('admin.reviews.index', compact('reviews', 'averageRating', 'search', 'rating', 'sort'));
