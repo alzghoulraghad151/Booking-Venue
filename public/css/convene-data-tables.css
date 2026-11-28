@@ -8,6 +8,7 @@
     --dt-wash: #E9E8E6;
     --dt-accent: #B21E2D;
 }
+
 .convene-admin.convene-admin-ui #admin-content .cv-detail-page { overflow-wrap: anywhere; }
 .convene-admin.convene-admin-ui #admin-content .cv-detail-page .cv-detail-facts {
     display: grid;
@@ -61,6 +62,89 @@
 .cv-detail-list li { padding-block: 8px; }
 .cv-detail-list li:last-child { padding-bottom: 0; }
 .cv-detail-empty { color: var(--dt-muted); }
+
+.convene-admin #admin-content .dashboard-table-wrap:has(.cv-admin-list-table) {
+    position: relative;
+    container-type: inline-size;
+}
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap table.cv-admin-list-table {
+    min-width: 0;
+    table-layout: fixed;
+}
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table :is(th, td) {
+    height: auto;
+    padding: 10px 12px;
+    text-align: start;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table th {
+    font-weight: 600;
+}
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table td[colspan] {
+    padding-block: 24px;
+    text-align: center;
+}
+.convene-admin #admin-content .cv-admin-list-table .cv-identity,
+.convene-admin #admin-content .cv-admin-list-table .cv-identity-copy { min-width: 0; max-width: 100%; }
+.convene-admin #admin-content .cv-admin-list-table .cv-identity-subtitle { overflow-wrap: anywhere; }
+.convene-admin #admin-content .cv-admin-list-table .amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table .admin-table-actions { text-align: end; }
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table .admin-table-icon { vertical-align: middle; }
+.cv-admin-actions-col { width: 86px; }
+.cv-admin-actions-col--two { width: 118px; }
+.cv-admin-actions-col--three { width: 168px; }
+
+@container (max-width: 610px) {
+    .cv-admin-list-table:not(.cv-admin-list-table--simple) colgroup { display: none; }
+    .cv-admin-list-table:not(.cv-admin-list-table--simple) thead {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .cv-admin-list-table:not(.cv-admin-list-table--simple),
+    .cv-admin-list-table:not(.cv-admin-list-table--simple) tbody { display: block; }
+    .convene-admin #admin-content .cv-admin-list-table:not(.cv-admin-list-table--simple) tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 10px 12px;
+        padding: 12px;
+        border-bottom: 1px solid var(--dt-line);
+    }
+    .convene-admin #admin-content .cv-admin-list-table tbody tr:last-child { border-bottom: 0; }
+    .convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap .cv-admin-list-table:not(.cv-admin-list-table--simple) td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+    .cv-admin-list-table td:is([data-wide], [colspan]) { grid-column: 1 / -1; }
+    .cv-admin-list-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--dt-muted);
+        font-size: 11px;
+        letter-spacing: .065em;
+        text-transform: uppercase;
+    }
+    .convene-admin #admin-content .cv-admin-list-table:not(.cv-admin-list-table--simple) td.admin-table-actions {
+        grid-column: 2;
+        align-self: end;
+        width: 100%;
+    }
+    .convene-admin #admin-content .dashboard-table-wrap .cv-admin-list-table .admin-table-action-group { flex-wrap: wrap; }
+}
+
+@container (max-width: 340px) {
+    .convene-admin #admin-content .cv-admin-list-table[data-table-kind="admin-users-index"] td.admin-table-actions {
+        grid-column: 1 / -1;
+    }
+}
 
 .convene-admin #admin-content:has(.cv-data-list) { min-width: 0; }
 .convene-admin #admin-content .cv-data-list {
@@ -717,15 +801,15 @@
 .convene-admin #admin-content .dashboard-table-wrap .admin-table-action-group { justify-content: center; }
 .convene-admin #admin-content .dashboard-table-wrap tr > :is(th, td):first-child .cv-identity { text-align: start; }
 .convene-admin #admin-content .cv-data-list #reviews > .dashboard-panel-header {
-    display: grid;
-    grid-template-columns: minmax(0, 88fr) minmax(0, 12fr);
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0;
-    padding: 12px 0;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 12px clamp(12px, 2vw, 24px);
 }
-.convene-admin #admin-content .cv-data-list #reviews > .dashboard-panel-header h2 { margin: 0; padding-inline: 24px; }
+.convene-admin #admin-content .cv-data-list #reviews > .dashboard-panel-header h2 { margin: 0; }
 .convene-admin #admin-content .cv-data-list #reviews > .dashboard-panel-header .dashboard-badge {
-    justify-self: center;
     width: max-content;
     max-width: 100%;
     box-sizing: border-box;

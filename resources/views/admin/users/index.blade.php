@@ -51,16 +51,15 @@
 
     <div class="admin-list-panel">
     <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Users table">
-    <table class="cv-table-balanced cv-table-aligned" data-table-kind="admin-users-index">
-            <colgroup><col style="width: 26%"><col style="width: 15%"><col style="width: 12%"><col style="width: 14%"><col style="width: 15%"><col style="width: 18%"></colgroup>
+    <table class="dashboard-table cv-admin-list-table" data-table-kind="admin-users-index">
+            <colgroup><col style="width: 35%"><col><col><col><col class="cv-admin-actions-col cv-admin-actions-col--three"></colgroup>
 
         <thead>
             <tr>
-                <th>User</th>
-                <th>Phone</th>
-                <th>Role</th>
-                <th>Status</th>
-                <th>Registration Date</th>
+                <th scope="col">User</th>
+                <th scope="col">Role</th>
+                <th scope="col">Status</th>
+                <th scope="col">Registered on</th>
                 <th scope="col" class="admin-table-actions">Actions</th>
             </tr>
         </thead>
@@ -68,11 +67,10 @@
         <tbody>
             @forelse ($users as $user)
                 <tr>
-                    <td><x-admin.table-identity :name="$user->name" :subtitle="$user->email" /></td>
-                    <td>{{ $user->phone ?? 'Not provided' }}</td>
-                    <td><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
-                    <td><x-admin.table-status :status="$user->status" /></td>
-                    <td>{{ $user->created_at->format('Y-m-d') }}</td>
+                    <td data-label="User" data-wide><x-admin.table-identity :name="$user->name" :subtitle="$user->email" :detail="$user->phone" /></td>
+                    <td data-label="Role"><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
+                    <td data-label="Status"><x-admin.table-status :status="$user->status" /></td>
+                    <td data-label="Registered on">{{ $user->created_at->format('d M Y') }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a class="admin-table-icon" href="{{ route('admin.users.show', $user) }}" aria-label="View {{ $user->name }}" title="View">
@@ -98,7 +96,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6">No users found.</td>
+                    <td colspan="5">No users found.</td>
                 </tr>
             @endforelse
         </tbody>

@@ -60,15 +60,14 @@
         <section class="panel">
 
             <div class="table-scroll dashboard-table-wrap" tabindex="0" role="region" aria-label="Bookings table">
-                <table class="data-table cv-bookings-table cv-table-balanced cv-table-aligned" data-table-kind="admin-bookings-list">
-            <colgroup><col style="width: 22%"><col style="width: 25%"><col style="width: 16%"><col style="width: 13%"><col style="width: 14%"><col style="width: 10%"></colgroup>
+                <table class="dashboard-table cv-admin-list-table" data-table-kind="admin-bookings-list">
+                    <colgroup><col style="width: 23%"><col style="width: 32%"><col><col><col class="cv-admin-actions-col"></colgroup>
                     <thead>
                         <tr>
                             <th scope="col">Organizer</th>
-                            <th scope="col">Venue / Event</th>
-                            <th>Event date</th>
-                            <th>Total</th>
-                            <th>Status</th>
+                            <th scope="col">Venue and event</th>
+                            <th scope="col">Total</th>
+                            <th scope="col">Status</th>
                             <th scope="col" class="admin-table-actions">Actions</th>
                         </tr>
                     </thead>
@@ -79,14 +78,19 @@
                                 $total = $booking->details_sum_total_price ?? $booking->details->sum('total_price');
                             @endphp
                             <tr>
-                                <td data-label="Organizer">
-                                    <span class="cell-primary">{{ $booking->customer?->name ?? '—' }}</span>
+                                <td data-label="Organizer" data-wide>
+                                    <span class="cv-identity-name">{{ $booking->customer?->name ?? '—' }}</span>
                                 </td>
-                                <td data-label="Venue"><span class="cell-primary">{{ $booking->venue?->name ?? '—' }}</span><span class="cell-secondary">{{ $firstDetail?->eventType?->name ?? '—' }}</span></td>
-                                <td data-label="Event date" class="nowrap">{{ $firstDetail?->start_at?->format('d M Y') ?? '—' }}</td>
+                                <td data-label="Venue and event" data-wide>
+                                    <span class="cv-identity-name">{{ $booking->venue?->name ?? '—' }}</span>
+                                    <span class="cv-identity-subtitle">{{ $firstDetail?->eventType?->name ?? '—' }}</span>
+                                    @if ($firstDetail?->start_at)
+                                        <span class="cv-identity-subtitle">{{ $firstDetail->start_at->format('d M Y') }}</span>
+                                    @endif
+                                </td>
                                 <td data-label="Total" class="amount">{{ number_format((float) $total, 2) }} JOD</td>
                                 <td data-label="Status"><span class="status-badge status-badge--{{ $booking->status }}">{{ ucfirst($booking->status) }}</span></td>
-                                <td data-label="Actions" class="admin-table-actions">
+                                <td class="admin-table-actions">
                                     <a class="admin-table-icon" href="{{ route('admin.bookings.show', $booking) }}" aria-label="View details for booking {{ $booking->id }}" title="View">
                                         <x-admin.table-action-icon name="view" />
                                     </a>
@@ -94,7 +98,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6">
+                                <td colspan="5">
                                     <div class="empty-state">
                                         <strong>No bookings found</strong>
                                         <span>Try changing or resetting your filters.</span>
