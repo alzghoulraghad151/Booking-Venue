@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ @filemtime(public_path('css/convene-venues.css')) }}">
 @endpush
 
 @section('content')
@@ -17,5 +17,6 @@
             <x-admin.edit-actions :back-url="route('owner.venues.index')" save-label="Add Venue" />
         </form>
         <script data-venue-preview src="{{ asset('js/venue-image-preview.js') }}" defer></script>
+        <script data-venue-preview src="{{ asset('js/venue-location.js') }}?v={{ @filemtime(public_path('js/venue-location.js')) }}" defer></script>
     </div>
 @endsection

@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ @filemtime(public_path('css/convene-venues.css')) }}">
 @endpush
 
 @section('content')
@@ -41,7 +41,17 @@
 
         <dl class="venue-card venue-details">
             <dt>Address</dt>
-            <dd>{{ $venue->address }}</dd>
+            <dd>{{ collect([$venue->street_address, $venue->address])->filter()->implode(', ') }}</dd>
+
+            <dt>Map pin</dt>
+            <dd>
+                @if ($venue->hasCoordinates())
+                    {{ number_format($venue->latitude, 5) }}, {{ number_format($venue->longitude, 5) }}
+                    &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $venue->latitude }},{{ $venue->longitude }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                @else
+                    Not set. Guests see an approximate area. <a href="{{ route('owner.venues.edit', $venue) }}">Add the map pin</a>
+                @endif
+            </dd>
 
             <dt>Status</dt>
             <dd>{{ ucfirst($venue->status) }}</dd>

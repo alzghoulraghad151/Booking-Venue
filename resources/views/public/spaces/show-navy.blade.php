@@ -56,15 +56,16 @@
         return trim(($hours ? $hours.' '.Str::plural('hour', $hours) : '').($rest ? ' '.$rest.' min' : ''));
     };
 
+    // Pin when the owner set one; otherwise the street + city (closer than the city alone).
     $hasMapPin = $venue->hasCoordinates();
+    $addressLine = collect([$venue->street_address, $venue->address, 'Jordan'])->filter()->implode(', ');
     $mapQuery = $hasMapPin
         ? $venue->latitude.','.$venue->longitude
-        : trim($venue->name.', '.$venue->address.', Jordan');
-    $mapEmbed = 'https://maps.google.com/maps?q='.rawurlencode($hasMapPin ? $mapQuery : $venue->address.', Jordan')
-        .'&z='.($hasMapPin ? 15 : 11).'&output=embed';
+        : $venue->name.', '.$addressLine;
+    $mapEmbed = 'https://maps.google.com/maps?q='.rawurlencode($hasMapPin ? $mapQuery : $addressLine)
+        .'&z='.($hasMapPin ? 15 : ($venue->street_address ? 14 : 11)).'&output=embed';
     $mapOpen = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapQuery);
     $mapDirections = 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($mapQuery);
-    $addressLine = collect([$venue->street_address, $venue->address, 'Jordan'])->filter()->implode(', ');
 
     $sections = collect([
         'capacity' => 'Capacity',
