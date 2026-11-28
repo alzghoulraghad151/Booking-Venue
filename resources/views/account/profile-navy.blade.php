@@ -22,21 +22,21 @@
     {{-- ================= LEFT: navy overview ================= --}}
     <aside class="npf-left" aria-label="Account overview">
         <div class="npf-id">
-            <p class="npf-eyebrow">My profile</p>
+            <p class="npf-eyebrow">{{ __('My profile') }}</p>
             <h1 class="npf-name" data-display-name>{{ $user->name }}</h1>
             <p class="npf-email" data-display-email>{{ $user->email }}</p>
         </div>
 
         <dl class="npf-stats">
             <div><dd>{{ $stats['bookings'] }}</dd><dt>Bookings</dt></div>
-            <div><dd>{{ $stats['upcoming'] }}</dd><dt>Upcoming</dt></div>
+            <div><dd>{{ $stats['upcoming'] }}</dd><dt>{{ __('Upcoming') }}</dt></div>
             <div><dd>{{ $stats['reviews'] }}</dd><dt>Reviews written</dt></div>
             <div><dd>{{ $money($stats['spent']) }}</dd><dt>JOD spent</dt></div>
         </dl>
 
         <nav class="npf-links" aria-label="Quick links">
             @if (Route::has('my-bookings.index'))
-                <a href="{{ route('my-bookings.index') }}"><i data-lucide="calendar-check"></i><span>My bookings</span><i data-lucide="chevron-right"></i></a>
+                <a href="{{ route('my-bookings.index') }}"><i data-lucide="calendar-check"></i><span>{{ __('My bookings') }}</span><i data-lucide="chevron-right"></i></a>
             @endif
             @if (Route::has('account.favourites.index'))
                 <a href="{{ route('account.favourites.index') }}"><i data-lucide="heart"></i><span>Favourites <b>{{ $stats['favourites'] }}</b></span><i data-lucide="chevron-right"></i></a>
@@ -129,7 +129,7 @@
                 <p class="npf-hint">At least 8 characters, with upper and lower case letters and a symbol.</p>
                 <p class="npf-error" role="alert" data-error @unless ($errors->hasAny(['current_password', 'password'])) hidden @endunless>{{ $errors->first('current_password') ?: $errors->first('password') }}</p>
                 <div class="npf-subform__actions">
-                    <button type="button" class="npf-pill" data-password-toggle>Cancel</button>
+                    <button type="button" class="npf-pill" data-password-toggle>{{ __('Cancel') }}</button>
                     <button type="submit" class="npf-pill npf-pill--dark"><i data-lucide="check"></i> Change password</button>
                 </div>
             </form>
@@ -142,7 +142,7 @@
                 <button type="button" class="npf-pill npf-pill--red" data-delete-toggle aria-expanded="false" aria-controls="npf-delete-form">Delete</button>
 
                 <form id="npf-delete-form" class="npf-subform" method="POST" action="{{ route('account.destroy') }}"
-                      data-confirm="Delete your account? This cannot be undone."
+                      data-confirm-title="Delete your account?" data-confirm="Your account will be closed and you will be signed out. This can't be undone." data-confirm-button="Delete account"
                       @unless ($errors->deleteAccount->any()) hidden @endunless>
                     @csrf
                     @method('DELETE')
@@ -152,7 +152,7 @@
                         <p class="npf-error" role="alert">{{ $errors->deleteAccount->first() }}</p>
                     @endif
                     <div class="npf-subform__actions">
-                        <button type="button" class="npf-pill" data-delete-toggle>Cancel</button>
+                        <button type="button" class="npf-pill" data-delete-toggle>{{ __('Cancel') }}</button>
                         <button type="submit" class="npf-pill npf-pill--red-solid"><i data-lucide="trash-2"></i> Delete my account</button>
                     </div>
                 </form>

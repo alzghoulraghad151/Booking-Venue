@@ -190,7 +190,7 @@
                     </div>
 
                     <form data-delete-message="Delete this review? This cannot be undone." data-delete-action="Delete" action="{{ route('admin.bookings.review.destroy', $booking) }}" method="POST"
-                          onsubmit="return confirm('Delete this review? This cannot be undone.');">
+                          data-confirm-title="Delete this review?" data-confirm="This permanently removes the organizer’s rating and comment. The booking stays." data-confirm-button="Delete review">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="ob-btn ob-btn--danger">Delete review</button>

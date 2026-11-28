@@ -1,15 +1,15 @@
 :root {
     --color-navy: #192940;
-    --color-cream: #F5F2ED;
+    --color-cream: #FFFFFF;
     --color-warm: #CFA6A7;
-    --color-white: #F7F5F0;
+    --color-white: #FFFFFF;
     --color-sage: #5A6574;
 }
 
 :root {
     --dar-brass-ink: #0E1F38;
-    --dar-brass-ivory: #F7F5F0;
-    --dar-brass-surface: #F6F4EF;
+    --dar-brass-ivory: #FFFFFF;
+    --dar-brass-surface: #FFFFFF;
     --dar-brass-accent: #9B414B;
     --dar-brass-muted: #3B495C;
     --dar-brass-border: #C5C7C9;

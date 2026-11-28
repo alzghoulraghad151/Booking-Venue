@@ -19,7 +19,7 @@
 @endif
 
 @if ($canCancel)
-    <form method="POST" action="{{ route('my-bookings.cancel', $b) }}" data-confirm="Cancel this booking? The venue will be told it is cancelled.">
+    <form method="POST" action="{{ route('my-bookings.cancel', $b) }}" data-confirm-title="Cancel this booking?" data-confirm="The venue will see that you cancelled it. This can't be undone." data-confirm-button="Cancel booking" data-confirm-cancel="Keep booking">
         @csrf
         <button type="submit" class="{{ $cls }} {{ $cls }}--red" title="Cancel booking" aria-label="Cancel booking"><i data-lucide="circle-x"></i>@if ($labels) Cancel booking @endif</button>
     </form>

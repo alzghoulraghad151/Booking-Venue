@@ -65,7 +65,7 @@
 
                         <form data-delete-message="Delete this package?" data-delete-action="Delete" method="POST"
                               action="{{ route('owner.packages.destroy', ['id' => $package->id]) }}"
-                              onsubmit="return confirm('Delete this package?')">
+                              data-confirm-title="Delete this package?" data-confirm="Organizers will no longer be able to choose it. This can't be undone." data-confirm-button="Delete package">
                             @csrf
                             @method('DELETE')
 

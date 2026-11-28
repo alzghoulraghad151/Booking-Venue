@@ -29,7 +29,7 @@
             </a>
             <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">Edit user</a>
             <form data-delete-message="Move this user to trash? They will be hidden from active user lists." data-delete-action="Move to trash" action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                onsubmit="return confirm('Move this user to trash? They will be hidden from active user lists.');">
+                data-confirm-title="Move this user to trash?" data-confirm="They will be hidden from the active user lists." data-confirm-button="Move to trash">
                 @csrf
                 @method('DELETE')
                 <button class="admin-button admin-button--danger" type="submit">Move to trash</button>

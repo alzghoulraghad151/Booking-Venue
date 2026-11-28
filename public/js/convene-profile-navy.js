@@ -157,7 +157,5 @@
         if (open) delForm.querySelector('input').focus(); else delToggles[0].focus();
     }));
     if (delForm && !delForm.hidden) delToggles[0].hidden = true;
-    delForm?.addEventListener('submit', (e) => {
-        if (!window.confirm(delForm.dataset.confirm)) e.preventDefault();
-    });
+    // The delete form carries data-confirm; convene-dialog.js asks before it is sent.
 })();

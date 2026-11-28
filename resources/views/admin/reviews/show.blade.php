@@ -32,7 +32,7 @@
             <p class="admin-review-comment">{{ filled($review->comment) ? $review->comment : 'No written comment was provided.' }}</p>
         </section>
 
-        <form data-delete-message="This permanently removes the organizer’s rating and comment. The booking will remain." data-delete-action="Delete" onsubmit="return confirm('Delete this item?')" action="{{ route('admin.reviews.destroy', $review) }}" method="POST">
+        <form data-delete-message="This permanently removes the organizer’s rating and comment. The booking will remain." data-delete-action="Delete" data-confirm-title="Delete this review?" action="{{ route('admin.reviews.destroy', $review) }}" method="POST">
                 @csrf
                 @method('DELETE')
                 <button class="admin-button admin-button--danger" type="submit">Delete review</button>
