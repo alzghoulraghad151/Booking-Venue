@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Bookings Management')
+@section('title', __('Bookings Management'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-bookings.css') }}">
@@ -8,7 +8,7 @@
 
 @section('content')
     <div class="bookings-page admin-bookings-page">
-        <p class="page-subtitle">Review booking activity across all Convene venues.</p>
+        <p class="page-subtitle">{{ __('Review booking activity across all Convene venues.') }}</p>
         @if (session('success'))
             <div class="alert alert--success" role="status">{{ session('success') }}</div>
         @endif
@@ -25,29 +25,29 @@
         <section class="panel">
             <div class="panel-heading">
                 <div>
-                    <h2>Search and filters</h2>
+                    <h2>{{ __('Search and filters') }}</h2>
                     <p>Find bookings by organizer, status, venue, or event date.</p>
                 </div>
             </div>
 
             <form id="admin-booking-filters" class="filter-grid" action="{{ route('admin.bookings.index') }}" method="GET">
                 <div class="field">
-                    <label for="organizer">Organizer</label>
+                    <label for="organizer">{{ __('Organizer') }}</label>
                     <input id="organizer" name="organizer" type="search" value="{{ $filters['organizer'] ?? '' }}" placeholder="Name or email">
                 </div>
                 <div class="field">
-                    <label for="status">Booking status</label>
+                    <label for="status">{{ __('Booking status') }}</label>
                     <select id="status" name="status">
-                        <option value="">All statuses</option>
+                        <option value="">{{ __('All statuses') }}</option>
                         @foreach (['pending', 'confirmed', 'completed', 'cancelled', 'rejected'] as $status)
                             <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
                         @endforeach
                     </select>
                 </div>
                 <div class="field">
-                    <label for="venue_id">Venue</label>
+                    <label for="venue_id">{{ __('Venue') }}</label>
                     <select id="venue_id" name="venue_id">
-                        <option value="">All venues</option>
+                        <option value="">{{ __('All venues') }}</option>
                         @foreach ($venues as $venue)
                             <option value="{{ $venue->id }}" @selected((string) ($filters['venue_id'] ?? '') === (string) $venue->id)>
                                 {{ $venue->name }}
@@ -60,7 +60,7 @@
                     <input id="date" name="date" type="date" value="{{ $filters['date'] ?? '' }}">
                 </div>
                 <div class="field">
-                    <label for="sort">Sort by</label>
+                    <label for="sort">{{ __('Sort by') }}</label>
                     <select id="sort" name="sort">
                         @foreach ([
                             'newest' => 'Newest first',
@@ -75,8 +75,8 @@
                     </select>
                 </div>
                 <div class="filter-actions">
-                    <button class="button admin-filter-submit" type="submit">Apply filters</button>
-                    <a class="admin-filter-reset" href="{{ route('admin.bookings.index') }}">Reset</a>
+                    <button class="button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
+                    <a class="admin-filter-reset" href="{{ route('admin.bookings.index') }}">{{ __('Reset') }}</a>
                 </div>
             </form>
         </section>
@@ -84,7 +84,7 @@
         <section class="panel">
             <div class="panel-heading panel-heading--row">
                 <div>
-                    <h2>All bookings</h2>
+                    <h2>{{ __('All bookings') }}</h2>
                     <p>Admin access is read-only. Booking decisions are made by venue owners.</p>
                 </div>
                 <span class="result-count">{{ number_format($bookings->total()) }} results</span>
@@ -94,14 +94,14 @@
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Booking</th>
-                            <th>Organizer</th>
-                            <th>Venue</th>
-                            <th>Event type</th>
+                            <th>{{ __('Booking') }}</th>
+                            <th>{{ __('Organizer') }}</th>
+                            <th>{{ __('Venue') }}</th>
+                            <th>{{ __('Event type') }}</th>
                             <th>Event date</th>
                             <th>Total</th>
-                            <th>Status</th>
-                            <th scope="col" class="admin-table-actions">Actions</th>
+                            <th>{{ __('Status') }}</th>
+                            <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -131,8 +131,8 @@
                             <tr>
                                 <td colspan="8">
                                     <div class="empty-state">
-                                        <strong>No bookings found</strong>
-                                        <span>Try changing or resetting your filters.</span>
+                                        <strong>{{ __('No bookings found') }}</strong>
+                                        <span>{{ __('Try changing or resetting your filters.') }}</span>
                                     </div>
                                 </td>
                             </tr>

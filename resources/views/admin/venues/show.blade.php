@@ -1,33 +1,33 @@
 @extends('layouts.admin')
 
-@section('title', 'Venue Details')
+@section('title', __('Venue Details'))
 @section('hide-layout-heading', '1')
 
 @section('content')
 <div class="admin-record admin-venue-record">
-        <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">Back to Manage Venues</a>
+        <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">{{ __('Back to Manage Venues') }}</a>
 
         <h1>{{ $venue->name }}</h1>
         <p class="admin-description">Check the listing details and decide whether it should be available for bookings.</p>
 
         <dl>
-            <dt>Owner</dt>
+            <dt>{{ __('Owner') }}</dt>
             <dd>{{ $venue->owner?->name ?? 'Unknown owner' }}</dd>
 
-            <dt>Address</dt>
+            <dt>{{ __('Address') }}</dt>
             <dd>{{ $venue->address }}</dd>
 
-            <dt>Status</dt>
+            <dt>{{ __('Status') }}</dt>
             <dd>{{ ucfirst($venue->status) }}</dd>
 
-            <dt>Description</dt>
+            <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
         </dl>
 
 
 
         <section>
-    <h2>Venue photos</h2>
+    <h2>{{ __('Venue photos') }}</h2>
     <p class="admin-description">Review photos uploaded for this listing and see which one is primary.</p>
 
     @forelse ($venue->images as $image)
@@ -38,7 +38,7 @@
                  loading="lazy">
 
             @if ($image->is_primary)
-                <figcaption><strong>Primary photo</strong></figcaption>
+                <figcaption><strong>{{ __('Primary photo') }}</strong></figcaption>
             @endif
         </figure>
     @empty
@@ -62,7 +62,7 @@
         @csrf
         @method('PATCH')
 
-        <button class="admin-button admin-button--primary" type="submit">Approve</button>
+        <button class="admin-button admin-button--primary" type="submit">{{ __('Approve') }}</button>
     </form>
 
     <form method="POST" action="{{ route('admin.venues.reject', $venue) }}"
@@ -70,7 +70,7 @@
         @csrf
         @method('PATCH')
 
-        <button class="admin-button admin-button--danger" type="submit">Reject</button>
+        <button class="admin-button admin-button--danger" type="submit">{{ __('Reject') }}</button>
     </form>
 @endif
 

@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Add Venue')
+@section('title', __('Add Venue'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
@@ -14,7 +14,7 @@
             @csrf
 
             @include('owner.venues._fields', ['venue' => $venue ?? null])
-            <x-admin.edit-actions :back-url="route('owner.venues.index')" save-label="Add Venue" />
+            <x-admin.edit-actions :back-url="route('owner.venues.index')" save-label="{{ __('Add Venue') }}" />
         </form>
         <script data-venue-preview src="{{ asset('js/venue-image-preview.js') }}" defer></script>
     </div>

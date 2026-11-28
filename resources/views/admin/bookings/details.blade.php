@@ -48,19 +48,19 @@
 
             <dl class="ob-facts">
                 <div class="ob-fact">
-                    <dt>Organizer</dt>
+                    <dt>{{ __('Organizer') }}</dt>
                     <dd>{{ $booking->customer?->name ?? '—' }}</dd>
                 </div>
                 <div class="ob-fact">
-                    <dt>Email</dt>
+                    <dt>{{ __('Email') }}</dt>
                     <dd>{{ $booking->customer?->email ?? '—' }}</dd>
                 </div>
                 <div class="ob-fact">
-                    <dt>Venue</dt>
+                    <dt>{{ __('Venue') }}</dt>
                     <dd>{{ $booking->venue?->name ?? '—' }}</dd>
                 </div>
                 <div class="ob-fact">
-                    <dt>Booking status</dt>
+                    <dt>{{ __('Booking status') }}</dt>
                     <dd>{{ ucfirst($booking->status) }}</dd>
                 </div>
             </dl>
@@ -69,7 +69,7 @@
         <section class="ob-panel ob-panel--table" aria-labelledby="ab-details-title">
             <div class="ob-panel-head ob-panel-head--padded">
                 <div>
-                    <h2 id="ab-details-title">Booking details</h2>
+                    <h2 id="ab-details-title">{{ __('Booking details') }}</h2>
                     <p>Each reserved space, event, schedule, and its commission.</p>
                 </div>
             </div>
@@ -79,14 +79,14 @@
                     <thead>
                         <tr>
                             <th scope="col">Space</th>
-                            <th scope="col">Layout</th>
-                            <th scope="col">Event type</th>
-                            <th scope="col">Package</th>
-                            <th scope="col">Time</th>
-                            <th scope="col">Guests</th>
+                            <th scope="col">{{ __('Layout') }}</th>
+                            <th scope="col">{{ __('Event type') }}</th>
+                            <th scope="col">{{ __('Package') }}</th>
+                            <th scope="col">{{ __('Time') }}</th>
+                            <th scope="col">{{ __('Guests') }}</th>
                             <th scope="col" class="ob-th-end">Total</th>
-                            <th scope="col" class="ob-th-end">Commission rate</th>
-                            <th scope="col" class="ob-th-end">Commission</th>
+                            <th scope="col" class="ob-th-end">{{ __('Commission rate') }}</th>
+                            <th scope="col" class="ob-th-end">{{ __('Commission') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -96,17 +96,17 @@
                                     <span class="cell-primary">{{ $detail->space?->name ?? '—' }}</span>
                                     <span class="cell-secondary">{{ $detail->space?->venue?->name ?? $booking->venue?->name ?? '—' }}</span>
                                 </td>
-                                <td data-label="Layout">{{ $detail->spaceLayout?->name ?? '—' }}</td>
-                                <td data-label="Event type">{{ $detail->eventType?->name ?? '—' }}</td>
-                                <td data-label="Package">{{ $detail->package?->name ?? 'Hourly' }}</td>
-                                <td data-label="Time" class="ob-num">
+                                <td data-label="{{ __('Layout') }}">{{ $detail->spaceLayout?->name ?? '—' }}</td>
+                                <td data-label="{{ __('Event type') }}">{{ $detail->eventType?->name ?? '—' }}</td>
+                                <td data-label="{{ __('Package') }}">{{ $detail->package?->name ?? 'Hourly' }}</td>
+                                <td data-label="{{ __('Time') }}" class="ob-num">
                                     <span class="cell-primary">{{ $detail->start_at?->format('d M Y') ?? '—' }}</span>
                                     <span class="cell-secondary">{{ $detail->start_at?->format('H:i') ?? '—' }}–{{ $detail->end_at?->format('H:i') ?? '—' }}</span>
                                 </td>
-                                <td data-label="Guests" class="ob-num">{{ $detail->guests > 0 ? number_format($detail->guests) : '—' }}</td>
+                                <td data-label="{{ __('Guests') }}" class="ob-num">{{ $detail->guests > 0 ? number_format($detail->guests) : '—' }}</td>
                                 <td data-label="Total" class="amount ob-num ob-amount ob-td-end">{{ number_format((float) $detail->total_price, 2) }}</td>
-                                <td data-label="Commission rate" class="ob-num ob-td-end">{{ number_format((float) $detail->commission_rate, 2) }}%</td>
-                                <td data-label="Commission" class="amount ob-num ob-amount ob-td-end">{{ number_format((float) $detail->commission_amount, 2) }}</td>
+                                <td data-label="{{ __('Commission rate') }}" class="ob-num ob-td-end">{{ number_format((float) $detail->commission_rate, 2) }}%</td>
+                                <td data-label="{{ __('Commission') }}" class="amount ob-num ob-amount ob-td-end">{{ number_format((float) $detail->commission_amount, 2) }}</td>
                             </tr>
                         @empty
                             <tr class="ob-empty-row">
@@ -119,11 +119,11 @@
 
             <div class="ob-totals">
                 <div>
-                    <span>Booking total</span>
+                    <span>{{ __('Booking total') }}</span>
                     <strong>{{ number_format((float) $totals['amount'], 2) }} JOD</strong>
                 </div>
                 <div>
-                    <span>Total commission</span>
+                    <span>{{ __('Total commission') }}</span>
                     <strong>{{ number_format((float) $totals['commission'], 2) }} JOD</strong>
                 </div>
             </div>
@@ -132,31 +132,31 @@
         <section class="ob-panel ob-panel--table" aria-labelledby="ab-payments-title">
             <div class="ob-panel-head ob-panel-head--padded">
                 <div>
-                    <h2 id="ab-payments-title">Payments</h2>
+                    <h2 id="ab-payments-title">{{ __('Payments') }}</h2>
                     <p>Payments are recorded against the booking.</p>
                 </div>
                 <span class="ob-count">Total recorded: {{ number_format((float) $totals['payments'], 2) }}</span>
             </div>
 
-            <div class="ob-table-wrap" tabindex="0" role="region" aria-label="Payments">
+            <div class="ob-table-wrap" tabindex="0" role="region" aria-label="{{ __('Payments') }}">
                 <table class="data-table ob-table ob-table--cards">
                     <thead>
                         <tr>
-                            <th scope="col">Amount</th>
+                            <th scope="col">{{ __('Amount') }}</th>
                             <th scope="col">Method</th>
-                            <th scope="col">Status</th>
+                            <th scope="col">{{ __('Status') }}</th>
                             <th scope="col">Reference</th>
-                            <th scope="col">Paid at</th>
+                            <th scope="col">{{ __('Paid at') }}</th>
                         </tr>
                     </thead>
                     <tbody>
                         @forelse ($booking->payments as $payment)
                             <tr>
-                                <td data-label="Amount" class="amount ob-num ob-amount">{{ number_format((float) $payment->amount, 2) }}</td>
+                                <td data-label="{{ __('Amount') }}" class="amount ob-num ob-amount">{{ number_format((float) $payment->amount, 2) }}</td>
                                 <td data-label="Method">{{ ucfirst(str_replace('_', ' ', $payment->payment_method)) }}</td>
-                                <td data-label="Status"><span class="status-badge status-badge--{{ $payment->status }}">{{ ucfirst($payment->status) }}</span></td>
+                                <td data-label="{{ __('Status') }}"><span class="status-badge status-badge--{{ $payment->status }}">{{ ucfirst($payment->status) }}</span></td>
                                 <td data-label="Reference" data-span="full" class="ob-wrap">{{ $payment->transaction_reference ?: '—' }}</td>
-                                <td data-label="Paid at" data-span="full" class="ob-num">{{ $payment->paid_at?->format('d M Y, H:i') ?? '—' }}</td>
+                                <td data-label="{{ __('Paid at') }}" data-span="full" class="ob-num">{{ $payment->paid_at?->format('d M Y, H:i') ?? '—' }}</td>
                             </tr>
                         @empty
                             <tr class="ob-empty-row">
@@ -193,7 +193,7 @@
                           data-confirm-title="Delete this review?" data-confirm="This permanently removes the organizer’s rating and comment. The booking stays." data-confirm-button="Delete review">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="ob-btn ob-btn--danger">Delete review</button>
+                        <button type="submit" class="ob-btn ob-btn--danger">{{ __('Delete review') }}</button>
                     </form>
                 </div>
             @else

@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Edit Space Layout')
+@section('title', __('Edit Space Layout'))
 
 @section('content')
 
@@ -10,6 +10,6 @@
 
         @include('owner.space-layouts.fields')
 
-        <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" back-label="Cancel" save-label="Save layout" />
+        <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" back-label="{{ __('Cancel') }}" save-label="Save layout" />
     </form>
 @endsection

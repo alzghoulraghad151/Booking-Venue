@@ -34,10 +34,6 @@
     color: var(--ivory);
 }
 .npf-id { position: relative; padding-bottom: 26px; }
-.npf-id::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
-    background: url('../images/convene-shemagh.jpg') center / 160px repeat;
-}
 .npf-eyebrow { margin: 0 0 10px; color: rgba(247, 245, 240, 0.6); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .convene-site .npf-name {
     margin: 0; color: var(--ivory) !important;
