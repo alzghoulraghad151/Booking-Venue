@@ -247,7 +247,6 @@
 }
 .convene-dar-management #admin-content .bookings-page .metric-card { border-top: 1px solid var(--admin-ui-border); }
 .convene-dar-management #admin-content .bookings-page .decision-banner { background: var(--dar-brass-wash); }
-.convene-dar-management #admin-content .venue-gallery img { background: var(--dar-stone); }
 
 .convene-dar-management #admin-content :is(.status-badge--pending, .calendar-status--pending, .venue-status--pending) {
     background: var(--dar-brass-wash);

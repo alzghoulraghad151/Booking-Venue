@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ filemtime(public_path('css/convene-venues.css')) }}">
 @endpush
 
 @section('content')
@@ -26,17 +26,8 @@
         </header>
 
         <section class="venue-card">
-            <h2>Venue images</h2>
-
-            <div class="venue-gallery">
-            @forelse ($venue->images as $image)
-                <img src="{{ $image->image_url }}" alt="{{ $venue->name }}" width="240" loading="lazy">
-            @empty
-                <p>No images have been uploaded yet.</p>
-            @endforelse
-            </div>
-
-          
+            <h2>Venue photos</h2>
+            <x-venue-photo-gallery :venue="$venue" />
         </section>
 
         <dl class="venue-card venue-details">

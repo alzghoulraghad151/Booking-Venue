@@ -160,8 +160,6 @@
 .convene-admin-ui .admin-record .user-details h2 { margin: 0 0 12px; }
 .convene-admin-ui .admin-venue-record section { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: var(--admin-ui-gap); }
 .convene-admin-ui .admin-venue-record section h2 { flex-basis: 100%; margin: 0; }
-.convene-admin-ui .admin-venue-record figure { max-width: 240px; margin: 0; }
-.convene-admin-ui .admin-venue-record img { display: block; max-width: 100%; height: auto; border-radius: 10px; }
 .convene-admin-ui .admin-venue-record > form { display: inline-block; margin: 0 8px 12px 0; }
 .convene-admin-ui .admin-venue-record ul { padding-inline-start: 36px; }
 

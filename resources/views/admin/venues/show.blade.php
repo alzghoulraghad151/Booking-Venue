@@ -3,6 +3,10 @@
 @section('title', 'Venue Details')
 @section('hide-layout-heading', '1')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ filemtime(public_path('css/convene-venues.css')) }}">
+@endpush
+
 @section('content')
 <div class="admin-record admin-venue-record">
         <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">Back to Manage Venues</a>
@@ -27,24 +31,9 @@
 
 
         <section>
-    <h2>Venue photos</h2>
-    <p class="admin-description">Review photos uploaded for this listing and see which one is primary.</p>
-
-    @forelse ($venue->images as $image)
-        <figure>
-            <img src="{{ $image->image_url }}"
-                 alt="Photo of {{ $venue->name }}"
-                 width="240"
-                 loading="lazy">
-
-            @if ($image->is_primary)
-                <figcaption><strong>Primary photo</strong></figcaption>
-            @endif
-        </figure>
-    @empty
-        <p>No photos have been uploaded for this venue.</p>
-    @endforelse
-</section>
+            <h2>Venue photos</h2>
+            <x-venue-photo-gallery :venue="$venue" />
+        </section>
 
 
 
