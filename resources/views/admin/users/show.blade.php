@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <div class="admin-record">
+    <div class="admin-record cv-detail-page">
 
         @if (session('success'))
             <p role="status">{{ session('success') }}</p>
@@ -19,7 +19,7 @@
 
         <header class="admin-record-header">
             <div>
-                <h1>User Details</h1>
+                <h1>{{ $user->name }}</h1>
                 <p class="admin-description">Review the account’s contact details, access role, and current status.</p>
             </div>
 
@@ -36,33 +36,34 @@
             </form>
         </header>
 
-        <section class="user-details">
-
-            <h2>{{ $user->name }}</h2>
-
-            <dl>
-                <dt>User ID</dt>
-                <dd>{{ $user->id }}</dd>
-
-                <dt>Name</dt>
-                <dd>{{ $user->name }}</dd>
-
-                <dt>Email</dt>
-                <dd>{{ $user->email }}</dd>
-
-                <dt>Phone</dt>
-                <dd>{{ $user->phone ?? 'Not provided' }}</dd>
-
-                <dt>Role</dt>
-                <dd>{{ $user->role }}</dd>
-
-                <dt>Status</dt>
-                <dd>{{ $user->status }}</dd>
-
-                <dt>Registration Date</dt>
-                <dd>{{ $user->created_at->format('Y-m-d H:i') }}</dd>
+        <section class="dashboard-panel" aria-labelledby="user-details-title">
+            <h2 id="user-details-title">Account details</h2>
+            <dl class="cv-detail-facts">
+                <div>
+                    <dt>Email</dt>
+                    <dd><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></dd>
+                </div>
+                <div>
+                    <dt>Phone</dt>
+                    <dd>{{ $user->phone ?? 'Not provided' }}</dd>
+                </div>
+                <div>
+                    <dt>Role</dt>
+                    <dd>{{ ucfirst(str_replace('_', ' ', $user->role)) }}</dd>
+                </div>
+                <div>
+                    <dt>Status</dt>
+                    <dd><x-admin.table-status :status="$user->status" /></dd>
+                </div>
+                <div>
+                    <dt>User ID</dt>
+                    <dd>{{ $user->id }}</dd>
+                </div>
+                <div>
+                    <dt>Registered on</dt>
+                    <dd>{{ $user->created_at->format('d M Y, H:i') }}</dd>
+                </div>
             </dl>
-
         </section>
 
     </div>

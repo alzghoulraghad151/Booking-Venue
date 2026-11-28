@@ -3,65 +3,65 @@
 @section('title', $venue->name)
 
 @section('content')
-    <div class="site-container site-page">
-        <h1>{{ $venue->name }}</h1>
-        <p>{{ $venue->address }}</p>
-
-        @if ($venue->description)
-            <p>{{ $venue->description }}</p>
-        @endif
+    <div class="site-container site-page nvp-venue">
+        <header>
+            <h1>{{ $venue->name }}</h1>
+            <p>{{ $venue->address }}</p>
+            @if (filled($venue->description))
+                <p>{{ $venue->description }}</p>
+            @endif
+        </header>
 
         @if ($venue->images->isNotEmpty())
-            <section>
-                <h2>Venue Gallery</h2>
-
-                @foreach ($venue->images as $image)
-                    <img src="{{ $image->image_url }}"
-                         alt="{{ $venue->name }}"
-                         width="280" loading="lazy">
-                @endforeach
+            <section class="nvp-panel" aria-labelledby="public-venue-gallery">
+                <h2 id="public-venue-gallery">Venue Gallery</h2>
+                <div class="nvp-venue-photos">
+                    @foreach ($venue->images as $image)
+                        <img src="{{ $image->image_url }}" alt="{{ $venue->name }} · Photo {{ $loop->iteration }}" loading="lazy">
+                    @endforeach
+                </div>
             </section>
         @endif
 
-        <section>
-            <h2>Spaces</h2>
-
+        <section class="nvp-venue-spaces" aria-labelledby="public-venue-spaces">
+            <h2 id="public-venue-spaces">Spaces</h2>
             @forelse ($venue->spaces as $space)
-                <article>
+                <article class="nvp-panel nvp-venue-space">
                     <h3><a href="{{ route('spaces.show', $space) }}">{{ $space->name }}</a></h3>
 
-                   @foreach ($space->images as $image)
-                       @if (\Illuminate\Support\Str::startsWith($image->image_url, 'https://'))
-                           <img src="{{ $image->image_url }}"
-                                alt="{{ $space->name }}"
-                                width="220" loading="lazy">
-                       @endif
-                   @endforeach
+                    <div class="nvp-venue-photos">
+                        @foreach ($space->images as $image)
+                            @if (Str::startsWith($image->image_url, 'https://'))
+                                <img src="{{ $image->image_url }}" alt="{{ $space->name }} · Photo {{ $loop->iteration }}" loading="lazy">
+                            @endif
+                        @endforeach
+                    </div>
 
                     @if ($space->description)
                         <p>{{ $space->description }}</p>
                     @endif
 
-                    <p>
-                        Capacity: {{ $space->capacity }}
-                        {{ $space->capacity == 1 ? 'guest' : 'guests' }}
-                    </p>
-
-                    @if ($space->hourly_rate !== null)
-                        <p>{{ $space->hourly_rate }} JOD per hour</p>
-                    @endif
+                    <dl class="nvp-venue-facts">
+                        <div>
+                            <dt>Capacity</dt>
+                            <dd>{{ number_format($space->capacity) }} {{ Str::plural('guest', $space->capacity) }}</dd>
+                        </div>
+                        @if ($space->hourly_rate !== null)
+                            <div>
+                                <dt>Hourly rate</dt>
+                                <dd>{{ $space->hourly_rate }} JOD</dd>
+                            </div>
+                        @endif
+                    </dl>
 
                     <h4>Space Layouts</h4>
-
-                    <ul>
+                    <ul class="nvp-venue-layouts">
                         @forelse ($space->spaceLayouts as $layout)
                             <li>
-                                {{ $layout->name }} — {{ $layout->capacity }}
-                                {{ $layout->capacity == 1 ? 'guest' : 'guests' }}
-
+                                <strong>{{ $layout->name }}</strong>
+                                <span>{{ number_format($layout->capacity) }} {{ Str::plural('guest', $layout->capacity) }}</span>
                                 @if ($layout->eventTypes->isNotEmpty())
-                                    <br>
-                                    Event types: {{ $layout->eventTypes->pluck('name')->join(', ') }}
+                                    <span>{{ $layout->eventTypes->pluck('name')->join(', ') }}</span>
                                 @endif
                             </li>
                         @empty
