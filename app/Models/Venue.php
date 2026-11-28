@@ -47,6 +47,7 @@ class Venue extends Model
             'is_active_by_owner' => 'boolean',
         ];
     }
+
 }
 
 

@@ -7,11 +7,7 @@ use App\Models\BookingDetail;
 use App\Models\Space;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Decides whether a pending booking can be confirmed by the venue owner.
- *
- * confirm() returns NULL on success, or a human readable failure message.
- */
+
 class AvailabilityService
 {
     public function confirm(int $bookingId, int $ownerId): ?string
