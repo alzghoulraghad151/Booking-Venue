@@ -6,27 +6,15 @@ use App\Models\Package;
 use App\Models\Space;
 use Carbon\CarbonInterface;
 
-
 class BookingPriceCalculator
 {
-  
+   
     public const COMMISSION_RATE = 10;
 
+   
     public const PACKAGE_INCLUDED_HOURS = 1;
 
-    /**
-     * @return array{
-     *     hours: float,
-     *     hourly_rate: float,
-     *     space_price: float,
-     *     package_price: float,
-     *     total: float,
-     *     pricing_type: string,
-     *     unit_price: float,
-     *     commission_rate: int,
-     *     commission_amount: float
-     * }
-     */
+  
     public function calculate(Space $space, ?Package $package, CarbonInterface $start, CarbonInterface $end): array
     {
         $seconds = max(0, $end->getTimestamp() - $start->getTimestamp());

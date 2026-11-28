@@ -21,6 +21,7 @@ class PublicBookingController extends Controller
         $selection = $request->resolved();
         $space = $selection['space']->loadMissing(['venue.images', 'images']);
 
+    
         $imageUrl = $space->images
             ->sortBy([['is_primary', 'desc'], ['id', 'asc']])
             ->concat($space->venue?->images->sortBy([['is_primary', 'desc'], ['id', 'asc']]) ?? [])
@@ -46,15 +47,16 @@ class PublicBookingController extends Controller
         $layout = $selection['layout'];
         $eventType = $selection['eventType'];
         $package = $selection['package'];
-        $guestCount = $selection['guestCount']; 
+        $guestCount = $selection['guestCount'];
 
+      
         $start = $selection['start']->setTimezone('UTC');
         $end = $selection['end']->setTimezone('UTC');
 
      
         $price = $calculator->calculate($space, $package, $start, $end);
 
-      
+       
         $overlapsConfirmed = BookingDetail::query()
             ->where('space_id', $space->getKey())
             ->where('start_at', '<', $end)
@@ -85,7 +87,7 @@ class PublicBookingController extends Controller
             ]);
         });
 
-     
+       
         $redirect = redirect()->route('my-bookings.index')
             ->with('success', 'Your booking request was sent. The venue owner will review it.');
 
@@ -96,7 +98,8 @@ class PublicBookingController extends Controller
         return $redirect;
     }
 
-
+   
+    
     private function resolveImageUrl(?string $value): ?string
     {
         $path = trim((string) $value);
