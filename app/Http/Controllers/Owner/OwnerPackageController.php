@@ -35,7 +35,7 @@ class OwnerPackageController extends Controller
         $query->where('is_active', $status === 'active');
     }
 
-    $packages = $query->get();
+    $packages = $query->orderByDesc('created_at')->orderByDesc('id')->paginate(6)->withQueryString();
 
     return view('owner.packages.index', compact('packages', 'search', 'status'));
 }

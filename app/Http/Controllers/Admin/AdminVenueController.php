@@ -34,7 +34,7 @@ class AdminVenueController extends Controller
         }
 
         $venues = $query->latest()
-            ->paginate(15)
+            ->paginate(6)
             ->appends($filters);
 
         return view('admin.venues.index', [
