@@ -6,6 +6,8 @@
 @section('content')
     <x-admin.list-heading title="My Spaces" description="Find and manage spaces across your venues."
         :action-url="route('owner.spaces.create')" action-label="Add space" />
+    <div class="cv-data-list">
+
 <div>
 
         @if (session('success'))
@@ -19,56 +21,26 @@
             </ul>
         @endif
 
-        <x-owner.filter-panel form-id="owner-spaces-filters" :action="route('owner.spaces.index')"
-            description="Find spaces by name or venue and filter by status.">
-            <div>
-                <label for="search">Search</label>
-                <input id="search" type="search" name="search" placeholder="Search by space or venue name" value="{{ $filters['search'] }}">
-            </div>
-
-            <div>
-                <label for="status">Status</label>
-                <select id="status" name="status">
+        <x-admin.table-filters :action="route('owner.spaces.index')">
+        <div class="cv-field cv-field--search">
+            <label for="owner-spaces-index-search">Search</label>
+            <input type="search" placeholder="Space or venue name" id="owner-spaces-index-search" name="search" value="{{ $filters['search'] }}">
+        </div>
+        <div class="cv-field">
+            <label for="owner-spaces-index-status">Status</label>
+            <select id="owner-spaces-index-status" name="status">
                     <option value="">All statuses</option>
                     <option value="active" @selected($filters['status'] === 'active')>Active</option>
                     <option value="inactive" @selected($filters['status'] === 'inactive')>Inactive</option>
                     <option value="maintenance" @selected($filters['status'] === 'maintenance')>Maintenance</option>
                 </select>
-            </div>
-
-            <div>
-                <label for="sort">Sort by</label>
-                <select id="sort" name="sort">
-                    <option value="created_at" @selected($filters['sort'] === 'created_at')>Date added</option>
-                    <option value="name" @selected($filters['sort'] === 'name')>Name</option>
-                    <option value="capacity" @selected($filters['sort'] === 'capacity')>Capacity</option>
-                    <option value="hourly_rate" @selected($filters['sort'] === 'hourly_rate')>Hourly rate</option>
-                    <option value="status" @selected($filters['sort'] === 'status')>Status</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="direction">Direction</label>
-                <select id="direction" name="direction">
-                    <option value="asc" @selected($filters['direction'] === 'asc')>Ascending</option>
-                    <option value="desc" @selected($filters['direction'] === 'desc')>Descending</option>
-                </select>
-            </div>
-
-            <div>
-                <label for="per_page">Spaces per page</label>
-                <select id="per_page" name="per_page">
-                    <option value="5" @selected($filters['per_page'] === '5')>5 spaces</option>
-                    <option value="10" @selected($filters['per_page'] === '10')>10 spaces</option>
-                    <option value="20" @selected($filters['per_page'] === '20')>20 spaces</option>
-                    <option value="50" @selected($filters['per_page'] === '50')>50 spaces</option>
-                </select>
-            </div>
-        </x-owner.filter-panel>
+        </div>
+    </x-admin.table-filters>
 
         <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="My Spaces table">
-        <table class="dashboard-table">
+        <table class="dashboard-table cv-table-balanced cv-table-aligned" data-table-kind="owner-spaces-index">
+            <colgroup><col style="width: 8%"><col style="width: 22%"><col style="width: 22%"><col style="width: 9%"><col style="width: 12%"><col style="width: 12%"><col style="width: 15%"></colgroup>
             <thead>
                 <tr>
                     <th>Image</th>
@@ -95,7 +67,7 @@
                         <td>{{ $space->venue->name }}</td>
                         <td>{{ $space->capacity }}</td>
                         <td>{{ number_format((float) $space->hourly_rate, 2) }}</td>
-                        <td>{{ ucfirst($space->status) }}</td>
+                        <td><x-admin.table-status :status="$space->status" /></td>
                         <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.spaces.edit', $space) }}" aria-label="Edit" title="Edit"><x-admin.table-action-icon name="edit" /></a>
@@ -114,6 +86,8 @@
         </table>
         </div>
         {{ $spaces->links('components.admin.pagination') }}
+    </div>
+
     </div>
 
     </div>

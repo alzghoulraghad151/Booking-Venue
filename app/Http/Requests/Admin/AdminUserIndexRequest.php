@@ -33,7 +33,6 @@ class AdminUserIndexRequest extends FormRequest
 
             'direction' => ['nullable', 'in:asc,desc'],
 
-            'per_page' => ['nullable', 'in:5,10,20,50'],
         ];
     }
 }
