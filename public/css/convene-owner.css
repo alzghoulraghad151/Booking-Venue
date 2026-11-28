@@ -157,3 +157,39 @@
     align-self: end;
     justify-content: flex-end;
 }
+
+/* Space layout form: type dropdown with an icon preview; the name field only for "Other"
+   (owner/space-layouts/fields). Works on the page and inside the edit dialog. */
+.owner-layout-type,
+.owner-layout-custom { display: grid; gap: .35rem; min-width: 0; }
+.owner-layout-type__control { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .6rem; align-items: center; }
+.owner-layout-type__icons {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--convene-border, #CFD0D1);
+    border-radius: .65rem;
+    background: #F7F5F0;
+    color: #0E1F38;
+}
+.owner-layout-type__icons > span { display: none; }
+.owner-layout-type__icons svg { display: block; width: 26px; height: 26px; }
+.owner-layout-type__hint { margin: 0; color: #5F6B7A; font-size: .85rem; }
+.owner-layout-custom label span { color: #5F6B7A; font-weight: 400; }
+
+/* Show the icon of the selected type (the generic one before a choice). */
+.owner-layout-type:has(option[value=""]:checked) [data-layout-icon="other"],
+.owner-layout-type:has(option[value="theatre"]:checked) [data-layout-icon="theatre"],
+.owner-layout-type:has(option[value="banquet"]:checked) [data-layout-icon="banquet"],
+.owner-layout-type:has(option[value="boardroom"]:checked) [data-layout-icon="boardroom"],
+.owner-layout-type:has(option[value="classroom"]:checked) [data-layout-icon="classroom"],
+.owner-layout-type:has(option[value="u-shape"]:checked) [data-layout-icon="u-shape"],
+.owner-layout-type:has(option[value="cabaret"]:checked) [data-layout-icon="cabaret"],
+.owner-layout-type:has(option[value="standing"]:checked) [data-layout-icon="standing"],
+.owner-layout-type:has(option[value="other"]:checked) [data-layout-icon="other"] { display: block; }
+
+/* The "Other" name is only needed for "Other" (browsers without :has() always show it). */
+@supports selector(:has(*)) {
+    form:not(:has(#type option[value="other"]:checked)) .owner-layout-custom { display: none; }
+}

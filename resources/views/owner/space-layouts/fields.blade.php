@@ -19,10 +19,35 @@
     </select>
 </div>
 
-<div>
-    <label for="name">Layout Name</label>
-    <input id="name" name="name" maxlength="100"
-           value="{{ old('name', $layout->name ?? '') }}" required>
+{{-- The owner picks the type; the stored name becomes "<space name> <type>" and the type sets
+     the icon guests see. Only "Other" asks for a name. The icon preview and the name field
+     follow the selected option with CSS :has() (convene-owner.css), so no script is needed. --}}
+@php
+    $selectedType = old('type', $layout->type ?? '');
+    $customName = old('custom_name', isset($layout) && $layout->exists && $layout->hasCustomName()
+        ? $layout->shortName($layout->space->name ?? '') : '');
+@endphp
+<div class="owner-layout-type">
+    <label for="type">Layout type</label>
+    <div class="owner-layout-type__control">
+        <span class="owner-layout-type__icons" aria-hidden="true">
+            @foreach (\App\Models\SpaceLayout::TYPES as $typeKey => $typeLabel)
+                <span data-layout-icon="{{ $typeKey }}">@include('public.spaces.partials.icon', ['name' => \App\Models\SpaceLayout::iconFor($typeKey)])</span>
+            @endforeach
+        </span>
+        <select id="type" name="type" required>
+            <option value="">Select a layout type</option>
+            @foreach (\App\Models\SpaceLayout::TYPES as $typeKey => $typeLabel)
+                <option value="{{ $typeKey }}" @selected($selectedType === $typeKey)>{{ $typeLabel }}</option>
+            @endforeach
+        </select>
+    </div>
+    <p class="owner-layout-type__hint">Guests see this name and its icon on your space page.</p>
+</div>
+
+<div class="owner-layout-custom">
+    <label for="custom_name">Layout name <span>(for "Other")</span></label>
+    <input id="custom_name" name="custom_name" maxlength="60" value="{{ $customName }}" placeholder="e.g. Hollow square">
 </div>
 
 <div>
