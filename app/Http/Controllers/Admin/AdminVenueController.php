@@ -55,12 +55,6 @@ class AdminVenueController extends Controller
 
 
 
-
-
-
-
-
-
 public function approve(Venue $venue): RedirectResponse
 {
     return $this->review($venue, 'approved');
@@ -83,12 +77,12 @@ private function review(Venue $venue, string $status): RedirectResponse
             ->route('admin.venues.show', $venue)
             ->withErrors(['review' => 'Only pending venues can be reviewed.']);
     }
-
     return redirect()
         ->route('admin.venues.show', $venue)
         ->with('success', "Venue {$status}.");
-}
+   
 
+}
 
 
 

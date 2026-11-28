@@ -6,21 +6,12 @@ use App\Models\Package;
 use App\Models\Space;
 use Carbon\CarbonInterface;
 
-/**
- * Single source of truth for the price of one booking detail.
- *
- * Without a package:
- *   total = space.hourly_rate x hours
- * With a package (the package price already includes 1 hour of the space):
- *   total = package price + space.hourly_rate x (hours - 1)
- *   (never less than the package price: if hours <= 1 there are no extra hours)
- */
+
 class BookingPriceCalculator
 {
-    /** Same platform commission used in OwnerBookingController. */
+  
     public const COMMISSION_RATE = 10;
 
-    /** Hours of the space that are already included in a package price. */
     public const PACKAGE_INCLUDED_HOURS = 1;
 
     /**
@@ -44,7 +35,6 @@ class BookingPriceCalculator
         $hourlyRate = (float) $space->hourly_rate;
         $packagePrice = $package ? round((float) $package->price, 2) : 0.0;
 
-        // With a package, the first hour of the space is included in the package price.
         $billableHours = $package ? max(0.0, $hours - self::PACKAGE_INCLUDED_HOURS) : $hours;
         $spacePrice = round($hourlyRate * $billableHours, 2);
         $total = round($spacePrice + $packagePrice, 2);

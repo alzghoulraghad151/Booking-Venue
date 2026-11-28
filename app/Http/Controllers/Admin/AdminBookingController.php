@@ -64,7 +64,7 @@ class AdminBookingController extends Controller
         $bookings = $query->paginate(10)
             ->withQueryString();
 
-        // withTrashed(): venues deleted later can still be used to filter their old bookings.
+  
         $venues = Venue::withTrashed()->orderBy('name')->get(['id', 'name']);
 
         return view('admin.bookings.list', compact('bookings', 'venues', 'filters'));
