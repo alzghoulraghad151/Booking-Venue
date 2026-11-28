@@ -4,15 +4,27 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <div class="admin-record owner-record">
-    <h1>{{ $layout->name }}</h1>
+    <div class="admin-record owner-record cv-detail-page">
+        <header class="admin-record-header">
+            <h1>{{ $layout->name }}</h1>
+            <a class="admin-button admin-button--outline" href="{{ route('owner.space-layouts.index') }}">Back to Space Layouts</a>
+        </header>
 
-    <section class="dashboard-panel" aria-label="Layout details">
-    <p>Space: {{ $layout->space->name }}</p>
-    <p>Capacity: {{ $layout->capacity }}</p>
-    <p>Event Types: {{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</p>
-    </section>
-
-    <a class="admin-button admin-button--navy" href="{{ route('owner.space-layouts.index') }}">Back to Space Layouts</a>
+        <section class="dashboard-panel" aria-label="Layout details">
+            <dl class="cv-detail-facts">
+                <div>
+                    <dt>Space</dt>
+                    <dd>{{ $layout->space->name }}</dd>
+                </div>
+                <div>
+                    <dt>Capacity</dt>
+                    <dd>{{ number_format($layout->capacity) }} {{ Str::plural('guest', $layout->capacity) }}</dd>
+                </div>
+                <div>
+                    <dt>Event Types</dt>
+                    <dd>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</dd>
+                </div>
+            </dl>
+        </section>
     </div>
 @endsection
