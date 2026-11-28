@@ -1,0 +1,514 @@
+.convene-dashboard {
+    --dashboard-border: var(--nv-line, #dbdbda);
+    --dashboard-ink: var(--convene-navy);
+    --dashboard-accent: var(--convene-warm);
+    --dashboard-muted: var(--convene-sage);
+    --dashboard-surface: #fffdf9;
+    --revenue-current-color: var(--dashboard-accent);
+    --revenue-previous-color: #b0646c;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-areas: "insights insights" "activity geography" "bookings operations";
+    align-items: start;
+    gap: var(--admin-ui-gap, 20px);
+}
+
+.convene-dashboard-card {
+    min-width: 0;
+    padding: clamp(16px, 2vw, 25px);
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--admin-ui-radius);
+    background: var(--dashboard-surface);
+    color: var(--dashboard-ink);
+}
+
+.convene-dashboard-insights { grid-area: insights; }
+.convene-dashboard-activity {
+    grid-area: activity;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 14px;
+}
+.convene-dashboard-geography {
+    grid-area: geography;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+}
+.convene-dashboard-geography .convene-map-figure { flex: 1; }
+.convene-dashboard-bookings { grid-area: bookings; align-self: stretch; }
+.convene-dashboard-operations {
+    grid-area: operations;
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    min-width: 0;
+}
+
+.convene-dashboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+    margin-bottom: 16px;
+}
+
+.convene-dashboard .convene-dashboard-header h2 {
+    margin: 0;
+    font-size: clamp(19px, 2vw, 25px);
+    line-height: 1.2;
+}
+
+.convene-dashboard-header p {
+    margin: 5px 0 0;
+    color: var(--dashboard-muted);
+    font-size: .9rem;
+}
+
+.convene-dashboard-header a,
+#admin-content .convene-bookings-reset,
+.convene-dashboard-table a,
+.convene-dashboard-venue-list a {
+    color: var(--dashboard-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.convene-dashboard-header a:hover,
+.convene-dashboard-table a:hover,
+.convene-dashboard-venue-list a:hover { text-decoration: underline; }
+
+.convene-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+}
+
+.convene-dashboard-stats > div {
+    padding: 12px clamp(10px, 1.3vw, 18px);
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+    background: var(--dar-ivory);
+}
+
+.convene-dashboard-stats > div:has(.convene-dashboard-money),
+.convene-dashboard-finance > div { container-type: inline-size; }
+
+.convene-dashboard-stats > div:nth-child(2) { background: var(--dar-brass-wash); }
+.convene-dashboard-stats > div:nth-child(3) { background: var(--dar-stone); }
+
+.convene-dashboard-stats dt,
+.convene-dashboard-finance dt { color: var(--dashboard-muted); font-size: .85rem; }
+
+.convene-dashboard-stats dd,
+.convene-dashboard-finance dd,
+.convene-dashboard-payment-status dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.convene-dashboard-stats dd:first-of-type {
+    margin: 3px 0;
+    font-size: clamp(20px, 2.25vw, 31px);
+    font-weight: 600;
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+}
+
+.convene-dashboard-stats dd:last-of-type { color: var(--dashboard-muted); font-size: .78rem; }
+
+.convene-dashboard-money { white-space: nowrap; }
+.convene-dashboard-stats dd.convene-dashboard-money { font-size: min(clamp(20px, 2.25vw, 31px), max(15px, 22cqi)); }
+.convene-dashboard-stats small { color: var(--dashboard-muted); font-size: .6em; }
+
+.convene-revenue-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-bottom: 8px;
+    color: var(--dashboard-muted);
+    font-size: .78rem;
+}
+
+.convene-revenue-legend span::before {
+    display: inline-block;
+    width: .65em;
+    height: .65em;
+    margin-inline-end: 5px;
+    border-radius: 2px;
+    background: var(--revenue-current-color);
+    content: "";
+}
+
+.convene-revenue-legend span:nth-child(2)::before { background: var(--revenue-previous-color); }
+
+.convene-revenue-plot {
+    display: grid;
+    flex: 1;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: minmax(clamp(130px, 15vw, 210px), 1fr) auto;
+    column-gap: clamp(6px, 1vw, 12px);
+    margin-top: 12px;
+}
+
+.convene-revenue-plot::before {
+    grid-area: 1 / 2;
+    background:
+        linear-gradient(var(--dashboard-border), var(--dashboard-border)) top / 100% 1px no-repeat,
+        repeating-linear-gradient(to bottom, transparent 0 calc(25% - 1px), var(--dashboard-border) calc(25% - 1px) 25%);
+    content: "";
+}
+
+.convene-revenue-axis {
+    display: grid;
+    grid-area: 1 / 1;
+    grid-template-rows: repeat(4, minmax(0, 1fr)) 0;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--dashboard-muted);
+    font-size: .72rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    text-align: end;
+    white-space: nowrap;
+}
+
+.convene-revenue-axis li { transform: translateY(-50%); }
+
+.convene-activity-chart {
+    display: grid;
+    grid-area: 1 / 2 / -1;
+    grid-template-columns: repeat(var(--revenue-columns, 7), minmax(0, 1fr));
+    grid-template-rows: subgrid;
+    column-gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.convene-activity-chart li > span {
+    display: block;
+    margin-top: 7px;
+    color: var(--dashboard-muted);
+    font-size: .8rem;
+}
+
+.convene-activity-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(2px, .5vw, 5px);
+}
+
+.convene-activity-chart li:not([hidden]) {
+    position: relative;
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    border-radius: 5px;
+}
+
+.convene-activity-chart li:focus-visible { outline: 2px solid var(--dashboard-accent); }
+
+.convene-activity-bar {
+    width: min(28%, 26px);
+    height: var(--bar-height);
+    border-radius: 5px 5px 0 0;
+    background: var(--revenue-current-color);
+}
+
+.convene-activity-bar--previous { background: var(--revenue-previous-color); }
+
+.convene-revenue-tooltip {
+    position: absolute;
+    z-index: 1;
+    top: 6px;
+    left: 50%;
+    display: none;
+    width: max-content;
+    padding: 5px 8px;
+    border-radius: 5px;
+    background: var(--dashboard-ink);
+    color: #fff;
+    transform: translateX(-50%);
+    font-size: .74rem;
+    text-align: left;
+    pointer-events: none;
+}
+
+.convene-activity-chart li:is(:hover, :focus-visible) .convene-revenue-tooltip { display: grid; }
+.convene-activity-chart li:nth-child(-n+2) .convene-revenue-tooltip { left: 2px; transform: none; }
+.convene-activity-chart li:nth-last-child(-n+2) .convene-revenue-tooltip { right: 2px; left: auto; transform: none; }
+.convene-revenue-tooltip span + span { color: #d9dfe4; }
+.convene-revenue-note { margin: 8px 0 0; color: var(--dashboard-muted); font-size: .75rem; }
+.convene-dashboard-activity .convene-revenue-note { margin: 0; }
+
+.convene-map-figure {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 230px;
+    margin: 0 0 12px;
+    padding: 8px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 12px;
+    background: repeating-linear-gradient(0deg, transparent 0 25px, var(--dashboard-border) 25px 26px),
+        repeating-linear-gradient(90deg, var(--dar-ivory) 0 25px, var(--dashboard-border) 25px 26px);
+}
+
+.convene-jordan-map { display: block; width: min(100%, 245px); height: 245px; overflow: visible; }
+.convene-jordan-map [data-region] {
+    fill: #d9dfe4;
+    stroke: var(--dashboard-surface);
+    stroke-width: 1.2px;
+    vector-effect: non-scaling-stroke;
+    cursor: pointer;
+    transition: fill .15s ease;
+}
+
+.convene-jordan-map [data-region][data-has-amount="true"] { fill: #aab8c7; }
+.convene-jordan-map [data-region]:is(:hover, :focus-visible) { fill: #b0646c; }
+.convene-jordan-map [data-region][aria-pressed="true"],
+.convene-jordan-map [data-region][aria-pressed="true"]:is(:hover, :focus-visible) { fill: var(--dashboard-accent); }
+.convene-jordan-map [data-region]:focus-visible { outline: none; stroke: var(--dashboard-ink); stroke-width: 2px; }
+
+.convene-map-tooltip {
+    position: absolute;
+    z-index: 1;
+    top: var(--tip-y, 50%);
+    left: var(--tip-x, 50%);
+    width: max-content;
+    max-width: calc(100% - 12px);
+    padding: 7px 11px;
+    border-radius: 8px;
+    background: var(--dashboard-ink);
+    color: #fff;
+    box-shadow: var(--nv-shadow-sm);
+    pointer-events: none;
+}
+
+.convene-map-tooltip strong,
+.convene-map-tooltip span { display: block; }
+.convene-map-tooltip span { color: #e0e5eb; font-size: .79rem; }
+
+:is(.convene-map-select, .convene-revenue-filter) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+:is(.convene-map-select, .convene-revenue-filter) select {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 8px;
+    background: var(--dashboard-surface);
+    color: var(--dashboard-ink);
+    font: inherit;
+}
+
+.convene-revenue-filter select { flex: 0 1 auto; }
+
+.convene-map-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: var(--dar-brass-wash);
+    font-size: .84rem;
+}
+
+.convene-map-summary span { color: var(--dashboard-muted); }
+.convene-map-revenue {
+    display: flex;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 8px;
+    margin-top: 5px;
+    padding-top: 5px;
+    border-top: 1px solid var(--dashboard-border);
+}
+.convene-map-revenue strong { font-variant-numeric: tabular-nums; }
+.convene-map-credit { display: grid; gap: 3px; margin-top: 8px; color: var(--dashboard-muted); font-size: .72rem; }
+.convene-map-credit a { color: inherit; }
+
+.convene-dashboard-table { overflow-x: auto; }
+.convene-dashboard-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .88rem; }
+.convene-dashboard-table :is(th, td) { padding: 10px; border-bottom: 1px solid var(--dashboard-border); }
+.convene-dashboard-bookings .convene-dashboard-table table tbody td:not([colspan]) {
+    height: auto;
+    padding-block: 7px;
+}
+.convene-dashboard-table th { background: var(--dar-ivory); color: var(--dashboard-muted); font-size: .78rem; white-space: nowrap; }
+.convene-dashboard-table tbody tr:last-child td { border-bottom: 0; }
+.convene-dashboard-table tbody tr:hover { background: var(--dar-ivory); }
+.convene-dashboard-table td:not(:nth-child(2)) { white-space: nowrap; }
+.convene-dashboard-table td { overflow-wrap: anywhere; }
+
+.convene-bookings-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-inline-start: auto;
+}
+
+#admin-content .convene-bookings-reset {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font: inherit;
+    font-weight: 600;
+}
+
+#admin-content .convene-bookings-reset[hidden] { display: none; }
+#admin-content .convene-bookings-reset:hover { background: transparent; }
+
+#admin-content .convene-booking-sort {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    max-width: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    white-space: inherit;
+}
+
+#admin-content .convene-booking-sort:hover {
+    background: transparent;
+    color: inherit;
+}
+
+.convene-bookings-reset:not(:disabled),
+.convene-booking-sort:not(:disabled),
+.convene-dashboard-table tr[data-booking-row] { cursor: pointer; }
+.convene-dashboard-table th:not([aria-sort]) .convene-booking-sort-arrow { display: none; }
+.convene-booking-sort-arrow { font-size: .72em; }
+.convene-dashboard-table th[aria-sort="ascending"] .convene-booking-sort-arrow::before { content: "▲"; }
+.convene-dashboard-table th[aria-sort="descending"] .convene-booking-sort-arrow::before { content: "▼"; }
+
+.convene-dashboard-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--dar-stone);
+    font: 600 .73rem/1.5 var(--admin-ui-body);
+    vertical-align: middle;
+}
+
+.convene-dashboard-badge[data-status="pending"] { background: #f3e9d6; color: #6b4b18; }
+.convene-dashboard-badge:is([data-status="confirmed"], [data-status="completed"]) { background: #e1ede6; color: #28513a; }
+.convene-dashboard-badge:is([data-status="cancelled"], [data-status="rejected"]) { background: var(--dar-brass-wash); color: var(--dashboard-accent); }
+
+.convene-dashboard-finance,
+.convene-dashboard-payment-status { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; }
+
+.convene-dashboard-finance > div,
+.convene-dashboard-payment-status > div { padding: 9px 11px; border-radius: 9px; background: var(--dar-ivory); }
+.convene-dashboard-finance > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.convene-dashboard-finance dd {
+    margin-top: auto;
+    font-size: clamp(12px, 15cqi, 22px);
+    font-weight: 600;
+}
+.convene-dashboard-payments small { color: var(--dashboard-muted); font: 500 .72rem var(--admin-ui-body); }
+.convene-dashboard-payments h3 { margin: 18px 0 7px; font-size: 1rem; }
+.convene-dashboard-payment-status > div { display: flex; justify-content: space-between; gap: 3px 9px; flex-wrap: wrap; font-size: .83rem; }
+.convene-dashboard-payment-status dd { font-weight: 600; }
+
+.convene-dashboard-review > p { margin-bottom: 0; color: var(--dashboard-muted); }
+.convene-dashboard-venue-list { margin: 0; padding: 0; list-style: none; }
+.convene-dashboard-venue-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 8px 0; }
+.convene-dashboard-venue-list li + li { border-top: 1px solid var(--dashboard-border); }
+.convene-dashboard-venue-list span { color: var(--dashboard-muted); font-size: .85rem; }
+
+@media (width > 1030px) {
+    .convene-dashboard-bookings {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .convene-dashboard-table { flex: 1; }
+    .convene-dashboard-table table { height: 100%; table-layout: fixed; }
+    #admin-content .convene-dashboard-table :is(th, td) { padding-inline: 12px; }
+    .convene-dashboard-table th:first-child { width: 5.75rem; }
+    .convene-dashboard-table th:nth-child(3) { width: 7.75rem; }
+    .convene-dashboard-table th:last-child { width: 6.75rem; }
+    .convene-booking-venue-name {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+@media (1030px < width <= 1320px) {
+    #admin-content .convene-dashboard-table :is(th, td) { padding-inline: 8px; }
+    .convene-dashboard-table th:first-child { width: 5rem; }
+    .convene-dashboard-table th:nth-child(3) { width: 6.5rem; }
+    .convene-dashboard-table th:last-child { width: 6rem; }
+}
+
+@media (1030px < width <= 1170px) {
+    .convene-dashboard {
+        grid-template-columns: minmax(0, 1.6fr) minmax(0, .24fr) minmax(0, .76fr);
+        grid-template-areas: "insights insights insights" "activity geography geography" "bookings bookings operations";
+    }
+
+    .convene-dashboard-table th:first-child { width: 4.25rem; white-space: normal; }
+    .convene-dashboard-table th:nth-child(3) { width: 6.25rem; }
+    #admin-content .convene-dashboard-table thead th { padding-block: 8px; }
+
+    .convene-dashboard-operations { gap: 12px; }
+    .convene-dashboard-operations > .convene-dashboard-card { padding: 13px; }
+    .convene-dashboard-operations .convene-dashboard-header { margin-bottom: 10px; }
+    .convene-dashboard .convene-dashboard-operations .convene-dashboard-header h2 { font-size: 19px; }
+    .convene-dashboard-payments h3 { margin: 12px 0 6px; }
+    .convene-dashboard-finance,
+    .convene-dashboard-payment-status { gap: 6px; }
+    .convene-dashboard-finance > div,
+    .convene-dashboard-payment-status > div { padding: 6px 7px; }
+}
+
+@media (max-width: 1030px) {
+    .convene-dashboard {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "insights" "activity" "geography" "bookings" "operations";
+    }
+}
+
+@media (max-width: 850px) {
+    .convene-dashboard-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .convene-dashboard-stats > div { grid-column: span 2; }
+    .convene-dashboard-stats > div:nth-child(-n+2) { grid-column: span 3; }
+}
