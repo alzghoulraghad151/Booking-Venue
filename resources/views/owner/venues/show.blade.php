@@ -16,7 +16,7 @@
             <div class="venue-detail-actions">
         <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">Edit Venue</a>
 <form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
-      onsubmit="return confirm('Archive this venue?')">
+      data-confirm-title="Archive this venue?" data-confirm="It will be hidden from organizers. You can restore it later." data-confirm-button="Archive venue">
     @csrf
     @method('DELETE')
 

@@ -45,7 +45,7 @@
                 <figure class="owner-space-image">
                     <img src="{{ $image->image_url }}" alt="{{ $space->name }}" loading="lazy">
                     @if ($space->images->count() > 1)
-                        <button class="owner-space-image__delete" type="submit" name="remove_images[]" value="{{ $image->id }}" aria-label="Delete image" title="Delete image" onclick="return confirm('Delete this image?')">
+                        <button class="owner-space-image__delete" type="submit" name="remove_images[]" value="{{ $image->id }}" aria-label="Delete image" title="Delete image" data-confirm-title="Delete this image?" data-confirm="The photo will be removed from this space." data-confirm-button="Delete image">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 14h10l1-14M9 7V4h6v3" /></svg>
                         </button>
                     @else

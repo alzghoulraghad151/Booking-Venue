@@ -4,7 +4,7 @@
    buttons and the toast. Palette: navy #0E1F38, ivory #F7F5F0, red #8A1F2C (+ alpha).
    ========================================================================== */
 
-.nbl { --nbr-navy: #0E1F38; --nbr-ivory: #F7F5F0; --nbr-red: #8A1F2C; }
+.nbl { --nbr-navy: #0E1F38; --nbr-ivory: #FFFFFF; --nbr-red: #8A1F2C; }
 
 /* ---------- Waiting bar ---------- */
 .nbr-bar { background: var(--nbr-navy); color: var(--nbr-ivory); }
@@ -77,7 +77,7 @@ html[dir="rtl"] .convene-site dialog.nbr-panel { inset: 0 auto 0 0; }
 
 .convene-site dialog.nbr-panel .nbr-head { display: block; position: relative; flex: none; padding: 26px 64px 22px 26px; background: var(--nbr-navy); color: var(--nbr-ivory); }
 html[dir="rtl"] .nbr-head { padding: 26px 26px 22px 64px; }
-.nbr-head::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: url('../images/convene-shemagh.jpg') center / 160px repeat; }
+.nbr-head::after { content: none; }
 .nbr-head__meta { margin: 0 0 6px; color: rgba(247, 245, 240, 0.65); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
 .convene-site .nbr-head__title { margin: 0; color: var(--nbr-ivory) !important; font: 500 26px/1.2 'Playfair Display', 'Amiri', serif !important; }
 .nbr-head__venue { margin: 6px 0 0; color: rgba(247, 245, 240, 0.78); font-size: 14px; }

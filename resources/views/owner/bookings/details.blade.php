@@ -226,13 +226,13 @@
                         <p>This decision applies to the entire booking. Confirming checks venue status, capacity, layout, package, and space availability.</p>
 
                         <div class="bk-decision-actions">
-                            <form action="{{ route('owner.bookings.confirm', $booking) }}" method="POST" data-delete-action="Confirm booking" data-delete-tone="primary" data-delete-message="Confirm this whole booking? The organizer will then be able to pay." onsubmit="return confirm('Confirm this whole booking?');">
+                            <form action="{{ route('owner.bookings.confirm', $booking) }}" method="POST" data-delete-action="Confirm booking" data-delete-tone="primary" data-delete-message="Confirm this whole booking? The organizer will then be able to pay." data-confirm-title="Confirm this booking?">
                                 @csrf
                                 @method('PATCH')
                                 <button class="button button--primary" type="submit">Confirm booking</button>
                             </form>
 
-                            <form action="{{ route('owner.bookings.reject', $booking) }}" method="POST" data-delete-action="Reject booking" data-delete-message="Reject this whole booking? This cannot be undone." onsubmit="return confirm('Reject this whole booking?');">
+                            <form action="{{ route('owner.bookings.reject', $booking) }}" method="POST" data-delete-action="Reject booking" data-delete-message="Reject this whole booking? This cannot be undone." data-confirm-title="Reject this booking?">
                                 @csrf
                                 @method('PATCH')
                                 <button class="button button--danger" type="submit">Reject booking</button>

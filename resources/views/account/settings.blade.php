@@ -37,7 +37,7 @@
                 <p role="alert">{{ $message }}</p>
             @enderror
 
-            <form method="POST" action="{{ route('account.destroy') }}">
+            <form method="POST" action="{{ route('account.destroy') }}" data-confirm-title="Delete your account?" data-confirm="Your account will be closed and you will be signed out. This can't be undone." data-confirm-button="Delete account">
                 @csrf
                 @method('DELETE')
 
@@ -97,7 +97,7 @@
             </div>
 
             <div class="settings-dialog-actions">
-                <button type="button" id="close-password-dialog">Cancel</button>
+                <button type="button" id="close-password-dialog">{{ __('Cancel') }}</button>
                 <button type="submit">Change password</button>
             </div>
         </form>

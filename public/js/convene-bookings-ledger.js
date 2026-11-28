@@ -111,11 +111,7 @@
         });
     }
 
-    /* ---------- Confirmations for cancel and delete (rows and dialog) ---------- */
-    root.addEventListener('submit', (e) => {
-        const form = e.target.closest('form[data-confirm]');
-        if (form && !window.confirm(form.dataset.confirm)) e.preventDefault();
-    });
+    /* Confirmations for cancel and delete use the shared convene-dialog.js (forms with data-confirm). */
 
     /* ---------- Rate in the status pill ---------- */
     root.querySelectorAll('[data-rate]').forEach((form) => {

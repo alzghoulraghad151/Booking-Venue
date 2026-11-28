@@ -81,11 +81,11 @@
     {{-- Compact navy band --}}
     <header class="nbl-band">
         <div class="nbl-wrap nbl-band__inner">
-            <h1>My bookings</h1>
+            <h1>{{ __('My bookings') }}</h1>
             <dl class="nbl-stats">
-                <div><dt>Upcoming</dt><dd>{{ $rows->where('upcoming', true)->count() }}</dd></div>
+                <div><dt>{{ __('Upcoming bookings') }}</dt><dd>{{ $rows->where('upcoming', true)->count() }}</dd></div>
                 <div><dt>Completed</dt><dd>{{ $counts['completed'] }}</dd></div>
-                <div><dt>Total spent</dt><dd><span class="nbl-num">{{ $money($spent) }}</span> <small>JOD</small></dd></div>
+                <div><dt>Total spent</dt><dd><span class="nbl-num">{{ $money($spent) }}</span> <small>{{ __('JOD') }}</small></dd></div>
             </dl>
         </div>
     </header>
@@ -168,7 +168,7 @@
                     </div>
 
                     <div class="nbl-z3">
-                        <p class="nbl-price"><span class="nbl-num">{{ $money($row->total) }}</span> <small>JOD</small></p>
+                        <p class="nbl-price"><span class="nbl-num">{{ $money($row->total) }}</span> <small>{{ __('JOD') }}</small></p>
                         <div class="nbl-badges">
                             <span class="nbl-status nbl-status--{{ $row->group }}">{{ ucfirst($row->status) }}</span>
                             @if ($row->review)
@@ -200,13 +200,13 @@
                         <dl class="nbl-dlg__grid">
                             <div><dt><i data-lucide="calendar"></i> Date</dt><dd>{{ $row->start?->format('l, j F Y') ?? '—' }}</dd></div>
                             <div><dt><i data-lucide="clock"></i> Time</dt><dd>{{ $row->start ? $row->start->format('H:i').' – '.$row->end?->format('H:i') : '—' }}</dd></div>
-                            <div><dt><i data-lucide="users"></i> Guests</dt><dd>{{ $row->guests ?: '—' }}</dd></div>
-                            <div><dt><i data-lucide="briefcase"></i> Event type</dt><dd>{{ $row->eventType ?: '—' }}</dd></div>
+                            <div><dt><i data-lucide="users"></i> {{ __('Guests') }}</dt><dd>{{ $row->guests ?: '—' }}</dd></div>
+                            <div><dt><i data-lucide="briefcase"></i> {{ __('Event type') }}</dt><dd>{{ $row->eventType ?: '—' }}</dd></div>
                             <div><dt><i data-lucide="layout-grid"></i> Layout</dt><dd>{{ $row->layout ?: '—' }}</dd></div>
                             <div><dt><i data-lucide="package"></i> Package</dt><dd>{{ $row->package ?: '—' }}</dd></div>
                             <div><dt><i data-lucide="receipt"></i> Booked on</dt><dd>{{ $b->created_at->timezone($tz)->format('j F Y') }}</dd></div>
                             <div><dt><i data-lucide="wallet"></i> Payment</dt><dd><span @class(['nbl-pay', 'is-paid' => $row->paid])>{{ $row->paid ? 'Paid' : 'Unpaid' }}</span></dd></div>
-                            <div class="nbl-dlg__total"><dt><i data-lucide="banknote"></i> Total price</dt><dd><span class="nbl-num">{{ $money($row->total) }}</span> <small>JOD</small></dd></div>
+                            <div class="nbl-dlg__total"><dt><i data-lucide="banknote"></i> Total price</dt><dd><span class="nbl-num">{{ $money($row->total) }}</span> <small>{{ __('JOD') }}</small></dd></div>
                         </dl>
                         @if ($row->review)
                             <section class="nbr-quote nbr-quote--dlg" aria-label="Your review">
@@ -219,7 +219,7 @@
                                     <blockquote>{{ $row->review->comment }}</blockquote>
                                 @endif
                                 <p class="nbr-quote__meta">Published {{ $row->review->created_at?->timezone($tz)->format('j F Y') }}</p>
-                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm="Delete your review for this booking? This cannot be undone.">
+                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm-title="Delete this review?" data-confirm="This can't be undone. You can write a new review afterwards." data-confirm-button="Delete review">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> Delete review</button>
@@ -282,7 +282,7 @@
                 <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
             </div>
             <footer class="nbr-foot">
-                <button type="button" class="nbl-btn" data-rp-close>Cancel</button>
+                <button type="button" class="nbl-btn" data-rp-close>{{ __('Cancel') }}</button>
                 <button type="submit" class="nbl-btn nbl-btn--pay nbr-publish" data-rp-publish disabled><i data-lucide="send"></i> Publish review</button>
             </footer>
         </form>
@@ -301,7 +301,7 @@
                 <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
             </div>
             <footer class="nbr-foot">
-                <form method="POST" action="" data-rp-delete data-confirm="Delete your review for this booking? This cannot be undone.">
+                <form method="POST" action="" data-rp-delete data-confirm-title="Delete this review?" data-confirm="This can't be undone. You can write a new review afterwards." data-confirm-button="Delete review">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> Delete review</button>

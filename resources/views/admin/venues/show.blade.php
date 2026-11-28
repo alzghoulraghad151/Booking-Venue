@@ -58,7 +58,7 @@
 
 @if ($venue->status === 'pending')
     <form method="POST" action="{{ route('admin.venues.approve', $venue) }}"
-          onsubmit="return confirm('Approve this venue?')">
+          data-confirm-title="Approve this venue?" data-confirm="It will become visible to organizers on Convene." data-confirm-button="Approve venue" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 
@@ -66,7 +66,7 @@
     </form>
 
     <form method="POST" action="{{ route('admin.venues.reject', $venue) }}"
-          onsubmit="return confirm('Reject this venue?')">
+          data-confirm-title="Reject this venue?" data-confirm="The owner will see that the venue was rejected." data-confirm-button="Reject venue">
         @csrf
         @method('PATCH')
 
@@ -86,7 +86,7 @@
 
 @if (in_array($venue->status, ['approved', 'inactive'], true))
     <form method="POST" action="{{ route('admin.venues.status', $venue) }}"
-          onsubmit="return confirm('Change the status of this venue?')">
+          data-confirm-title="Change this venue's status?" data-confirm="This changes whether organizers can find and book it." data-confirm-button="Change status" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 

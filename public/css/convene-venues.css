@@ -15,14 +15,14 @@
     padding: 8px 14px;
     border: 1px solid #C1C4C5;
     border-radius: 8px;
-    background: #F7F5F0;
+    background: #FFFFFF;
     color: #2F3D52;
     font: inherit;
     font-weight: 650;
     text-decoration: none;
     cursor: pointer;
 }
-.venue-page .venue-button--primary { background: #414E61; border-color: #414E61; color: #F7F5F0; }
+.venue-page .venue-button--primary { background: #414E61; border-color: #414E61; color: #FFFFFF; }
 .venue-page .venue-button--danger { border-color: #DBBFBE; color: #912D39; }
 .venue-page button:hover, .venue-page .venue-button:hover { filter: brightness(.93); }
 .venue-page a + a { margin-inline-start: 10px; }
@@ -30,7 +30,7 @@
     margin-block: 16px;
     border: 1px solid #DEDEDC;
     border-radius: 14px;
-    background: #F7F5F0;
+    background: #FFFFFF;
 }
 .venue-card { padding: clamp(14px, 3vw, 24px); }
 .venue-table { overflow-x: auto; }
@@ -43,7 +43,7 @@
 .venue-status--approved { background: #EBEAE7; color: #374458; }
 .venue-status--rejected { background: #EFE6E2; color: #8F2A36; }
 .venue-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 12px; }
-.venue-gallery img { display: block; width: 100%; max-width: 340px; aspect-ratio: 4 / 3; object-fit: contain; background: #F5F2ED; border-radius: 8px; }
+.venue-gallery img { display: block; width: 100%; max-width: 340px; aspect-ratio: 4 / 3; object-fit: contain; background: #FFFFFF; border-radius: 8px; }
 .venue-details { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 18px; }
 .venue-details dt { font-weight: 700; }
 .venue-details dd { margin: 0; overflow-wrap: anywhere; }
@@ -131,7 +131,7 @@
     height: 2rem;
     padding: 0;
     color: #0E1F38;
-    background: #F7F5F0;
+    background: #FFFFFF;
     border: 1px solid #CFD0D1;
     border-radius: 50%;
     cursor: pointer;

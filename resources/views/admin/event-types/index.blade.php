@@ -44,7 +44,7 @@
                                     </a>
                                     <form action="{{ route('admin.event-types.destroy', $eventType) }}" method="POST"
                                           data-delete-message="Delete the event type “{{ $eventType->name }}”?"
-                                          onsubmit="return confirm('Delete this event type?')">
+                                          data-confirm-title="Delete this event type?" data-confirm="Spaces will no longer be listed under it. This can't be undone." data-confirm-button="Delete event type">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="admin-button admin-table-icon admin-table-icon--danger"
