@@ -31,7 +31,6 @@ class AdminUserController extends Controller
             'status' => '',
             'sort' => 'created_at',
             'direction' => 'desc',
-            'per_page' => '10',
         ], array_filter(
             $request->validated(),
             static fn ($value) => $value !== null && $value !== ''
@@ -76,7 +75,7 @@ class AdminUserController extends Controller
         $query->orderBy($sort, $direction);
 
         $users = $query
-            ->paginate((int) $filters['per_page'])
+            ->paginate(6)
             ->withQueryString();
 
         return view('admin.users.index', compact('users', 'filters'));

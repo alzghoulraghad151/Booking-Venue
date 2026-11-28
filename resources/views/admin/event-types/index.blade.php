@@ -6,6 +6,8 @@
 
 @section('content')
     <x-admin.list-heading title="Event Types" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
+    <div class="cv-data-list">
+
 
     @if (session('status'))
         <p role="status">{{ session('status') }}</p>
@@ -15,18 +17,17 @@
         <p role="alert" class="event-types-error">{{ $message }}</p>
     @enderror
 
-    <form action="{{ route('admin.event-types.index') }}" method="GET">
-        <label for="event-type-search">Search by name</label>
-        <input id="event-type-search" name="search" value="{{ $search }}" maxlength="100">
-        <button class="admin-button admin-button--outline" type="submit">Search</button>
-        @if ($search !== '')
-            <a class="admin-button admin-button--text" href="{{ route('admin.event-types.index') }}">Clear</a>
-        @endif
-    </form>
+    <x-admin.table-filters :action="route('admin.event-types.index')">
+        <div class="cv-field cv-field--search">
+            <label for="admin-event-types-index-search">Search</label>
+            <input type="search" placeholder="Event type name" id="admin-event-types-index-search" name="search" value="{{ $search }}" maxlength="100">
+        </div>
+    </x-admin.table-filters>
 
     <section class="dashboard-panel" aria-label="Manage event types">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Event types table">
-            <table class="dashboard-table">
+            <table class="dashboard-table cv-table-balanced" data-table-kind="admin-event-types-index">
+            <colgroup><col><col style="width: 128px"></colgroup>
                 <thead>
                     <tr>
                         <th scope="col">Name</th>
@@ -36,7 +37,7 @@
                 <tbody>
                     @forelse ($eventTypes as $eventType)
                         <tr>
-                            <th scope="row">{{ $eventType->name }}</th>
+                            <th scope="row"><x-admin.table-identity :name="$eventType->name" /></th>
                             <td class="admin-table-actions">
                                 <div class="admin-table-action-group">
                                     <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.event-types.edit', $eventType) }}" aria-label="Edit {{ $eventType->name }}" title="Edit">
@@ -63,5 +64,8 @@
                 </tbody>
             </table>
         </div>
+        {{ $eventTypes->onEachSide(1)->links('components.admin.pagination') }}
     </section>
+
+    </div>
 @endsection

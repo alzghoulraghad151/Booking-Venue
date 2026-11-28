@@ -21,8 +21,8 @@ class AdminEventTypeController extends Controller
 
         $eventTypes = EventType::query()
             ->when($search !== '', fn ($query) => $query->whereLike('name', '%'.$search.'%'))
-            ->orderBy('name')
-            ->get();
+            ->orderBy('name')->orderBy('id')
+            ->paginate(6)->withQueryString();
 
         return view('admin.event-types.index', compact('eventTypes', 'search'));
     }
