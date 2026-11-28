@@ -167,9 +167,9 @@ class OwnerSpaceController extends Controller
 
                 $finalCount = $currentImageCount - $imagesToRemove->count() + count($uploadedImages);
 
-                if ($finalCount < 1 || $finalCount > 3) {
+                if ($finalCount < 1 || $finalCount > Space::IMAGE_LIMIT) {
                     throw ValidationException::withMessages([
-                        'images' => 'A space must have between 1 and 3 images after saving.',
+                        'images' => 'A space must have between 1 and '.Space::IMAGE_LIMIT.' images after saving.',
                     ]);
                 }
 

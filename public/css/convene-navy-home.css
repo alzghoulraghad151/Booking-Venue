@@ -212,7 +212,6 @@ html[dir="rtl"] .nvh-shade { background: linear-gradient(-90deg, rgba(14, 31, 56
 .nvh-tag { position: absolute; top: calc(11vh - 34px); inset-inline-start: 7vw; z-index: 2; font: 300 12px 'Unbounded', var(--ar); letter-spacing: .2em; text-transform: uppercase; color: rgba(247, 245, 240, 0.9); }
 html[lang="ar"] .nvh-tag { letter-spacing: 0; font-family: var(--ar); font-size: 14px; }
 .nvh-brandmk { position: absolute; bottom: calc(11vh - 36px); inset-inline-start: 7vw; z-index: 2; display: flex; gap: 8px; align-items: center; font-size: 12px; color: rgba(247, 245, 240, 0.85); }
-.nvh-brandmk i { width: 18px; height: 18px; border-radius: 50%; background: var(--sh) center / 170%; }
 .nvh-thumbs { position: absolute; bottom: calc(11vh - 40px); inset-inline-end: 7vw; z-index: 2; display: flex; gap: 8px; }
 .nvh-thumbs button { width: 44px; height: 28px; border-radius: 4px; overflow: hidden; opacity: .55; outline: 1px solid rgba(247, 245, 240, 0.4); transition: opacity .3s, transform .3s; }
 .nvh-thumbs button.on { opacity: 1; transform: translateY(-3px); outline-color: #F7F5F0; }

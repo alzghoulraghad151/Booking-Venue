@@ -13,6 +13,22 @@
     </select>
     @error('address') <p role="alert">{{ $message }}</p> @enderror
 </div>
+<div>
+    <label for="street_address">Street / area (optional)</label>
+    <input id="street_address" name="street_address" value="{{ old('street_address', $venue?->street_address) }}" maxlength="255" placeholder="e.g. Shmeisani, Abdul Hameed Sharaf St.">
+    @error('street_address') <p role="alert">{{ $message }}</p> @enderror
+</div>
+<div>
+    <label for="latitude">Map latitude (optional)</label>
+    <input id="latitude" name="latitude" type="number" step="0.0000001" min="-90" max="90" value="{{ old('latitude', $venue?->latitude) }}" placeholder="e.g. 31.9686">
+    @error('latitude') <p role="alert">{{ $message }}</p> @enderror
+</div>
+<div>
+    <label for="longitude">Map longitude (optional)</label>
+    <input id="longitude" name="longitude" type="number" step="0.0000001" min="-180" max="180" value="{{ old('longitude', $venue?->longitude) }}" placeholder="e.g. 35.9010">
+    @error('longitude') <p role="alert">{{ $message }}</p> @enderror
+    <small style="display:block;margin-top:6px;color:#707985;">In Google Maps, right-click your venue and click the coordinates to copy them. Guests see this pin on your space pages.</small>
+</div>
 <div class="venue-form-wide">
     <label for="description">Description</label>
     <textarea id="description" name="description" rows="3" maxlength="5000">{{ old('description', $venue?->description) }}</textarea>

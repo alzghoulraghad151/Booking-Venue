@@ -25,4 +25,16 @@ class SpaceLayout extends Model
     {
         return $this->hasMany(BookingDetail::class);
     }
+
+    /**
+     * Layout names are unique site-wide, so they are stored as "<space name> <type>"
+     * (e.g. "North Gate Centre Main Hall Theatre"). This returns the type part
+     * ("Theatre") for display, or the full name when it has no such prefix.
+     */
+    public function shortName(string $spaceName): string
+    {
+        $short = str_starts_with($this->name, $spaceName) ? trim(substr($this->name, strlen($spaceName))) : '';
+
+        return $short !== '' ? $short : $this->name;
+    }
 }

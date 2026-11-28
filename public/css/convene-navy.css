@@ -160,7 +160,7 @@ body:is(.convene-site, .convene-admin) :is(h1, h2, h3) :is(a, span, strong, smal
 
 ::selection { background: var(--nv-navy3); color: #F7F5F0; }
 
-/* ---------- Brand mark (shemagh) ---------- */
+/* ---------- Brand mark (Portal, partials/site/logo-mark) ---------- */
 .site-brand,
 .auth-brand,
 .dar-sidebar-wordmark {
@@ -168,15 +168,8 @@ body:is(.convene-site, .convene-admin) :is(h1, h2, h3) :is(a, span, strong, smal
     align-items: center;
     gap: 10px;
 }
-.nv-mark {
-    flex: none;
-    display: inline-block;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: var(--nv-sh) center / 170%;
-    box-shadow: 0 0 0 2px #F7F5F0, 0 4px 14px rgba(138, 31, 44, 0.35);
-}
+/* Arch + threshold follow the wordmark colour; the passage stays shemagh red. */
+.cv-mark { flex: none; display: block; overflow: visible; }
 .nv-word { font-family: 'Unbounded', var(--nv-body); font-weight: 300; letter-spacing: .06em; }
 .nv-word b { font-weight: 500; }
 
