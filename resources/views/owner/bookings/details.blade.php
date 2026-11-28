@@ -4,16 +4,13 @@
 @section('subtitle', 'Confirm or reject this booking for your venue.')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-bookings.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-bookings.css') }}?v={{ filemtime(public_path('css/convene-bookings.css')) }}">
 @endpush
 
 @section('content')
     @php
         $tz = \App\Http\Requests\PublicBookingDetailsRequest::TIMEZONE;
         $sortedDetails = $booking->details->sortBy('start_at');
-        $firstDetail = $sortedDetails->first();
-        $firstStart = $firstDetail?->start_at?->copy()->timezone($tz);
-        $firstEnd = $firstDetail?->end_at?->copy()->timezone($tz);
         $rate = rtrim(rtrim(number_format($totals['commission_rate'], 2), '0'), '.');
         $paymentLabel = match ($totals['payment_state']) {
             'paid' => 'Paid',
@@ -57,40 +54,22 @@
                     <div class="panel-heading">
                         <p class="eyebrow">BOOKING #{{ $booking->id }}</p>
                         <h2>{{ $booking->venue?->name ?? 'Venue unavailable' }}</h2>
-                        <p>Owner: {{ $owner->name }} · Created {{ $booking->created_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</p>
+                        <p>Created {{ $booking->created_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</p>
                     </div>
 
                     <dl class="bk-facts">
                         <div>
                             <dt>Organizer</dt>
-                            <dd>{{ $booking->customer?->name ?? '—' }}</dd>
-                        </div>
-                        <div>
-                            <dt>Email</dt>
                             <dd>
+                                {{ $booking->customer?->name ?? '—' }}
                                 @if ($booking->customer?->email)
-                                    <a href="mailto:{{ $booking->customer->email }}">{{ $booking->customer->email }}</a>
-                                @else
-                                    —
-                                @endif
-                            </dd>
-                        </div>
-                        <div>
-                            <dt>Event date</dt>
-                            <dd>
-                                {{ $firstStart?->format('d M Y') ?? '—' }}
-                                @if ($firstStart && $firstEnd)
-                                    <small>{{ $firstStart->format('H:i') }}–{{ $firstEnd->format('H:i') }}</small>
+                                    <small><a href="mailto:{{ $booking->customer->email }}">{{ $booking->customer->email }}</a></small>
                                 @endif
                             </dd>
                         </div>
                         <div>
                             <dt>Total guests</dt>
                             <dd>{{ number_format($totals['guests']) }}</dd>
-                        </div>
-                        <div>
-                            <dt>Booking status</dt>
-                            <dd>{{ ucfirst($booking->status) }}</dd>
                         </div>
                         <div>
                             <dt>Payment status</dt>
@@ -110,15 +89,19 @@
                     </div>
 
                     <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="Reserved spaces">
-                        <table class="data-table">
+                        <table class="dashboard-table bk-detail-table">
+                            <colgroup>
+                                <col style="width: 32%">
+                                <col style="width: 32%">
+                                <col>
+                                <col>
+                            </colgroup>
                             <thead>
                                 <tr>
-                                    <th>Space</th>
-                                    <th>Layout</th>
-                                    <th>Event type</th>
-                                    <th>Package / pricing</th>
-                                    <th>Date and time</th>
-                                    <th>Total</th>
+                                    <th scope="col">Space</th>
+                                    <th scope="col">Event type</th>
+                                    <th scope="col">Date and time</th>
+                                    <th scope="col" class="bk-number">Total</th>
                                 </tr>
                             </thead>
 
@@ -129,35 +112,33 @@
                                         $detailEnd = $detail->end_at?->copy()->timezone($tz);
                                     @endphp
                                     <tr>
-                                        <td data-label="Space">
-                                            <span class="cell-primary">{{ $detail->space?->name ?? '—' }}</span>
-                                            <span class="cell-secondary">{{ $detail->space?->venue?->name ?? $booking->venue?->name ?? '—' }}</span>
-                                        </td>
-
-                                        <td data-label="Layout">
-                                            <span class="cell-primary">{{ $detail->spaceLayout?->name ?? '—' }}</span>
+                                        <td data-label="Space" data-wide>
+                                            <span class="cv-identity-name">{{ $detail->space?->name ?? '—' }}</span>
                                             @if ($detail->spaceLayout)
-                                                <span class="cell-secondary">Capacity {{ number_format((int) $detail->spaceLayout->capacity) }}</span>
+                                                <span class="cv-identity-subtitle">
+                                                    {{ $detail->spaceLayout->name }} · Capacity {{ number_format((int) $detail->spaceLayout->capacity) }}
+                                                </span>
                                             @endif
                                         </td>
 
-                                        <td data-label="Event type">{{ $detail->eventType?->name ?? '—' }}</td>
-
-                                        <td data-label="Package / pricing">
-                                            <span class="cell-primary">{{ $detail->package?->name ?? ucfirst($detail->pricing_type) }}</span>
-                                            <span class="cell-secondary">{{ number_format((float) $detail->unit_price, 2) }} JOD per {{ $detail->pricing_type === 'hourly' ? 'hour' : 'package' }}</span>
+                                        <td data-label="Event type" data-wide>
+                                            <span class="cv-identity-name">{{ $detail->eventType?->name ?? '—' }}</span>
+                                            <span class="cv-identity-subtitle">
+                                                {{ $detail->package?->name ?? ucfirst($detail->pricing_type) }} ·
+                                                {{ number_format((float) $detail->unit_price, 2) }} JOD per {{ $detail->pricing_type === 'hourly' ? 'hour' : 'package' }}
+                                            </span>
                                         </td>
 
-                                        <td data-label="Date and time" class="nowrap">
-                                            <span class="cell-primary">{{ $detailStart?->format('d M Y') ?? '—' }}</span>
-                                            <span class="cell-secondary">{{ $detailStart?->format('H:i') ?? '—' }}–{{ $detailEnd?->format('H:i') ?? '—' }}</span>
+                                        <td data-label="Date and time">
+                                            <span class="cv-identity-name">{{ $detailStart?->format('d M Y') ?? '—' }}</span>
+                                            <span class="cv-identity-subtitle">{{ $detailStart?->format('H:i') ?? '—' }}–{{ $detailEnd?->format('H:i') ?? '—' }}</span>
                                         </td>
 
-                                        <td data-label="Total" class="amount">{{ number_format((float) $detail->total_price, 2) }} JOD</td>
+                                        <td data-label="Total" class="bk-number">{{ number_format((float) $detail->total_price, 2) }} JOD</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6">
+                                        <td colspan="4">
                                             <div class="empty-inline">No booking details are recorded.</div>
                                         </td>
                                     </tr>
@@ -178,26 +159,37 @@
                     </div>
 
                     <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="Payments">
-                        <table class="data-table">
+                        <table class="dashboard-table bk-detail-table bk-payment-table">
                             <thead>
                                 <tr>
-                                    <th>Amount</th>
-                            
-                                    <th>Reference</th>
-                                    <th>Paid at</th>
+                                    <th scope="col">Amount</th>
+                                    <th scope="col">Paid at</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($booking->payments as $payment)
                                     <tr>
-                                        <td data-label="Amount" class="amount">{{ number_format((float) $payment->amount, 2) }} JOD</td>
-                            
-                                        <td data-label="Reference">{{ $payment->transaction_reference ?: '—' }}</td>
-                                        <td data-label="Paid at" class="nowrap">{{ $payment->paid_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</td>
+                                        <td data-label="Amount">
+                                            <div class="bk-payment-amount">
+                                                <strong>{{ number_format((float) $payment->amount, 2) }} JOD</strong>
+                                                @if (filled($payment->transaction_reference))
+                                                    <button type="button" class="admin-table-icon" data-copy-reference
+                                                            aria-label="Copy payment reference" title="Copy payment reference">
+                                                        <x-admin.table-action-icon name="copy" />
+                                                    </button>
+                                                @endif
+                                            </div>
+                                            @if (filled($payment->transaction_reference))
+                                                <span class="cv-identity-subtitle" role="status"></span>
+                                                <input class="ob-reference-fallback" type="text" aria-label="Payment reference"
+                                                       value="{{ $payment->transaction_reference }}" hidden readonly>
+                                            @endif
+                                        </td>
+                                        <td data-label="Paid at">{{ $payment->paid_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4">
+                                        <td colspan="2">
                                             <div class="empty-inline">
                                                 @if ($booking->status === 'pending')
                                                     No payment yet. The organizer can pay after you confirm the booking.
@@ -284,4 +276,5 @@
             </aside>
         </div>
     </div>
+    <script src="{{ asset('js/admin-booking-reference.js') }}?v={{ filemtime(public_path('js/admin-booking-reference.js')) }}" defer></script>
 @endsection
