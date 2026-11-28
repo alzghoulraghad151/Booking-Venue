@@ -150,11 +150,11 @@
                 <button type="button" class="convene-bookings-reset" data-booking-sort-reset hidden>Reset sorting</button>
             </div>
         </header>
-        <div class="convene-dashboard-table" tabindex="0" role="region" aria-labelledby="recent-bookings-title">
-            <table data-recent-bookings-table>
+        <div class="convene-dashboard-table{{ $isOwner ? ' dashboard-table-wrap cv-owner-dashboard-table' : '' }}" tabindex="0" role="region" aria-labelledby="recent-bookings-title">
+            <table data-recent-bookings-table data-first-column="{{ $isOwner ? 'text' : 'number' }}">
                 <thead>
                     <tr>
-                        @foreach (['Booking ID', 'Venue', 'Requested on', 'Status'] as $column => $label)
+                        @foreach ([$isOwner ? 'Organizer' : 'Booking ID', 'Venue', 'Requested on', 'Status'] as $column => $label)
                             <th scope="col" @if ($column === 2) aria-sort="descending" @endif>
                                 <button type="button" class="convene-booking-sort" data-booking-sort="{{ $column }}" @disabled($recentBookings->isEmpty())>
                                     <span>{{ $label }}</span>
@@ -167,7 +167,7 @@
                 <tbody>
                     @forelse ($recentBookings as $booking)
                         <tr data-booking-row data-requested-at="{{ $booking->created_at?->getTimestamp() }}">
-                            <td><a href="{{ route($routePrefix.'bookings.show', $booking) }}">{{ $booking->id }}</a></td>
+                            <td><a href="{{ route($routePrefix.'bookings.show', $booking) }}">{{ $isOwner ? ($booking->customer?->name ?? 'Organizer unavailable') : $booking->id }}</a></td>
                             <td><span class="convene-booking-venue-name" title="{{ $booking->venue?->name }}">{{ $booking->venue?->name ?? '—' }}</span></td>
                             <td>{{ $booking->created_at?->setTimezone('Asia/Amman')->format('d M Y') ?? '—' }}</td>
                             <td><span class="convene-dashboard-badge" data-status="{{ $booking->status }}">{{ ucfirst($booking->status) }}</span></td>

@@ -51,7 +51,7 @@
         <tbody>
             @forelse ($layouts as $layout)
                 <tr>
-                    <td><x-admin.table-identity :name="$layout->name" :subtitle="'Layout #'.$layout->id" /></td>
+                    <td><x-admin.table-identity :name="$layout->name" /></td>
                     <td>{{ $layout->space->name }}</td>
                     <td>{{ $layout->capacity }}</td>
                     <td>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</td>

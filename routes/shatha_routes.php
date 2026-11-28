@@ -28,6 +28,8 @@ Route::prefix('owner')
     ->middleware(['auth', 'owner'])
     ->group(function () {
 
+        Route::get('/', fn () => redirect()->route('owner.dashboard'))->name('index');
+
         Route::get('/bookings', [OwnerBookingController::class, 'index'])
             ->name('bookings.index');
 
