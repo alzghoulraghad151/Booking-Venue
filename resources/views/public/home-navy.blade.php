@@ -230,7 +230,7 @@
                 </div>
                 <div class="nvh-dcur" id="nvh-dcur" aria-hidden="true"><span><b>‹</b><em data-en="DRAG" data-ar="اسحب">DRAG</em><b>›</b></span></div>
             </div>
-            <div class="nvh-brandmk" aria-hidden="true"><i></i><span>Convene · Jordan</span></div>
+            <div class="nvh-brandmk" aria-hidden="true">@include('partials.site.logo-mark', ['size' => 18])<span>Convene · Jordan</span></div>
             <div class="nvh-thumbs">
                 @foreach ($featuredVenues as $i => $venue)
                     <button type="button" class="{{ $i === 0 ? 'on' : '' }}" data-i="{{ $i }}" data-url="{{ route('spaces.search', ['venue_id' => $venue->id]) }}" aria-label="{{ $venue->name }}"><img src="{{ $img($venue->images->first()?->image_url, 120) }}" alt="" loading="lazy"></button>

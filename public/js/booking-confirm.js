@@ -15,6 +15,13 @@
     var extraHoursEl = document.getElementById('bc-extra-hours');
     var totalEl = document.getElementById('bc-total');
     var hintEl = document.getElementById('bc-price-hint');
+    // Phone bottom bar mirrors the total (display only).
+    var mobileTotalEl = document.getElementById('bc-mobile-total');
+
+    function showTotal(text) {
+        totalEl.textContent = text;
+        if (mobileTotalEl) { mobileTotalEl.textContent = text; }
+    }
 
     function toMinutes(value) {
         var match = /^(\d{2}):(\d{2})/.exec(value || '');
@@ -29,9 +36,9 @@
             hoursEl.textContent = '\u2014';
             spaceEl.textContent = '\u2014';
             if (extraHoursEl) { extraHoursEl.textContent = '\u2014'; }
-            totalEl.textContent = '\u2014';
+            showTotal('\u2014');
             if (s === null || e === null) {
-                hintEl.textContent = 'Choose a start and end time to see the total.';
+                hintEl.textContent = 'Select a start and end time — the final total appears here.';
             } else if (e <= s) {
                 hintEl.textContent = 'The end time must be after the start time.';
             } else {
@@ -51,7 +58,7 @@
         hoursEl.textContent = (Math.round(hours * 100) / 100).toFixed(2);
         spaceEl.textContent = spacePrice.toFixed(2);
         if (extraHoursEl) { extraHoursEl.textContent = (Math.round(billableHours * 100) / 100).toFixed(2); }
-        totalEl.textContent = total.toFixed(2);
+        showTotal(total.toFixed(2));
         hintEl.textContent = '';
     }
 
