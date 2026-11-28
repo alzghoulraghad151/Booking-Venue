@@ -18,6 +18,7 @@
     const editBody = edit.querySelector('[data-edit-body]');
     const editTitle = edit.querySelector('h2');
     const content = document.querySelector('#admin-content');
+    const confirmButton = deletion.querySelector('[data-dialog-confirm]');
     let editTrigger;
     let editRequest;
     let originalUrl;
@@ -34,6 +35,7 @@
     function renderEdit(page) {
         editTitle.textContent = page.dataset.title;
         editBody.replaceChildren(page);
+        editBody.scrollTop = 0;
         editBody.setAttribute('aria-busy', 'false');
         page.querySelector('[aria-invalid="true"]')?.focus();
     }
@@ -109,14 +111,20 @@
 
     content.addEventListener('submit', (event) => {
         const form = event.target;
-        if (!form.matches('form[data-delete-message]') || form === confirmedForm) return;
+        if (!(form instanceof HTMLFormElement) || form === confirmedForm) return;
+        const button = event.submitter;
+        const confirmation = button?.hasAttribute('data-delete-message') ? button : form;
+        if (!confirmation.hasAttribute('data-delete-message')) return;
         event.preventDefault();
         event.stopImmediatePropagation();
-        pendingDelete = { form, button: event.submitter };
-        const action = form.dataset.deleteAction || 'Delete';
+        pendingDelete = { form, button };
+        const action = confirmation.dataset.deleteAction || 'Delete';
         deletion.querySelector('h2').textContent = action === 'Delete' ? 'Confirm deletion' : action + '?';
-        deletion.querySelector('[data-dialog-confirm]').textContent = action;
-        deletion.querySelector('#management-delete-message').textContent = form.dataset.deleteMessage;
+        confirmButton.textContent = action;
+        const primary = confirmation.dataset.deleteTone === 'primary';
+        confirmButton.classList.toggle('admin-button--primary', primary);
+        confirmButton.classList.toggle('admin-button--danger', !primary);
+        deletion.querySelector('#management-delete-message').textContent = confirmation.dataset.deleteMessage;
         deletion.showModal();
     }, true);
 
@@ -126,7 +134,7 @@
         button?.focus();
     });
 
-    deletion.querySelector('[data-dialog-confirm]').addEventListener('click', () => {
+    confirmButton.addEventListener('click', () => {
         if (!pendingDelete) return;
         const { form, button } = pendingDelete;
         confirmedForm = form;

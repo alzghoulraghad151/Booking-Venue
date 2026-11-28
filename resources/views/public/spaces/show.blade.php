@@ -196,29 +196,7 @@
                             View all {{ $reviews->count() }} reviews
                         </button>
 
-                        <dialog class="space-reviews-dialog" aria-labelledby="all-reviews-heading">
-                            <header>
-                                <h2 id="all-reviews-heading">All reviews</h2>
-                                <form method="dialog">
-                                    <button type="submit" class="space-details__more" autofocus>Close</button>
-                                </form>
-                            </header>
-                            @foreach ($reviews as $review)
-                                <article>
-                                    <div class="space-review__byline">
-                                        <strong>{{ $review->booking?->customer?->name ?? 'Guest' }}</strong>
-                                        <span class="space-review__stars" role="img" aria-label="{{ $review->rating }} out of 5 stars">
-                                            @for ($star = 1; $star <= 5; $star++)
-                                                <span aria-hidden="true" @class(['space-review__star--filled' => $star <= $review->rating])>★</span>
-                                            @endfor
-                                        </span>
-                                    </div>
-                                    @if (filled($review->comment))
-                                        <p>{{ $review->comment }}</p>
-                                    @endif
-                                </article>
-                            @endforeach
-                        </dialog>
+                        @include('public.spaces.reviews-dialog')
                     @endif
                 </section>
             </div>

@@ -24,25 +24,29 @@
 
     <button type="button" class="package-option__details" data-package-open aria-haspopup="dialog">View details</button>
 
-    <dialog class="package-details-dialog" aria-labelledby="package-title-{{ $package->id }}">
-        <button type="button" class="space-details__more" data-package-close autofocus>Close</button>
-        <h3 id="package-title-{{ $package->id }}">{{ $package->name }}</h3>
-        @if (filled($package->description))
-            <p class="package-details-dialog__description">{{ $package->description }}</p>
-        @endif
-        <p>{{ number_format((float) $package->price, 2) }} JOD · {{ $package->min_guests }}–{{ $package->max_guests }} guests</p>
-        <h4>Included Services</h4>
-        <ul>
-            @forelse ($package->items->whereNull('space_id') as $service)
-                <li>
-                    <strong>{{ $service->name }}</strong>
-                    @if (filled($service->description))
-                        <p class="package-details-dialog__description">{{ $service->description }}</p>
-                    @endif
-                </li>
-            @empty
-                <li>No additional services listed.</li>
-            @endforelse
-        </ul>
+    <dialog class="site-dialog package-details-dialog" aria-labelledby="package-title-{{ $package->id }}">
+        <header class="site-dialog__header">
+            <h3 id="package-title-{{ $package->id }}">{{ $package->name }}</h3>
+            <button type="button" class="site-dialog__close" aria-label="Close package details" data-package-close autofocus>×</button>
+        </header>
+        <div class="site-dialog__body">
+            @if (filled($package->description))
+                <p class="package-details-dialog__description">{{ $package->description }}</p>
+            @endif
+            <p>{{ number_format((float) $package->price, 2) }} JOD · {{ $package->min_guests }}–{{ $package->max_guests }} guests</p>
+            <h4>Included Services</h4>
+            <ul>
+                @forelse ($package->items->whereNull('space_id') as $service)
+                    <li>
+                        <strong>{{ $service->name }}</strong>
+                        @if (filled($service->description))
+                            <p class="package-details-dialog__description">{{ $service->description }}</p>
+                        @endif
+                    </li>
+                @empty
+                    <li>No additional services listed.</li>
+                @endforelse
+            </ul>
+        </div>
     </dialog>
 </article>

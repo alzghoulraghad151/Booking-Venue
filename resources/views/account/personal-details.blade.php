@@ -105,13 +105,15 @@
         </div>
     </form>
 
-    <dialog id="email-dialog" aria-labelledby="email-dialog-title"
+    <dialog id="email-dialog" class="site-dialog" aria-labelledby="email-dialog-title"
             @if ($errors->has('email') || $errors->has('current_password'))
                 data-show-errors
             @endif>
-        <h2 id="email-dialog-title">Change email address</h2>
+        <header class="site-dialog__header">
+            <h2 id="email-dialog-title">Change email address</h2>
+        </header>
 
-        <form method="POST" action="{{ route('account.email.update') }}">
+        <form class="site-dialog__body" method="POST" action="{{ route('account.email.update') }}">
             @csrf
             @method('PATCH')
 
