@@ -97,7 +97,7 @@
             </div>
 
             <div class="settings-dialog-actions">
-                <button type="button" id="close-password-dialog">{{ __('Cancel') }}</button>
+                <button type="button" id="close-password-dialog">Cancel</button>
                 <button type="submit">Change password</button>
             </div>
         </form>
