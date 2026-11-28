@@ -19,20 +19,6 @@
 
     // Short layout name ("Theatre"); the full stored name stays for screen readers.
     $layoutLabel = fn ($layout): string => $layout->shortName($space->name);
-    $layoutIcon = function (string $label): string {
-        $label = Str::lower($label);
-
-        return match (true) {
-            str_contains($label, 'theatre') || str_contains($label, 'theater') => 'layout-theatre',
-            str_contains($label, 'banquet') || str_contains($label, 'dining') || str_contains($label, 'dinner') => 'layout-banquet',
-            str_contains($label, 'boardroom') => 'layout-boardroom',
-            str_contains($label, 'classroom') => 'layout-classroom',
-            str_contains($label, 'u-shape') || str_contains($label, 'u shape') => 'layout-ushape',
-            str_contains($label, 'cabaret') => 'layout-cabaret',
-            str_contains($label, 'standing') || str_contains($label, 'reception') || str_contains($label, 'cocktail') => 'layout-standing',
-            default => 'layout-generic',
-        };
-    };
 
     $selectedLayoutId = (string) old('space_layout_id', request()->query('space_layout_id', $layouts->first()?->id));
     $selectedPackageId = (string) old('package_id', '');
@@ -179,7 +165,7 @@
                                 <button type="button" class="sd-chip" data-layout-pick="{{ $layout->id }}"
                                         aria-pressed="{{ $selectedLayoutId === (string) $layout->id ? 'true' : 'false' }}"
                                         aria-label="{{ $label }} layout, up to {{ $layout->capacity }} guests. Show in capacity">
-                                    @include('public.spaces.partials.icon', ['name' => $layoutIcon($label), 'class' => 'sd-chip__icon'])
+                                    @include('public.spaces.partials.icon', ['name' => $layout->iconName(), 'class' => 'sd-chip__icon'])
                                     <span class="sd-chip__text">
                                         <strong>{{ $label }}</strong>
                                         <span>Up to {{ $layout->capacity }}</span>
@@ -225,7 +211,7 @@
                                            form="space-booking-form" required
                                            @checked($selectedLayoutId === (string) $layout->id)>
                                     <span class="sd-capacity__radio" aria-hidden="true"></span>
-                                    @include('public.spaces.partials.icon', ['name' => $layoutIcon($label), 'class' => 'sd-capacity__icon'])
+                                    @include('public.spaces.partials.icon', ['name' => $layout->iconName(), 'class' => 'sd-capacity__icon'])
                                     <span class="sd-capacity__name">
                                         <strong>{{ $label }}</strong>
                                         <span class="sd-sr">{{ $layout->name }}</span>

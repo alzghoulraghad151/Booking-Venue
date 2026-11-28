@@ -26,7 +26,7 @@
     <link rel="stylesheet" href="{{ asset('css/convene-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-admin-lists.css') }}">
     @if (request()->routeIs('owner.*') && ! request()->routeIs('owner.dashboard'))
-        <link rel="stylesheet" href="{{ asset('css/convene-owner.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/convene-owner.css') }}?v={{ @filemtime(public_path('css/convene-owner.css')) }}">
     @endif
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-admin-ui.css') }}">
