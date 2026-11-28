@@ -25,7 +25,7 @@ class BookingReviewController extends Controller
 
         $review = $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
-            'comment' => ['nullable', 'string', 'max:2000'],
+            'comment' => ['nullable', 'string', 'max:500'],
         ]);
 
         try {
@@ -56,7 +56,7 @@ class BookingReviewController extends Controller
             ]);
         }
 
-        return to_route('my-bookings.index')->with('success', 'Thank you. Your review was submitted.');
+        return to_route('my-bookings.index')->with('success', 'Thank you, your review is published.');
     }
 
     public function update(): never
