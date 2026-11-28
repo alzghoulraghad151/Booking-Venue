@@ -51,10 +51,29 @@
     ];
     $spent = $rows->where('paid', true)->sum('total');
     $money = fn (float $v) => number_format($v, 2);
+
+    // Reviews: completed + paid bookings of this customer. Newest first, so the bar starts with the latest one.
+    $scoreWords = [1 => 'Poor', 2 => 'Fair', 3 => 'Good', 4 => 'Very good', 5 => 'Excellent'];
+    $reviewable = $rows->filter(fn ($r) => $r->status === 'completed' && $r->paid);
+    $waiting = $reviewable->filter(fn ($r) => ! $r->review)->values();
+    $reviewData = $reviewable->mapWithKeys(fn ($r) => [$r->booking->id => [
+        'space' => $r->spaceNames,
+        'venue' => $r->venue?->name,
+        'city' => $r->venue?->address,
+        'date' => $r->start?->format('j M Y'),
+        'storeUrl' => route('my-bookings.reviews.store', $r->booking),
+        'deleteUrl' => route('my-bookings.reviews.destroy', $r->booking),
+        'review' => $r->review ? [
+            'rating' => (int) $r->review->rating,
+            'comment' => (string) $r->review->comment,
+            'published' => $r->review->created_at?->timezone($tz)->format('j F Y'),
+        ] : null,
+    ]]);
 @endphp
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-bookings-ledger.css') }}?v={{ @filemtime(public_path('css/convene-bookings-ledger.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-bookings-reviews.css') }}?v={{ @filemtime(public_path('css/convene-bookings-reviews.css')) }}">
 @endpush
 
 @section('content')
@@ -83,7 +102,7 @@
 
     <div class="nbl-wrap">
         @if (session('success'))
-            <p class="nbl-flash" role="status"><i data-lucide="check"></i> {{ session('success') }}</p>
+            <p class="nbl-flash" role="status" data-toast-source><i data-lucide="check"></i> {{ session('success') }}</p>
         @endif
         @foreach (['review', 'booking', 'payment', 'rating', 'comment'] as $field)
             @error($field)
@@ -94,6 +113,26 @@
             <p class="nbl-flash nbl-flash--error" role="alert"><i data-lucide="circle-alert"></i> {{ session('error') }}</p>
         @endif
     </div>
+
+    @if ($waiting->isNotEmpty())
+        <section class="nbr-bar" data-review-bar aria-label="Events waiting for your review" hidden>
+            <div class="nbl-wrap nbr-bar__inner">
+                <button type="button" class="nbr-bar__text" data-review-bar-open>
+                    <span class="nbr-bar__icon" aria-hidden="true"><i data-lucide="star"></i></span>
+                    <span>
+                        <b data-review-bar-title>{{ $waiting->count() }} {{ $waiting->count() === 1 ? 'event is' : 'events are' }} waiting for your review</b>
+                        <small data-review-bar-sub></small>
+                    </span>
+                </button>
+                <div class="nbr-bar__stars" role="group" aria-label="Rate this event">
+                    @for ($s = 1; $s <= 5; $s++)
+                        <button type="button" class="nbr-bar__star" data-bar-star="{{ $s }}" aria-label="Rate {{ $s }} of 5 ({{ $scoreWords[$s] }})" title="{{ $scoreWords[$s] }}"><i data-lucide="star"></i></button>
+                    @endfor
+                </div>
+                <button type="button" class="nbr-later" data-review-later>Later</button>
+            </div>
+        </section>
+    @endif
 
     <section class="nbl-ledger" aria-label="Your bookings">
         <div class="nbl-wrap nbl-spine">
@@ -130,48 +169,20 @@
 
                     <div class="nbl-z3">
                         <p class="nbl-price"><span class="nbl-num">{{ $money($row->total) }}</span> <small>JOD</small></p>
-                        <div class="nbl-badges" data-no-open>
-                            {{-- Rate in the status: the "Completed" pill doubles as the rating control --}}
-                            @if ($canReview)
-                                <form class="nbl-rate" method="POST" action="{{ route('my-bookings.reviews.store', $b) }}" data-rate>
-                                    @csrf
-                                    <input type="hidden" name="rating" value="" data-rating>
-                                    <span class="nbl-status nbl-status--completed nbl-status--rate">
-                                        Completed
-                                        <span class="nbl-stars" role="radiogroup" aria-label="Rate this booking">
-                                            @for ($s = 1; $s <= 5; $s++)
-                                                <button type="button" class="nbl-star" data-star="{{ $s }}" role="radio" aria-checked="false" aria-label="{{ $s }} {{ Str::plural('star', $s) }}" title="{{ $s }} / 5"><i data-lucide="star"></i></button>
-                                            @endfor
-                                        </span>
-                                    </span>
-                                    <span class="nbl-rate__more" hidden data-rate-more>
-                                        <label class="nbl-sr" for="review-comment-{{ $b->id }}">Comment</label>
-                                        <input id="review-comment-{{ $b->id }}" name="comment" type="text" maxlength="2000" placeholder="Add a comment (optional)">
-                                        <button type="submit" class="nbl-icon nbl-icon--solid" title="Submit review" aria-label="Submit review"><i data-lucide="send"></i></button>
-                                    </span>
-                                </form>
-                            @elseif ($row->group === 'completed' && $row->review)
-                                <span class="nbl-status nbl-status--completed nbl-status--rated" tabindex="0" aria-describedby="review-tip-{{ $b->id }}">
-                                    Completed
-                                    <span class="nbl-stars is-static" aria-label="Rated {{ $row->review->rating }} out of 5">
-                                        @for ($s = 1; $s <= 5; $s++)
-                                            <i data-lucide="star" @class(['is-on' => $s <= $row->review->rating])></i>
-                                        @endfor
-                                    </span>
-                                    <span class="nbl-tip" role="tooltip" id="review-tip-{{ $b->id }}">{{ filled($row->review->comment) ? $row->review->comment : 'No comment' }}</span>
-                                </span>
-                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm="Delete your review for this booking? This cannot be undone.">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="nbl-icon" title="Delete review" aria-label="Delete review"><i data-lucide="trash-2"></i></button>
-                                </form>
-                            @else
-                                <span class="nbl-status nbl-status--{{ $row->group }}">{{ ucfirst($row->status) }}</span>
+                        <div class="nbl-badges">
+                            <span class="nbl-status nbl-status--{{ $row->group }}">{{ ucfirst($row->status) }}</span>
+                            @if ($row->review)
+                                <span class="nbr-score" title="Your rating"><i data-lucide="star"></i> {{ number_format((float) $row->review->rating, 1) }}</span>
                             @endif
                         </div>
 
                         <div class="nbl-actions" data-no-open>
                             @include('users.bookings.ledger-actions', ['row' => $row, 'b' => $b, 'place' => $place, 'canCancel' => $canCancel, 'canPay' => $canPay])
+                            @if ($canReview)
+                                <button type="button" class="nbl-icon nbr-rate-btn" data-review-open="{{ $b->id }}" title="Rate this event" aria-label="Rate this event"><i data-lucide="star"></i><span class="nbr-dot" aria-hidden="true"></span></button>
+                            @elseif ($row->review && $reviewData->has($b->id))
+                                <button type="button" class="nbl-icon" data-review-view="{{ $b->id }}" title="Your review" aria-label="Your review"><i data-lucide="message-square"></i></button>
+                            @endif
                         </div>
                     </div>
 
@@ -197,6 +208,24 @@
                             <div><dt><i data-lucide="wallet"></i> Payment</dt><dd><span @class(['nbl-pay', 'is-paid' => $row->paid])>{{ $row->paid ? 'Paid' : 'Unpaid' }}</span></dd></div>
                             <div class="nbl-dlg__total"><dt><i data-lucide="banknote"></i> Total price</dt><dd><span class="nbl-num">{{ $money($row->total) }}</span> <small>JOD</small></dd></div>
                         </dl>
+                        @if ($row->review)
+                            <section class="nbr-quote nbr-quote--dlg" aria-label="Your review">
+                                <p class="nbr-label">Your review</p>
+                                <p class="nbr-quote__stars" aria-label="Rated {{ $row->review->rating }} out of 5">
+                                    @for ($s = 1; $s <= 5; $s++)<i data-lucide="star" @class(['is-on' => $s <= $row->review->rating])></i>@endfor
+                                    <b>{{ $scoreWords[(int) $row->review->rating] ?? '' }}</b>
+                                </p>
+                                @if (filled($row->review->comment))
+                                    <blockquote>{{ $row->review->comment }}</blockquote>
+                                @endif
+                                <p class="nbr-quote__meta">Published {{ $row->review->created_at?->timezone($tz)->format('j F Y') }}</p>
+                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm="Delete your review for this booking? This cannot be undone.">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> Delete review</button>
+                                </form>
+                            </section>
+                        @endif
                         <footer class="nbl-dlg__actions">
                             @if ($canPay)
                                 <form method="POST" action="{{ route('my-bookings.checkout', $b) }}" class="nbl-dlg__pay">
@@ -224,10 +253,71 @@
         <button type="button" class="nbl-icon nbl-dlg__close" data-close aria-label="Close details" title="Close"><i data-lucide="x"></i></button>
         <div class="nbl-dlg__body" data-dialog-body></div>
     </dialog>
+
+    {{-- Review side panel: write (form) or read (your review) --}}
+    <dialog class="nbr-panel" aria-labelledby="nbr-title" data-review-panel>
+        <header class="nbr-head">
+            <p class="nbr-head__meta" data-rp-meta></p>
+            <h2 class="nbr-head__title" id="nbr-title" data-rp-space></h2>
+            <p class="nbr-head__venue" data-rp-venue></p>
+            <button type="button" class="nbr-close" data-rp-close aria-label="Close" title="Close"><i data-lucide="x"></i></button>
+        </header>
+
+        <form class="nbr-form" method="POST" action="" data-rp-form>
+            @csrf
+            <div class="nbr-body">
+                <p class="nbr-label" id="nbr-rating-label">Your rating</p>
+                <div class="nbr-stars" role="radiogroup" aria-labelledby="nbr-rating-label">
+                    @for ($s = 1; $s <= 5; $s++)
+                        <button type="button" class="nbr-star" role="radio" aria-checked="false" data-rp-star="{{ $s }}" aria-label="{{ $s }} of 5, {{ $scoreWords[$s] }}"><i data-lucide="star"></i></button>
+                    @endfor
+                </div>
+                <p class="nbr-word" data-rp-word aria-live="polite">Choose a rating</p>
+                <input type="hidden" name="rating" value="" data-rp-rating>
+
+                <label class="nbr-label" for="nbr-comment">Tell others about your event <span>(optional)</span></label>
+                <textarea id="nbr-comment" name="comment" maxlength="500" rows="5" data-rp-comment placeholder="What went well? How was the room, the service, the setup?"></textarea>
+                <p class="nbr-count"><span data-rp-count>0</span>/500</p>
+
+                <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
+            </div>
+            <footer class="nbr-foot">
+                <button type="button" class="nbl-btn" data-rp-close>Cancel</button>
+                <button type="submit" class="nbl-btn nbl-btn--pay nbr-publish" data-rp-publish disabled><i data-lucide="send"></i> Publish review</button>
+            </footer>
+        </form>
+
+        <div class="nbr-read" data-rp-read hidden>
+            <div class="nbr-body">
+                <section class="nbr-quote">
+                    <p class="nbr-label">Your review</p>
+                    <p class="nbr-quote__stars" data-rp-read-stars>
+                        @for ($s = 1; $s <= 5; $s++)<i data-lucide="star" data-rp-read-star="{{ $s }}"></i>@endfor
+                        <b data-rp-read-word></b>
+                    </p>
+                    <blockquote data-rp-read-comment></blockquote>
+                    <p class="nbr-quote__meta" data-rp-read-date></p>
+                </section>
+                <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
+            </div>
+            <footer class="nbr-foot">
+                <form method="POST" action="" data-rp-delete data-confirm="Delete your review for this booking? This cannot be undone.">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> Delete review</button>
+                </form>
+                <button type="button" class="nbl-btn nbl-btn--pay nbr-done" data-rp-close>Done</button>
+            </footer>
+        </div>
+    </dialog>
+
+    <p class="nbr-toast" role="status" aria-live="polite" data-toast hidden></p>
+    <script type="application/json" id="nbr-data">@json(['reviews' => $reviewData, 'waiting' => $waiting->map(fn ($r) => $r->booking->id)->values(), 'words' => $scoreWords])</script>
 </div>
 @endsection
 
 @push('scripts')
     <script src="{{ asset('js/vendor/lucide.min.js') }}"></script>
     <script src="{{ asset('js/convene-bookings-ledger.js') }}?v={{ @filemtime(public_path('js/convene-bookings-ledger.js')) }}" defer></script>
+    <script src="{{ asset('js/convene-bookings-reviews.js') }}?v={{ @filemtime(public_path('js/convene-bookings-reviews.js')) }}" defer></script>
 @endpush
