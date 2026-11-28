@@ -49,16 +49,14 @@
             </details>
         @endif
 
-        @if ($canReview)
-            @php($editingReview = $booking->review !== null)
+        {{-- Reviews cannot be edited: only bookings without a review get the form. --}}
+        @if ($canReview && ! $booking->review)
+            @php($editingReview = false)
             @php($showReviewErrors = (string) old('review_booking') === (string) $booking->id)
             <details class="site-booking-review" @if ($showReviewErrors && $errors->any()) open @endif>
                 <summary class="site-booking-review-toggle">{{ $editingReview ? 'Edit review' : 'Write a review' }}</summary>
-                <form class="site-review-form" action="{{ route($editingReview ? 'my-bookings.reviews.update' : 'my-bookings.reviews.store', $booking) }}" method="POST">
+                <form class="site-review-form" action="{{ route('my-bookings.reviews.store', $booking) }}" method="POST">
                     @csrf
-                    @if ($editingReview)
-                        @method('PATCH')
-                    @endif
                     <input type="hidden" name="review_booking" value="{{ $booking->id }}">
                     <input type="hidden" name="page" value="{{ $page }}">
 
