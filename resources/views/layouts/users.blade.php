@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="{{ app()->getLocale() }}" dir="{{ app()->isLocale('ar') ? 'rtl' : 'ltr' }}">
+<html lang="@yield('language', 'en')" dir="@yield('direction', 'ltr')">
 <head>
     @include('partials.site.favicon')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', __('Find event spaces')) | Convene</title>
+    <title>@yield('title', 'Find event spaces') | Convene</title>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-dar-chrome.css') }}">
@@ -26,7 +26,7 @@
 <body class="convene-site">
     @php($brandRoute = Route::has('home') ? 'home' : 'spaces.search')
 
-    <a class="site-skip-link" href="#site-content">{{ __('Skip to content') }}</a>
+    <a class="site-skip-link" href="#site-content">Skip to content</a>
 
     @section('navbar')
         @include('partials.site.navbar', ['brandUrl' => route($brandRoute)])
