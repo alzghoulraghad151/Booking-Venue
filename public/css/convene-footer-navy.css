@@ -30,6 +30,7 @@
 .nft .nft-btn--outline:hover { background: #FFFFFF; color: #0E1F38; }
 
 .nft-cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 32px 40px; padding: 44px 0; }
+.nft-cols:where(:not(:has(> :nth-child(4)))) { grid-template-columns: 1.4fr 1fr 1.2fr; }
 .nft-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; color: #FFFFFF !important; font: 300 18px 'Unbounded', sans-serif; letter-spacing: .06em; }
 .nft-brand b { font-weight: 500; }
 .nft-col--brand p { max-width: 34ch; margin: 0; line-height: 1.7; }

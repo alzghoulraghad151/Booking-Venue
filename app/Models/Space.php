@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,6 +19,20 @@ class Space extends Model
         'hourly_rate',
         'status',
     ];
+
+    protected function casts(): array
+    {
+        return ['catalog_preview' => 'boolean'];
+    }
+
+    public function scopeVisibleInCatalog(Builder $query): Builder
+    {
+        return $query->where(fn (Builder $visible) => $visible
+            ->where('spaces.status', 'active')
+            ->orWhere(fn (Builder $preview) => $preview
+                ->where('spaces.status', 'inactive')
+                ->where('spaces.catalog_preview', true)));
+    }
 
     public function venue(): BelongsTo
     {

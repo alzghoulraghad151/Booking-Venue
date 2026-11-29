@@ -53,11 +53,18 @@
                     @endif
 
                     <dl class="nvp-venue-facts">
-                        <div>
-                            <dt>{{ __('Capacity') }}</dt>
-                            <dd>{{ number_format($space->capacity) }} {{ __(Str::plural('guest', $space->capacity)) }}</dd>
-                        </div>
-                        @if ($space->hourly_rate !== null)
+                        @if (! $space->catalog_preview || $space->capacity > 0)
+                            <div>
+                                <dt>{{ __('Capacity') }}</dt>
+                                <dd>{{ number_format($space->capacity) }} {{ __(Str::plural('guest', $space->capacity)) }}</dd>
+                            </div>
+                        @endif
+                        @if ($space->catalog_preview)
+                            <div>
+                                <dt>{{ __('Availability') }}</dt>
+                                <dd>{{ __('Viewing only') }}</dd>
+                            </div>
+                        @elseif ($space->hourly_rate !== null)
                             <div>
                                 <dt>{{ __('Hourly rate') }}</dt>
                                 <dd>{{ $space->hourly_rate }} {{ __('JOD') }}</dd>

@@ -53,6 +53,9 @@
     "DRAG": "اسحب",
     ":count cities, <em>one</em> platform": ":count مدن، <em>منصّة</em> واحدة",
     "Pick a city to see every space you can book there.": "اختر مدينة لترى كل المساحات المتاحة للحجز فيها.",
+    ":count locations, <em>one</em> platform": ":count وجهة، <em>منصّة</em> واحدة",
+    "Pick a location to explore its spaces.": "اختر وجهة لاستكشاف المساحات فيها.",
+    "Photo credits": "مصادر الصور",
     "Spaces unit": "مساحة",
     "No venue addresses are available yet.": "لا توجد مدن متاحة بعد.",
     "A space for <em>every</em> business occasion": "لكل مناسبة عمل <em>مكانها</em>",
@@ -514,6 +517,7 @@
     "Browse packages": "تصفّح الباقات",
     "Remove package": "إزالة الباقة",
     "You pick the date and time next. Nothing is charged yet.": "ستختار التاريخ والوقت في الخطوة التالية. لن يُخصم أي مبلغ الآن.",
+    "Bookings are available to organizers.": "الحجز متاح للمنظمين.",
     "No photos are available for this space.": "لا توجد صور لهذه المساحة.",
     "Choose an event type to see matching layouts.": "اختر نوع الفعالية لعرض الترتيبات المناسبة.",
     "Choose an event type to see matching packages.": "اختر نوع الفعالية لعرض الباقات المناسبة.",
@@ -1074,5 +1078,8 @@
     "The commission was deducted and your share has been transferred.": "خُصمت العمولة وحُوّلت حصتك.",
     "Booking #:id": "الحجز رقم :id",
     "https://www.google.com/maps/place/…  or  31.9686, 35.9010": "رابط خرائط Google أو الإحداثيات 31.9686، 35.9010",
-    "Delete this image?": "هل تريد حذف هذه الصورة؟"
+    "Delete this image?": "هل تريد حذف هذه الصورة؟",
+    "Viewing only": "للاستعراض فقط",
+    "Confirm rates and availability with the venue.": "تأكّد من السعر والتوفّر مع إدارة المكان.",
+    "Capacity to be confirmed": "السعة بحاجة إلى تأكيد"
 }

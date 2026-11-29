@@ -46,7 +46,8 @@ class PublicBookingDetailsRequest extends FormRequest
             && $venue
             && $venue->status === 'approved'
             && $venue->is_active_by_owner
-            && $space->status === 'active',
+            && $space->status === 'active'
+            && ! $space->catalog_preview,
             404
         );
     }

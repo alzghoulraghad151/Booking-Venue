@@ -140,7 +140,11 @@
                                 <li>
                                     <strong>{{ $item['name'] }}</strong>
                                     <span>{{ $isEnglish ? 'at' : 'في' }} {{ $item['venue'] }}</span>
-                                    <span class="nex-voice-cap"><i data-lucide="users"></i> {{ $item['capacity'] }} {{ $isEnglish ? 'guests' : 'شخص' }}</span>
+                                    @if ($item['catalog_preview'])
+                                        <span class="nex-voice-cap">{{ $isEnglish ? 'Viewing only' : __('Viewing only', [], 'ar') }}</span>
+                                    @else
+                                        <span class="nex-voice-cap"><i data-lucide="users"></i> {{ $item['capacity'] }} {{ $isEnglish ? 'guests' : 'شخص' }}</span>
+                                    @endif
                                 </li>
                             @endforeach
                         </ul>
@@ -158,7 +162,7 @@
         @if ($spaces->isEmpty())
             <p class="nex-empty"><i data-lucide="search-x"></i> {{ __('No spaces match these filters.') }} <a href="{{ route('spaces.search') }}">{{ __('Clear filters') }}</a></p>
         @else
-            <section class="nex-grid" aria-label="{{ __('Available places') }}">
+            <section class="nex-grid" aria-label="{{ __('Spaces') }}">
                 @foreach ($spaces as $space)
                     @php($image = $space->images->first())
                     @php($isFavorite = in_array($space->id, $favoriteSpaceIds))
@@ -168,9 +172,11 @@
                         @endif
                         <a class="nex-tile__link" href="{{ route('spaces.show', $space) }}">
                             <span class="nex-tile__name">{{ $space->name }}</span>
-                            <span class="nex-tile__meta">{{ $space->venue->name }}@if ($space->venue->address) · {{ __($space->venue->address) }}@endif · {{ __('up to :n guests', ['n' => $space->capacity]) }}</span>
+                            <span class="nex-tile__meta">{{ $space->venue->name }}@if ($space->venue->address) · {{ __($space->venue->address) }}@endif @if (! $space->catalog_preview || $space->capacity > 0) · {{ __('up to :n guests', ['n' => $space->capacity]) }}@endif</span>
                         </a>
-                        @if ($space->hourly_rate !== null)
+                        @if ($space->catalog_preview)
+                            <span class="nex-price">{{ __('Viewing only') }}</span>
+                        @elseif ($space->hourly_rate !== null)
                             <span class="nex-price">{{ rtrim(rtrim(number_format((float) $space->hourly_rate, 2), '0'), '.') }} {{ __('JOD/hr') }}</span>
                         @endif
                         @if ((int) $space->venue_review_count > 0)

@@ -59,7 +59,7 @@ class PublicSpaceSearchController extends Controller
                 'images' => fn ($query) => $query->orderByDesc('is_primary')->orderBy('id'),
                 'spaceLayouts.eventTypes',
             ])
-            ->where('spaces.status', 'active')
+            ->visibleInCatalog()
             ->whereHas('venue', function ($query) use ($address, $addressFilter): void {
                 $query->where('status', 'approved')
                     ->where('is_active_by_owner', true)
@@ -92,16 +92,17 @@ class PublicSpaceSearchController extends Controller
                 'spaceLayouts.eventTypes',
                 fn ($eventTypeQuery) => $eventTypeQuery->whereKey($eventTypeId)
             ))
+            ->when($minRate !== null || $maxRate !== null, fn ($query) => $query->where('spaces.catalog_preview', false))
             ->when($minRate !== null, fn ($query) => $query->where('hourly_rate', '>=', $minRate))
             ->when($maxRate !== null, fn ($query) => $query->where('hourly_rate', '<=', $maxRate));
 
         match ($sort) {
-            'price_low' => $spacesQuery->orderByRaw('spaces.hourly_rate IS NULL')->orderBy('spaces.hourly_rate'),
-            'price_high' => $spacesQuery->orderByDesc('spaces.hourly_rate'),
+            'price_low' => $spacesQuery->orderBy('spaces.catalog_preview')->orderByRaw('spaces.hourly_rate IS NULL')->orderBy('spaces.hourly_rate'),
+            'price_high' => $spacesQuery->orderBy('spaces.catalog_preview')->orderByDesc('spaces.hourly_rate'),
             'capacity' => $spacesQuery->orderBy('spaces.capacity'),
             'name' => $spacesQuery->orderBy('spaces.name'),
             'rating' => $spacesQuery->orderByDesc('venue_average_rating')->orderByDesc('venue_review_count'),
-            default => $spacesQuery->latest('spaces.created_at'),
+            default => $spacesQuery->latest('spaces.created_at')->orderByDesc('spaces.id'),
         };
 
         $spaces = $spacesQuery
@@ -116,7 +117,7 @@ class PublicSpaceSearchController extends Controller
         $venues = Venue::query()
             ->where('status', 'approved')
             ->where('is_active_by_owner', true)
-            ->whereHas('spaces', fn ($query) => $query->where('status', 'active'))
+            ->whereHas('spaces', fn ($query) => $query->visibleInCatalog())
             ->orderBy('name')
             ->get(['id', 'name', 'address']);
 
@@ -154,13 +155,21 @@ class PublicSpaceSearchController extends Controller
                     'name' => \Illuminate\Support\Str::limit($space->name, 60),
                     'venue' => \Illuminate\Support\Str::limit($space->venue->name, 60),
                     'capacity' => $space->capacity,
+                    'catalog_preview' => $space->catalog_preview,
                 ])->all();
 
                 // The spoken (audio) version stays one flowing sentence.
-                $details = collect($voiceSummaryItems)->map(fn (array $item): string => $isEnglish
-                    ? "{$item['name']} at {$item['venue']} can accommodate {$item['capacity']} guests."
-                    : "مساحة {$item['name']} في {$item['venue']}، بتسع {$item['capacity']} شخص."
-                )->implode(' ');
+                $details = collect($voiceSummaryItems)->map(function (array $item) use ($isEnglish): string {
+                    if ($item['catalog_preview']) {
+                        return $isEnglish
+                            ? "{$item['name']} at {$item['venue']} is listed for viewing."
+                            : "مساحة {$item['name']} في {$item['venue']} متاحة للاستعراض.";
+                    }
+
+                    return $isEnglish
+                        ? "{$item['name']} at {$item['venue']} can accommodate {$item['capacity']} guests."
+                        : "مساحة {$item['name']} في {$item['venue']}، بتسع {$item['capacity']} شخص.";
+                })->implode(' ');
 
                 $voiceSummaryIntro = $intro;
                 $voiceSummary = $intro.' '.$details;
