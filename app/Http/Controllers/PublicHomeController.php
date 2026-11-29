@@ -40,7 +40,6 @@ class PublicHomeController extends Controller
                     'bookable_space_count' => $venues->sum('bookable_spaces_count'),
                 ];
             })
-            ->take(6)
             ->values();
 
         $eventTypes = EventType::query()

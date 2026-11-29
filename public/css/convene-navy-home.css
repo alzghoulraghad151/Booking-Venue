@@ -293,14 +293,68 @@ html[lang="ar"] .nvh-tag { letter-spacing: 0; font-family: var(--ar); font-size:
 
 /* ---------- Cities ---------- */
 .nvh-cities { padding: 20px 0; background: var(--nv-cream); }
-.nvh-crow { display: flex; justify-content: center; gap: 22px 16px; flex-wrap: wrap; margin-top: 20px; }
-.nvh-city { flex: 0 1 160px; min-width: 120px; text-align: center; }
+.nvh .nvh-city-credits { color: var(--nv-mute); font-size: .75rem; text-decoration: underline; }
+.nvh-city-slider {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    max-inline-size: 940px;
+    margin-inline: auto;
+}
+.nvh-crow {
+    --city-columns: 4;
+    --city-gap: 16px;
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--city-columns) - 1) * var(--city-gap)) / var(--city-columns));
+    justify-content: safe center;
+    gap: var(--city-gap);
+    overflow-x: auto;
+    scroll-snap-type: inline mandatory;
+    padding-block: 12px 24px;
+    scrollbar-width: thin;
+}
+.nvh-city-slider[data-overflow] .nvh-crow { scrollbar-width: none; }
+.nvh-city {
+    min-width: 0;
+    padding: 4px;
+    text-align: center;
+    scroll-snap-align: start;
+}
+.nvh .nvh-city-arrow {
+    grid-row: 1;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--nv-line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--nv-navy);
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+}
+.nvh .nvh-city-arrow[hidden] { display: none; }
+.nvh-city-arrow[data-city-prev] { grid-column: 1; }
+.nvh-city-arrow[data-city-next] { grid-column: 3; }
+.nvh-city-arrow:dir(rtl) span { transform: scaleX(-1); }
+.nvh .nvh-city-arrow[aria-disabled="true"] { opacity: .35; cursor: default; }
+.nvh-city-arrow:not([aria-disabled="true"]):hover { color: var(--nv-wine); border-color: currentColor; }
+.nvh-city-slider :is(button, a, .nvh-crow):focus-visible { outline: 2px solid var(--nv-wine); outline-offset: -2px; }
+.nvh-city-slider .nvh-ph { max-inline-size: 100%; }
 .nvh-ph { display: block; position: relative; width: min(140px, 26vw); aspect-ratio: 1; margin: 0 auto 14px; border-radius: 50%; padding: 5px; background: var(--sh) center / 140%; box-shadow: 0 18px 40px rgba(14, 31, 56, 0.18); transition: transform .6s var(--ease); }
 .nvh-ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #F7F5F0; transition: transform 1s var(--ease); }
 .nvh-city:hover .nvh-ph { transform: translateY(-8px); }
 .nvh-ph--mono > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3D4A5D, #0E1F38 72%); box-shadow: 0 0 0 2px #F7F5F0; color: #F7F5F0; font: 700 clamp(18px, 2vw, 26px) "Alexandria", var(--ar); }
 .nvh-city b { display: block; font-size: 17px; font-weight: 600; }
 .nvh-city small { color: var(--nv-mute); font-size: 12.5px; }
+@media (max-width: 760px) { .nvh-crow { --city-columns: 3; } }
+@media (max-width: 540px) {
+    .nvh-crow { --city-columns: 2; --city-gap: 8px; }
+}
 
 /* ---------- Event types ---------- */
 .nvh-types { padding: 20px 0; background: linear-gradient(180deg, var(--nv-cream), var(--nv-sand)); scroll-margin-top: 80px; }

@@ -246,26 +246,39 @@
         <div class="nvh-wrap">
             <div class="nvh-sh nvh-rv">
                 <div>
-                    <h2 id="nvh-cities-title" >{!! __(':count cities, <em>one</em> platform', ['count' => $locations->count()]) !!}</h2>
-                    <p >{{ __('Pick a city to see every space you can book there.') }}</p>
+                    <h2 id="nvh-cities-title">{!! __(':count locations, <em>one</em> platform', ['count' => $locations->count()]) !!}</h2>
+                    <p>{{ __('Pick a location to explore its spaces.') }}</p>
                 </div>
+                <a class="nvh-city-credits" href="{{ asset('images/cities/location-photo-credits.txt') }}">{{ __('Photo credits') }}</a>
             </div>
-            <div class="nvh-crow">
-                @forelse ($locations as $i => $location)
-                    <a class="nvh-city nvh-rv" style="transition-delay:{{ $i * 80 }}ms" href="{{ route('spaces.search', ['address' => $location['address']]) }}">
-                        @php($cityKey = Str::slug($location['address']))
-                        @if (is_file(public_path('images/cities/'.$cityKey.'.jpg')))
-                            <span class="nvh-ph"><img src="{{ asset('images/cities/'.$cityKey.'.jpg') }}" alt="" loading="lazy"></span>
-                        @else
-                            <span class="nvh-ph nvh-ph--mono" aria-hidden="true"><span lang="ar">{{ $ar($location['address']) }}</span></span>
-                        @endif
-                        <b >{{ app()->isLocale('ar') ? $ar($location['address']) : $location['address'] }}</b>
-                        <small>{{ $location['space_count'] }} <span >{{ app()->isLocale('ar') ? __('Spaces unit') : Str::plural('space', $location['space_count']) }}</span></small>
-                    </a>
-                @empty
-                    <p class="nvh-empty" >{{ __('No venue addresses are available yet.') }}</p>
-                @endforelse
-            </div>
+            @if ($locations->isNotEmpty())
+                <div class="nvh-city-slider" data-city-slider>
+                    <button class="nvh-city-arrow" type="button" data-city-prev aria-label="{{ __('Show previous locations') }}" aria-controls="nvh-city-track" hidden>
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                    <div class="nvh-crow" id="nvh-city-track" data-city-track role="region" aria-labelledby="nvh-cities-title" tabindex="0">
+                        @foreach ($locations as $location)
+                            @php($cityImage = 'images/cities/'.Str::slug($location['address']).'.jpg')
+                            @php($photo = is_file(public_path($cityImage)) ? asset($cityImage) : $img($location['image_url'], 480))
+                            @php($locationName = app()->isLocale('ar') ? $ar($location['address']) : $location['address'])
+                            <a class="nvh-city" href="{{ route('spaces.search', ['address' => $location['address']]) }}">
+                                @if ($photo)
+                                    <span class="nvh-ph"><img src="{{ $photo }}" alt="" loading="lazy" decoding="async"></span>
+                                @else
+                                    <span class="nvh-ph nvh-ph--mono" aria-hidden="true"><span>{{ $locationName }}</span></span>
+                                @endif
+                                <b>{{ $locationName }}</b>
+                                <small>{{ $location['space_count'] }} {{ app()->isLocale('ar') ? __('Spaces unit') : Str::plural('space', $location['space_count']) }}</small>
+                            </a>
+                        @endforeach
+                    </div>
+                    <button class="nvh-city-arrow" type="button" data-city-next aria-label="{{ __('Show more locations') }}" aria-controls="nvh-city-track" hidden>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                </div>
+            @else
+                <p class="nvh-empty">{{ __('No venue addresses are available yet.') }}</p>
+            @endif
         </div>
     </section>
 
