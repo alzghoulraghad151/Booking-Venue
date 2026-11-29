@@ -43,7 +43,6 @@ class PublicBookingController extends Controller
     public function store(PublicBookingDetailsRequest $request, Space $space, BookingPriceCalculator $calculator): RedirectResponse
     {
         $selection = $request->resolved();
-
         $space = $selection['space'];
         $layout = $selection['layout'];
         $eventType = $selection['eventType'];
@@ -104,22 +103,18 @@ class PublicBookingController extends Controller
     private function resolveImageUrl(?string $value): ?string
     {
         $path = trim((string) $value);
-
         if ($path === '') {
             return null;
         }
-
         if (preg_match('#^(https?:)?//#i', $path)) {
             return $path;
         }
-
         $path = ltrim($path, '/');
         $relative = str_starts_with($path, 'storage/') ? substr($path, 8) : $path;
 
         if (Storage::disk('public')->exists($relative)) {
             return asset('storage/'.$relative);
         }
-
         return is_file(public_path($path)) ? asset($path) : null;
     }
 }

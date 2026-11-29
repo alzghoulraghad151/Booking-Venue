@@ -346,25 +346,6 @@
 .convene-site dialog header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .convene-site dialog header form { margin: 0; }
 
-/* ---------- Booking confirmation page (bc-*) ---------- */
-.convene-site .bc-wrap { background: #EBEAE7; }
-.convene-site .bc-header {
-    position: relative; padding: 36px 0 40px !important; border: 0 !important;
-    color: #F7F5F0;
-    box-shadow: 0 0 0 100vmax #0E1F38; clip-path: inset(0 -100vmax); background: #0E1F38;
-}
-.convene-site .bc-header :is(.bc-title, h1) { color: #F7F5F0 !important; font: 500 clamp(30px, 3.6vw, 48px)/1.15 var(--nv-serif) !important; }
-.convene-site .bc-header :is(.bc-subtitle, .bc-breadcrumb, .bc-breadcrumb a, .bc-breadcrumb__current) { color: rgba(247, 245, 240, 0.75) !important; }
-.convene-site .bc-header .bc-eyebrow { color: rgba(247, 245, 240, 0.7) !important; letter-spacing: .14em; }
-.convene-site .bc-page { padding-top: 0 !important; }
-.convene-site .bc-panel { border: 0 !important; border-radius: 22px !important; background: #F7F5F0 !important; box-shadow: 0 6px 20px rgba(14, 31, 56, 0.07); }
-.convene-site .bc-venue__image { border-radius: 16px; }
-.convene-site .bc-button { border-radius: 999px !important; }
-.convene-site .bc-button--primary { background: #0E1F38 !important; color: #F7F5F0 !important; }
-.convene-site .bc-button--primary:hover { background: #8A1F2C !important; }
-.convene-site .bc-alert { border-radius: 16px !important; }
-.convene-site .bc-alert--success { background: rgba(14, 31, 56, 0.08) !important; color: #0E1F38 !important; border-color: #0E1F38 !important; }
-.convene-site .bc-alert--error { background: #EEE4E0 !important; color: #8A1F2C !important; border-color: #8A1F2C !important; }
 
 /* ---------- My bookings + account: navy band behind the heading ---------- */
 .convene-site .site-main:has(> .account-page) { background: linear-gradient(#0E1F38 230px, #EBEAE7 230px); }

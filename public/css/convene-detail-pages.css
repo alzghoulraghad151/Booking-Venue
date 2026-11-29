@@ -1,0 +1,116 @@
+/* ==========================================================================
+   Convene · Detail pages (shared)
+   Loaded by the Space Details page (public/spaces/show-navy) and the Booking
+   Details page (public/bookings/create) so both share one page background,
+   content width, card, heading and button language.
+   Palette: navy #0E1F38, ivory #F7F5F0, shemagh red #8A1F2C (+ mixes).
+   ========================================================================== */
+
+.cv-detail {
+    --cv-navy: #0E1F38;
+    --cv-navy2: #213047;
+    --cv-navy3: #3D4A5D;
+    --cv-ivory: #F7F5F0;
+    --cv-tint: #F8F7F3;          /* highlight surface on the white page */
+    --cv-tile: #F1EFEA;          /* icon tiles, pills */
+    --cv-page: #FFFFFF;
+    --cv-card: #FFFFFF;
+    --cv-ink2: #414E60;
+    --cv-mute: #6B7480;
+    --cv-red: #8A1F2C;
+    --cv-red-soft: #F3E8E5;
+    --cv-line: rgba(14, 31, 56, 0.11);
+    --cv-line-strong: rgba(14, 31, 56, 0.22);
+    --cv-radius: 18px;
+    --cv-radius-lg: 22px;
+    --cv-shadow-sm: 0 2px 10px rgba(14, 31, 56, 0.05);
+    --cv-shadow: 0 16px 40px rgba(14, 31, 56, 0.10);
+    --cv-width: 1240px;
+    --cv-header: 72px;
+    --cv-serif: var(--nv-serif, 'Playfair Display', Georgia, serif);
+    --cv-ease: cubic-bezier(.22, .8, .2, 1);
+    background: var(--cv-page);
+    color: var(--cv-navy);
+}
+
+/* White page behind both detail pages (the layout's main area is ivory elsewhere). */
+.convene-site .site-main:has(> .cv-detail) { background: #FFFFFF; }
+
+.cv-wrap { width: min(var(--cv-width), 100% - 40px); margin-inline: auto; }
+
+/* Card: white, hairline border, soft shadow. */
+.cv-card {
+    border: 1px solid var(--cv-line);
+    border-radius: var(--cv-radius-lg);
+    background: var(--cv-card);
+    box-shadow: var(--cv-shadow-sm);
+}
+
+/* Section heading: serif title + muted lead. */
+.cv-heading { display: grid; gap: 6px; }
+.cv-heading h2 { margin: 0; color: var(--cv-navy); font-size: clamp(22px, 2.2vw, 28px) !important; line-height: 1.2 !important; }
+.cv-heading p { margin: 0; color: var(--cv-mute); font-size: 14.5px; line-height: 1.6; }
+
+/* Eyebrow label */
+.cv-eyebrow { color: var(--cv-mute); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Buttons */
+.cv-detail .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 26px;
+    border: 1px solid var(--cv-navy);
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s, opacity .2s;
+}
+.cv-detail .cv-btn--primary { background: var(--cv-navy); color: var(--cv-ivory); }
+.cv-detail .cv-btn--primary:hover:not(:disabled) { background: var(--cv-red); border-color: var(--cv-red); color: var(--cv-ivory); }
+.cv-detail .cv-btn--secondary { background: #FFFFFF; color: var(--cv-navy); border-color: var(--cv-line-strong); }
+.cv-detail .cv-btn--secondary:hover { border-color: var(--cv-navy); background: var(--cv-tint); }
+.cv-detail .cv-btn:disabled { opacity: .4; cursor: not-allowed; }
+.cv-detail :is(a, button, label, input[type="radio"], input[type="checkbox"]):focus-visible { outline: 2px solid var(--cv-navy); outline-offset: 3px; }
+
+/* ---------- Form controls ----------
+   White fields with a hairline border and a navy focus ring. The id in the selector
+   outranks the site-wide ivory input rule (convene-navy.css) on these two pages only. */
+.convene-site #site-content .cv-detail :is(input:not([type="hidden"], [type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]), select, textarea) {
+    min-height: 48px;
+    border: 1px solid var(--cv-line-strong);
+    border-radius: 12px;
+    background-color: #FFFFFF;
+    color: var(--cv-navy);
+    box-shadow: none;
+    transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.convene-site #site-content .cv-detail :is(input, select, textarea):hover:not(:disabled, :focus) { border-color: rgba(14, 31, 56, 0.42); }
+.convene-site #site-content .cv-detail :is(input, select, textarea):focus {
+    border-color: var(--cv-navy);
+    box-shadow: 0 0 0 3px rgba(14, 31, 56, 0.12);
+    outline: none;
+}
+.convene-site #site-content .cv-detail :is(input, select, textarea):disabled {
+    border-color: var(--cv-line);
+    background-color: var(--cv-tile);
+    color: var(--cv-mute);
+    cursor: not-allowed;
+}
+.convene-site #site-content .cv-detail :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--cv-red); }
+.convene-site #site-content .cv-detail :is(input, select, textarea)[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px rgba(138, 31, 44, 0.14); }
+.convene-site #site-content .cv-detail select {
+    padding-right: 44px;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230E1F38' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+.cv-detail select option { background: #FFFFFF; color: var(--cv-navy); }

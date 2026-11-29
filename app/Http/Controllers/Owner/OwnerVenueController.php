@@ -82,7 +82,7 @@ public function show(Venue $venue): View
             $saveVenue->handle(
                 $request->user(),
                 $venue,
-                $request->safe()->only(['name', 'address', 'description']),
+                $request->safe()->only(['name', 'address', 'description', 'street_address', 'latitude', 'longitude']),
                 $request->file('images', []),
                 array_map('intval', $request->validated('removed_images', [])),
                 $request->validated('primary_image'),
@@ -92,7 +92,7 @@ public function show(Venue $venue): View
         } catch (HttpClientException|RuntimeException $exception) {
             report($exception);
 
-            return back()->withInput($request->safe()->only(['name', 'address', 'description']))->withErrors([
+            return back()->withInput($request->safe()->only(['name', 'address', 'description', 'street_address', 'latitude', 'longitude']))->withErrors([
                 'images' => 'The venue changes could not be saved. Select the new images and try again.',
             ]);
         }

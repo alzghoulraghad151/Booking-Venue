@@ -8,6 +8,7 @@
     <h1>{{ $layout->name }}</h1>
 
     <section class="dashboard-panel" aria-label="Layout details">
+    <p>Type: {{ $layout->type ? \App\Models\SpaceLayout::TYPES[$layout->type] ?? $layout->type : 'Not set' }}</p>
     <p>Space: {{ $layout->space->name }}</p>
     <p>Capacity: {{ $layout->capacity }}</p>
     <p>Event Types: {{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</p>
