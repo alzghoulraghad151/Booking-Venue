@@ -1,11 +1,11 @@
 <fieldset @if ($spaces->isNotEmpty()) aria-describedby="space_ids_hint" @endif>
-    <legend>Eligible Spaces</legend>
+    <legend>{{ __('Eligible Spaces') }}</legend>
 
     @if ($spaces->isEmpty())
-        <p>No spaces available. Add a space first.</p>
+        <p>{{ __('No spaces available. Add a space first.') }}</p>
     @else
         <p id="space_ids_hint" class="package-field-hint">
-            Select at least one space to make this package bookable.
+            {{ __('Select at least one space to make this package bookable.') }}
         </p>
         <div class="package-space-options">
             @foreach ($spaces as $space)

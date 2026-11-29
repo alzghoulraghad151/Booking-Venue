@@ -32,8 +32,8 @@
     content: "";
     position: absolute;
     top: 15px;
-    right: calc(50% + 24px);
-    left: calc(-50% + 24px);
+    inset-inline-end: calc(50% + 24px);
+    inset-inline-start: calc(-50% + 24px);
     height: 2px;
     border-radius: 2px;
     background: var(--cv-line-strong);
@@ -64,7 +64,10 @@
 .bc-body { display: grid; gap: 20px; padding: 28px 0 72px; }
 
 .bc-alert { padding: 14px 18px; border: 1px solid; border-radius: 14px; font-size: 14px; }
-.bc-alert ul { margin: 0; padding-left: 18px; }
+.bc-alert ul { margin: 0; padding-inline-start: 18px; }
+
+[dir="rtl"] .bc-actions__confirm .sd-icon,
+[dir="rtl"] .bc-space__link .sd-icon { transform: scaleX(-1); }
 .bc-alert--success { border-color: var(--cv-line-strong); background: var(--cv-tint); color: var(--cv-navy); }
 .bc-alert--error { border-color: rgba(138, 31, 44, 0.4); background: var(--cv-red-soft); color: var(--cv-red); }
 
@@ -149,7 +152,7 @@
     .bc-hero__lead { font-size: 15px; }
     .bc-progress__step { gap: 8px; padding: 0 2px; font-size: 12px; }
     .bc-progress__dot { width: 28px; height: 28px; font-size: 12px; }
-    .bc-progress__step + .bc-progress__step::before { top: 13px; right: calc(50% + 20px); left: calc(-50% + 20px); }
+    .bc-progress__step + .bc-progress__step::before { top: 13px; inset-inline-end: calc(50% + 20px); inset-inline-start: calc(-50% + 20px); }
     .bc-body { padding: 20px 0 120px; }
     .bc-card { padding: 20px; }
     .bc-card__head { margin-bottom: 18px; }

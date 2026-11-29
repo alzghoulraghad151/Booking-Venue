@@ -17,7 +17,7 @@ class DeleteVenueImage
 
     public function handle(Venue $venue, int $imageId): void
     {
-        $publicId = DB::transaction(function () use ($venue, $imageId): string {
+        $publicId = DB::transaction(function () use ($venue, $imageId): ?string {
             $currentVenue = Venue::query()
                 ->lockForUpdate()
                 ->findOrFail($venue->getKey());
@@ -29,12 +29,6 @@ class DeleteVenueImage
             if ($currentVenue->images()->count() <= 1) {
                 throw ValidationException::withMessages([
                     'delete_image' => 'A venue must keep at least one image.',
-                ]);
-            }
-
-            if (blank($image->cloudinary_public_id)) {
-                throw ValidationException::withMessages([
-                    'delete_image' => 'This image is missing its Cloudinary ID.',
                 ]);
             }
 

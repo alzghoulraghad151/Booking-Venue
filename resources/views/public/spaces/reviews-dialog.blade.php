@@ -1,8 +1,8 @@
 <dialog class="site-dialog space-reviews-dialog" aria-labelledby="all-reviews-heading">
     <header class="site-dialog__header">
-        <h2 id="all-reviews-heading">All reviews</h2>
+        <h2 id="all-reviews-heading">{{ __('All reviews') }}</h2>
         <form method="dialog">
-            <button type="submit" class="site-dialog__close" aria-label="Close reviews" autofocus>×</button>
+            <button type="submit" class="site-dialog__close" aria-label="{{ __('Close reviews') }}" autofocus>×</button>
         </form>
     </header>
     <div class="site-dialog__body">

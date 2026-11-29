@@ -7,7 +7,7 @@
     <p class="nau-sub">{{ __('Enter your email and we will send you a link to reset your password.') }}</p>
 
     @if (session('status'))
-        <p class="nau-status" role="status"><i data-lucide="circle-check"></i> {{ session('status') }}</p>
+        <p class="nau-status" role="status"><i data-lucide="circle-check"></i> {{ __(session('status')) }}</p>
     @endif
 
     <form class="nau-form" method="POST" action="{{ route('password.email') }}" novalidate data-auth-form>

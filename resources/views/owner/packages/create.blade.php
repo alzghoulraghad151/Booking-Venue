@@ -39,7 +39,7 @@
             <label for="service_name_0">{{ __('Included service') }}</label>
             <input id="service_name_0" name="services[0][name]" type="text"
                    value="{{ old('services.0.name') }}" maxlength="255"
-                   placeholder="e.g. Coffee service">
+                   placeholder="{{ __('e.g. Coffee service') }}">
         </div>
 
         <div class="management-form-wide">
@@ -53,12 +53,12 @@
             <label for="event_type_ids">{{ __('Event Types') }}</label>
             <select id="event_type_ids" name="event_type_ids[]" multiple>
                 @foreach ($eventTypes as $eventType)
-                    <option value="{{ $eventType->id }}">{{ $eventType->name }}</option>
+                    <option value="{{ $eventType->id }}">{{ __($eventType->name) }}</option>
                 @endforeach
             </select>
         </div>
 
 
-        <x-admin.edit-actions :back-url="route('owner.packages.index')" save-label="Add package" />
+        <x-admin.edit-actions :back-url="route('owner.packages.index')" save-label="{{ __('Add package') }}" />
     </form>
 @endsection

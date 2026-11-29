@@ -22,7 +22,8 @@
     @include('partials.site.favicon')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Admin') | Convene</title>
+    <title>@yield('title', __('Administration')) | Convene</title>
+    @include('partials.site.client-translations')
     <link rel="stylesheet" href="{{ asset('css/convene-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-admin-lists.css') }}">
     @if (request()->routeIs('owner.*') && ! request()->routeIs('owner.dashboard'))

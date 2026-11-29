@@ -22,7 +22,7 @@ class StripeBookingWebhookController extends Controller
             return response('Invalid Stripe event signature.', 400);
         }
 
-        if ($event->type === 'checkout.session.completed') {
+        if (in_array($event->type, ['checkout.session.completed', 'checkout.session.async_payment_succeeded'], true)) {
             $checkout->recordPaid($event->data->object);
         }
 

@@ -21,14 +21,14 @@
         </div>
         <div class="cv-hero__grid">
             <div class="home-hero__copy">
-                <p class="cv-kicker">Event venues for teams and companies</p>
-                <h1 id="home-hero-title">Find the right room for your next event.</h1>
-                <p class="home-hero__intro">Private boardrooms, dining salons and gathering spaces across Jordan.</p>
-                <form id="landing-search" class="home-search" action="{{ route('spaces.search') }}" method="GET" aria-label="Search event spaces">
+                <p class="cv-kicker">{{ __('Event venues for teams and companies') }}</p>
+                <h1 id="home-hero-title">{{ __('Find the right room for your next event.') }}</h1>
+                <p class="home-hero__intro">{{ __('Private boardrooms, dining salons and gathering spaces across Jordan.') }}</p>
+                <form id="landing-search" class="home-search" action="{{ route('spaces.search') }}" method="GET" aria-label="{{ __('Search event spaces') }}">
             <div class="home-search__location">
                 <label for="landing-address">{{ __('Location / Address') }}</label>
                 <div class="home-address">
-                    <input id="landing-address" name="address" type="text" list="landing-locations" placeholder="Choose an address" autocomplete="street-address" required>
+                    <input id="landing-address" name="address" type="text" list="landing-locations" placeholder="{{ __('Choose an address') }}" autocomplete="street-address" required>
                     <datalist id="landing-locations">
                         @foreach ($locations as $location)
                             <option value="{{ $location['address'] }}"></option>
@@ -36,21 +36,21 @@
                     </datalist>
                     <span class="home-address__chevron" aria-hidden="true"></span>
                     <div class="home-address__menu" id="landing-address-menu" hidden>
-                        <ul role="listbox" id="landing-address-options" aria-label="Addresses"></ul>
+                        <ul role="listbox" id="landing-address-options" aria-label="{{ __('Addresses') }}"></ul>
                         <p role="status" hidden></p>
                     </div>
                 </div>
             </div>
             <div class="home-search__guests">
                 <label for="landing-capacity">{{ __('Number of guests') }}</label>
-                <input id="landing-capacity" name="capacity" type="number" min="1" placeholder="Any group size">
+                <input id="landing-capacity" name="capacity" type="number" min="1" placeholder="{{ __('Any group size') }}">
             </div>
             <button class="home-button home-button--dark" type="submit"><span class="material-symbols-outlined" aria-hidden="true">search</span> {{ __('Search spaces') }}</button>
         </form>
                 <dl class="cv-stats">
-                    <div><dt>Event spaces</dt><dd data-count="{{ collect($locations)->sum('space_count') }}">{{ collect($locations)->sum('space_count') }}</dd></div>
-                    <div><dt>Locations</dt><dd data-count="{{ count($locations) }}">{{ count($locations) }}</dd></div>
-                    <div><dt>Partner venues</dt><dd data-count="{{ count($featuredVenues) }}">{{ count($featuredVenues) }}</dd></div>
+                    <div><dt>{{ __('Event spaces') }}</dt><dd data-count="{{ collect($locations)->sum('space_count') }}">{{ collect($locations)->sum('space_count') }}</dd></div>
+                    <div><dt>{{ __('Locations') }}</dt><dd data-count="{{ count($locations) }}">{{ count($locations) }}</dd></div>
+                    <div><dt>{{ __('Partner venues') }}</dt><dd data-count="{{ count($featuredVenues) }}">{{ count($featuredVenues) }}</dd></div>
                 </dl>
             </div>
             <div class="cv-hero__visual">
@@ -62,7 +62,7 @@
                         </a>
                     @endforeach
                 </div>
-                <div class="cv-chips" aria-label="Browse by occasion">
+                <div class="cv-chips" aria-label="{{ __('Browse by occasion') }}">
                     @foreach (collect($occasionCards)->take(4) as $i => $card)
                         <a class="cv-chip" style="--c:{{ $i }}" href="{{ route('spaces.search', ['event_type_id' => $card['id']]) }}">{{ $card['name'] }}</a>
                     @endforeach
@@ -72,21 +72,21 @@
     </section>
 
     {{-- Scroll-scrubbed statement --}}
-    <section class="cv-statement" aria-label="Why Convene">
-        <p data-scrub>Every great meeting starts with the right room. Tell us the place and the headcount, and we show you only the spaces that fit.</p>
+    <section class="cv-statement" aria-label="{{ __('Why Convene') }}">
+        <p data-scrub>{{ __('Every great meeting starts with the right room. Tell us the place and the headcount, and we show you only the spaces that fit.') }}</p>
     </section>
 
     <section class="home-section" id="explore-locations" aria-labelledby="home-locations-title">
         <div class="home-section__heading home-section__heading--split">
             <div>
-                <h2 id="home-locations-title">Find a space where it happens.</h2>
-                <p>Browse available event spaces by their venue address.</p>
+                <h2 id="home-locations-title">{{ __('Find a space where it happens.') }}</h2>
+                <p>{{ __('Browse available event spaces by their venue address.') }}</p>
             </div>
-            <a class="home-text-link" href="{{ route('spaces.search') }}">View all spaces <span aria-hidden="true">→</span></a>
+            <a class="home-text-link" href="{{ route('spaces.search') }}">{{ __('View all spaces') }} <span aria-hidden="true">→</span></a>
         </div>
 
-        <div class="home-carousel" data-home-carousel aria-label="Locations">
-            <button class="home-carousel__arrow home-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Show previous locations">
+        <div class="home-carousel" data-home-carousel aria-label="{{ __('Locations') }}">
+            <button class="home-carousel__arrow home-carousel__arrow--previous" type="button" data-carousel-previous aria-label="{{ __('Show previous locations') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
             <div class="home-carousel__viewport" data-carousel-viewport tabindex="0">
@@ -104,7 +104,7 @@
                     @endforelse
                 </div>
             </div>
-            <button class="home-carousel__arrow home-carousel__arrow--next" type="button" data-carousel-next aria-label="Show more locations">
+            <button class="home-carousel__arrow home-carousel__arrow--next" type="button" data-carousel-next aria-label="{{ __('Show more locations') }}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
         </div>
@@ -113,12 +113,12 @@
     <section class="home-band" aria-labelledby="home-venues-title">
         <div class="home-container">
             <div class="home-section__heading">
-                <h2 id="home-venues-title">Venues to explore</h2>
-                <p>Each venue brings together distinct spaces for different occasions.</p>
+                <h2 id="home-venues-title">{{ __('Venues to explore') }}</h2>
+                <p>{{ __('Each venue brings together distinct spaces for different occasions.') }}</p>
             </div>
 
             <div class="home-carousel" data-home-carousel aria-label="{{ __('Venues') }}">
-                <button class="home-carousel__arrow home-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Show previous venues">
+                <button class="home-carousel__arrow home-carousel__arrow--previous" type="button" data-carousel-previous aria-label="{{ __('Show previous venues') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
                 <div class="home-carousel__viewport" data-carousel-viewport tabindex="0">
@@ -136,16 +136,16 @@
                                     @endif
                                     <div class="home-space-card__footer">
                                         <span>{{ $venue->active_spaces_count }} {{ \Illuminate\Support\Str::plural('active space', $venue->active_spaces_count) }}</span>
-                                        <strong><a href="{{ route('spaces.search', ['venue_id' => $venue->id]) }}">Explore spaces →</a></strong>
+                                        <strong><a href="{{ route('spaces.search', ['venue_id' => $venue->id]) }}">{{ __('Explore spaces →') }}</a></strong>
                                     </div>
                                 </div>
                             </article>
                         @empty
-                            <p class="home-empty">No approved venues are available yet.</p>
+                            <p class="home-empty">{{ __('No approved venues are available yet.') }}</p>
                         @endforelse
                     </div>
                 </div>
-                <button class="home-carousel__arrow home-carousel__arrow--next" type="button" data-carousel-next aria-label="Show more venues">
+                <button class="home-carousel__arrow home-carousel__arrow--next" type="button" data-carousel-next aria-label="{{ __('Show more venues') }}">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
             </div>
@@ -155,7 +155,7 @@
     <section class="home-section home-arrivals" aria-labelledby="home-latest-title" data-home-arrivals>
         <div class="home-section__heading home-section__heading--split">
             <div><h2 id="home-latest-title">{{ __('New spaces to discover') }}</h2></div>
-            <a class="home-text-link" href="{{ route('spaces.search') }}">Explore all spaces <span aria-hidden="true">→</span></a>
+            <a class="home-text-link" href="{{ route('spaces.search') }}">{{ __('Explore all spaces') }} <span aria-hidden="true">→</span></a>
         </div>
 
         <div class="home-arrivals__viewport">
@@ -173,7 +173,7 @@
                                     <p class="home-space-card__description">{{ \Illuminate\Support\Str::limit($place->description, 120) }}</p>
                                 @endif
                                 <div class="home-space-card__footer">
-                                    <span>Up to {{ $place->capacity }} {{ \Illuminate\Support\Str::plural('guest', $place->capacity) }}</span>
+                                    <span>{{ __('Up to') }} {{ $place->capacity }} {{ \Illuminate\Support\Str::plural('guest', $place->capacity) }}</span>
                                     @if ($place->hourly_rate !== null)
                                         <strong>{{ number_format((float) $place->hourly_rate, 2) }} JOD / hr</strong>
                                     @endif
@@ -192,8 +192,8 @@
     <section class="home-occasions" aria-labelledby="home-occasions-title">
         <div class="home-container home-occasions__inner">
             <div class="home-occasions__intro">
-                <h2 id="home-occasions-title">Spaces for every kind of gathering.</h2>
-                <p>Choose the occasion and discover a setting that fits your plans.</p>
+                <h2 id="home-occasions-title">{{ __('Spaces for every kind of gathering.') }}</h2>
+                <p>{{ __('Choose the occasion and discover a setting that fits your plans.') }}</p>
             </div>
             <div class="home-occasion-grid">
                 @forelse ($occasionCards as $card)
@@ -220,7 +220,7 @@
         </div>
     </section>
 <div class="cv-concierge">
-            <div class="cv-bubble" data-bubble aria-hidden="true"><span data-bubble-text>Tell me about your next event, and I’ll find the perfect venue.</span></div>
+            <div class="cv-bubble" data-bubble aria-hidden="true"><span data-bubble-text>{{ __('Tell me about your next event, and I’ll find the perfect venue.') }}</span></div>
             <div class="home-voice-widget" data-home-voice-widget lang="ar" dir="rtl">
                 <div class="home-voice-widget__intro" data-voice-intro hidden>
                     <button class="home-voice-widget__dismiss" type="button" data-dismiss-voice-intro aria-label="إغلاق التعريف">×</button>

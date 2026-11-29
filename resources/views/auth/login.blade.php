@@ -1,12 +1,12 @@
 @extends('layouts.auth')
 
-@section('title', "Sign in")
+@section('title', __('Sign in'))
 
 @section('auth-form')
         <h1>{{ __('Sign in') }}</h1>
 
         @if (session('status'))
-            <p role="status">{{ session('status') }}</p>
+            <p role="status">{{ __(session('status')) }}</p>
         @endif
 
         <form method="POST" action="{{ route('login.store') }}">
@@ -30,7 +30,7 @@
                            autocomplete="current-password" required>
 
                     <button type="button" id="toggle-password" class="password-eye"
-                            aria-controls="password" aria-label="Show password" hidden>
+                            aria-controls="password" aria-label="{{ __('Show password') }}" hidden>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                              stroke="currentColor" stroke-width="1.8"
                              stroke-linecap="round" stroke-linejoin="round"

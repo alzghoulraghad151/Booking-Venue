@@ -59,7 +59,7 @@
     $reviewData = $reviewable->mapWithKeys(fn ($r) => [$r->booking->id => [
         'space' => $r->spaceNames,
         'venue' => $r->venue?->name,
-        'city' => $r->venue?->address,
+        'city' => $r->venue?->address ? __($r->venue->address) : null,
         'date' => $r->start?->locale(app()->getLocale())->translatedFormat('j M Y'),
         'storeUrl' => route('my-bookings.reviews.store', $r->booking),
         'deleteUrl' => route('my-bookings.reviews.destroy', $r->booking),
@@ -101,15 +101,18 @@
 
     <div class="nbl-wrap">
         @if (session('success'))
-            <p class="nbl-flash" role="status" data-toast-source><i data-lucide="check"></i> {{ session('success') }}</p>
+            <p class="nbl-flash" role="status" data-toast-source><i data-lucide="check"></i> {{ __(session('success')) }}</p>
         @endif
-        @foreach (['review', 'booking', 'payment', 'rating', 'comment'] as $field)
+        @if ($checkoutPending)
+            <p class="nbl-flash" role="status">{{ __('Waiting for Stripe to confirm your payment. Check My Bookings again shortly.') }}</p>
+        @endif
+        @foreach (['review', 'booking', 'rating', 'comment'] as $field)
             @error($field)
                 <p class="nbl-flash nbl-flash--error" role="alert"><i data-lucide="circle-alert"></i> {{ $message }}</p>
             @enderror
         @endforeach
         @if (session('error'))
-            <p class="nbl-flash nbl-flash--error" role="alert"><i data-lucide="circle-alert"></i> {{ session('error') }}</p>
+            <p class="nbl-flash nbl-flash--error" role="alert"><i data-lucide="circle-alert"></i> {{ __(session('error')) }}</p>
         @endif
     </div>
 
@@ -125,7 +128,7 @@
                 </button>
                 <div class="nbr-bar__stars" role="group" aria-label="{{ __('Rate this event') }}">
                     @for ($s = 1; $s <= 5; $s++)
-                        <button type="button" class="nbr-bar__star" data-bar-star="{{ $s }}" aria-label="Rate {{ $s }} of 5 ({{ $scoreWords[$s] }})" title="{{ $scoreWords[$s] }}"><i data-lucide="star"></i></button>
+                        <button type="button" class="nbr-bar__star" data-bar-star="{{ $s }}" aria-label="{{ __('Rate :rating of 5 (:description)', ['rating' => $s, 'description' => __($scoreWords[$s])]) }}" title="{{ $scoreWords[$s] }}"><i data-lucide="star"></i></button>
                     @endfor
                 </div>
                 <button type="button" class="nbr-later" data-review-later>{{ __('Later') }}</button>
@@ -142,7 +145,7 @@
                     // Same condition the Stripe checkout accepts: confirmed and not yet paid.
                     $canPay = $row->status === 'confirmed' && ! $row->paid && $stripeReady && $b->details->isNotEmpty();
                     $canReview = $row->status === 'completed' && $row->paid && ! $row->review;
-                    $place = collect([$row->venue?->name, $row->venue?->address])->filter()->join(', ');
+                    $place = collect([$row->venue?->name, $row->venue?->address ? __($row->venue->address) : null])->filter()->join(app()->isLocale('ar') ? '، ' : ', ');
                     $dateLabel = $row->start?->locale(app()->getLocale())->translatedFormat('l j F Y') ?? __('Date to be set');
                 @endphp
                 <article class="nbl-row nbl-row--{{ $row->group }}" data-group="{{ $row->group }}" data-details="details-{{ $b->id }}"
@@ -170,6 +173,9 @@
                         <p class="nbl-price"><span class="nbl-num">{{ $money($row->total) }}</span> <small>{{ __('JOD') }}</small></p>
                         <div class="nbl-badges">
                             <span class="nbl-status nbl-status--{{ $row->group }}">{{ __(ucfirst($row->status)) }}</span>
+                            @if ($row->paid && $row->status === 'confirmed')
+                                <span class="nbl-pay is-paid">{{ __('Paid') }}</span>
+                            @endif
                             @if ($row->review)
                                 <span class="nbr-score" title="{{ __('Your rating') }}"><i data-lucide="star"></i> {{ number_format((float) $row->review->rating, 1) }}</span>
                             @endif
@@ -217,8 +223,8 @@
                                 @if (filled($row->review->comment))
                                     <blockquote>{{ $row->review->comment }}</blockquote>
                                 @endif
-                                <p class="nbr-quote__meta">Published {{ $row->review->created_at?->timezone($tz)->locale(app()->getLocale())->translatedFormat('j F Y') }}</p>
-                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm-title="Delete this review?" data-confirm="This can't be undone. You can write a new review afterwards." data-confirm-button="Delete review">
+                                <p class="nbr-quote__meta">{{ __('Published :date', ['date' => $row->review->created_at?->timezone($tz)->locale(app()->getLocale())->translatedFormat('j F Y')]) }}</p>
+                                <form method="POST" action="{{ route('my-bookings.reviews.destroy', $b) }}" data-confirm-title="Delete this review?" data-confirm="{{ __('This can\'t be undone. You can write a new review afterwards.') }}" data-confirm-button="Delete review">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> {{ __('Delete review') }}</button>
@@ -229,7 +235,7 @@
                             @if ($canPay)
                                 <form method="POST" action="{{ route('my-bookings.checkout', $b) }}" class="nbl-dlg__pay">
                                     @csrf
-                                    <button type="submit" class="nbl-btn nbl-btn--pay"><i data-lucide="credit-card"></i> Pay now · {{ $money($row->total) }} JOD</button>
+                                    <button type="submit" class="nbl-btn nbl-btn--pay"><i data-lucide="credit-card"></i> Pay now · {{ $money($row->total) }} {{ __('JOD') }}</button>
                                 </form>
                             @endif
                             @include('users.bookings.ledger-actions', ['row' => $row, 'b' => $b, 'place' => $place, 'canCancel' => $canCancel, 'canPay' => false, 'labels' => true])
@@ -242,7 +248,7 @@
                 <span class="nbl-node" aria-hidden="true"></span>
                 <i data-lucide="calendar-x"></i>
                 <span data-empty-text>{{ __('No bookings here yet.') }}</span>
-                <a href="{{ route('spaces.search') }}">Browse spaces <i data-lucide="arrow-right"></i></a>
+                <a href="{{ route('spaces.search') }}">{{ __('Browse spaces') }} <i data-lucide="arrow-right"></i></a>
             </p>
         </div>
     </section>
@@ -268,17 +274,17 @@
                 <p class="nbr-label" id="nbr-rating-label">{{ __('Your rating') }}</p>
                 <div class="nbr-stars" role="radiogroup" aria-labelledby="nbr-rating-label">
                     @for ($s = 1; $s <= 5; $s++)
-                        <button type="button" class="nbr-star" role="radio" aria-checked="false" data-rp-star="{{ $s }}" aria-label="{{ $s }} of 5, {{ $scoreWords[$s] }}"><i data-lucide="star"></i></button>
+                        <button type="button" class="nbr-star" role="radio" aria-checked="false" data-rp-star="{{ $s }}" aria-label="{{ __(':rating of 5, :description', ['rating' => $s, 'description' => __($scoreWords[$s])]) }}"><i data-lucide="star"></i></button>
                     @endfor
                 </div>
                 <p class="nbr-word" data-rp-word aria-live="polite">{{ __('Choose a rating') }}</p>
                 <input type="hidden" name="rating" value="" data-rp-rating>
 
-                <label class="nbr-label" for="nbr-comment">Tell others about your event <span>{{ __('(optional)') }}</span></label>
-                <textarea id="nbr-comment" name="comment" maxlength="500" rows="5" data-rp-comment placeholder="What went well? How was the room, the service, the setup?"></textarea>
+                <label class="nbr-label" for="nbr-comment">{{ __('Tell others about your event') }} <span>{{ __('(optional)') }}</span></label>
+                <textarea id="nbr-comment" name="comment" maxlength="500" rows="5" data-rp-comment placeholder="{{ __('What went well? How was the room, the service, the setup?') }}"></textarea>
                 <p class="nbr-count"><span data-rp-count>0</span>/500</p>
 
-                <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
+                <p class="nbr-note"><i data-lucide="lock"></i> {{ __('Reviews can\'t be edited after publishing. You can delete it and write a new one.') }}</p>
             </div>
             <footer class="nbr-foot">
                 <button type="button" class="nbl-btn" data-rp-close>{{ __('Cancel') }}</button>
@@ -297,10 +303,10 @@
                     <blockquote data-rp-read-comment></blockquote>
                     <p class="nbr-quote__meta" data-rp-read-date></p>
                 </section>
-                <p class="nbr-note"><i data-lucide="lock"></i> Reviews can't be edited after publishing. You can delete it and write a new one.</p>
+                <p class="nbr-note"><i data-lucide="lock"></i> {{ __('Reviews can\'t be edited after publishing. You can delete it and write a new one.') }}</p>
             </div>
             <footer class="nbr-foot">
-                <form method="POST" action="" data-rp-delete data-confirm-title="Delete this review?" data-confirm="This can't be undone. You can write a new review afterwards." data-confirm-button="Delete review">
+                <form method="POST" action="" data-rp-delete data-confirm-title="Delete this review?" data-confirm="{{ __('This can\'t be undone. You can write a new review afterwards.') }}" data-confirm-button="Delete review">
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="nbl-btn nbl-btn--red"><i data-lucide="trash-2"></i> {{ __('Delete review') }}</button>
@@ -311,7 +317,14 @@
     </dialog>
 
     <p class="nbr-toast" role="status" aria-live="polite" data-toast hidden></p>
-    <script type="application/json" id="nbr-data">@json(['reviews' => $reviewData, 'waiting' => $waiting->map(fn ($r) => $r->booking->id)->values(), 'words' => $scoreWords])</script>
+    @php
+        $reviewPanelData = [
+            'reviews' => $reviewData,
+            'waiting' => $waiting->map(fn ($row) => $row->booking->id)->values(),
+            'words' => array_map(fn ($word) => __($word), $scoreWords),
+        ];
+    @endphp
+    <script type="application/json" id="nbr-data">@json($reviewPanelData)</script>
 </div>
 @endsection
 

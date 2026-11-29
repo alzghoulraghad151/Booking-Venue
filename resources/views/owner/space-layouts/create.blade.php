@@ -9,6 +9,6 @@
 <form class="admin-edit-form owner-editor" action="{{ route('owner.space-layouts.store') }}" method="POST">
     @csrf
     @include('owner.space-layouts.fields')
-    <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" save-label="Add space layout" />
+    <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" save-label="{{ __('Add space layout') }}" />
 </form>
 @endsection

@@ -30,8 +30,8 @@ class DashboardFinancials
 
         for ($day = $firstDay; $day <= $today; $day = $day->addDay()) {
             $days[$day->toDateString()] = [
-                'day' => $day->format('D'),
-                'date' => $day->format('j M'),
+                'day' => $day->locale(app()->getLocale())->translatedFormat('D'),
+                'date' => $day->locale(app()->getLocale())->translatedFormat('j M'),
                 'amount' => 0,
             ];
         }
@@ -80,7 +80,7 @@ class DashboardFinancials
                 $regions[$code] = $this->summarizeAmounts($region, $period, $today) + $payments['regions'][$code];
             }
             $ranges[$key] = [
-                'label' => $period['label'],
+                'label' => __($period['label']),
                 'currentDates' => $this->formatDateRange($period['currentStart'], $today),
                 'previousDates' => $this->formatDateRange($period['previousStart'], $period['previousEnd']),
                 'bucketSize' => $period['bucketSize'],
@@ -235,7 +235,8 @@ class DashboardFinancials
 
     private function formatDateRange(CarbonImmutable $start, CarbonImmutable $end): string
     {
-        return $start->format('j M').($start->eq($end) ? '' : ' – '.$end->format('j M'));
+        return $start->locale(app()->getLocale())->translatedFormat('j M')
+            .($start->eq($end) ? '' : ' – '.$end->locale(app()->getLocale())->translatedFormat('j M'));
     }
 
     private function governorateCodes(array $regions): array

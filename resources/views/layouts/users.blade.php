@@ -21,6 +21,7 @@
     <link rel="stylesheet" href="{{ asset('css/convene-navy-pages.css') }}?v={{ @filemtime(public_path('css/convene-navy-pages.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-overrides.css') }}?v={{ @filemtime(public_path('css/convene-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-dialog.css') }}?v={{ @filemtime(public_path('css/convene-dialog.css')) }}">
+    @include('partials.site.client-translations')
     <script src="{{ asset('js/convene-dialog.js') }}?v={{ @filemtime(public_path('js/convene-dialog.js')) }}"></script>
 </head>
 <body class="convene-site">

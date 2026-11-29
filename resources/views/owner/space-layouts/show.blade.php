@@ -7,13 +7,13 @@
     <div class="admin-record owner-record cv-detail-page">
         <header class="admin-record-header">
             <h1>{{ $layout->name }}</h1>
-            <a class="admin-button admin-button--outline" href="{{ route('owner.space-layouts.index') }}">Back to Space Layouts</a>
+            <a class="admin-button admin-button--outline" href="{{ route('owner.space-layouts.index') }}">{{ __('Back to Space Layouts') }}</a>
         </header>
 
-        <section class="dashboard-panel" aria-label="Layout details">
+        <section class="dashboard-panel" aria-label="{{ __('Layout details') }}">
             <dl class="cv-detail-facts">
                 <div>
-                    <dt>Space</dt>
+                    <dt>{{ __('Space') }}</dt>
                     <dd>{{ $layout->space->name }}</dd>
                 </div>
                 <div>

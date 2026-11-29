@@ -12,7 +12,10 @@
 
 @section('content')
 <div class="nau" data-auth>
-    <a class="nau-brand" href="{{ route(Route::has('home') ? 'home' : 'spaces.search') }}" aria-label="{{ __('Convene home') }}"><i class="nv-mark" aria-hidden="true"></i><span>CON<b>VENE</b></span></a>
+    <div class="nau-header">
+        <a class="nau-brand" href="{{ route(Route::has('home') ? 'home' : 'spaces.search') }}" aria-label="{{ __('Convene home') }}"><i class="nv-mark" aria-hidden="true"></i><span>CON<b>VENE</b></span></a>
+        @include('partials.site.locale-switch')
+    </div>
     <div class="nau-col">
         @yield('auth-body')
     </div>

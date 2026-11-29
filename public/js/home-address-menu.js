@@ -42,7 +42,7 @@
             return matches;
         });
         empty.hidden = visible.length > 0;
-        empty.textContent = visible.length ? '' : 'No matching addresses. You can search using what you typed.';
+        empty.textContent = visible.length ? '' : window.conveneTranslate('No matching addresses. You can search using what you typed.');
         menu.hidden = false;
         input.setAttribute('aria-expanded', 'true');
     }

@@ -3,7 +3,7 @@ function showFavoriteError() {
     if (!region) {
         region = document.createElement('aside');
         region.className = 'convene-toasts';
-        region.setAttribute('aria-label', 'Notifications');
+        region.setAttribute('aria-label', window.conveneTranslate('Notifications'));
         document.body.append(region);
     }
     if (region.querySelector('[data-favorite-error]')) return;
@@ -14,11 +14,11 @@ function showFavoriteError() {
     toast.setAttribute('data-favorite-error', '');
 
     const message = document.createElement('span');
-    message.textContent = 'Could not update your favorites. Please try again.';
+    message.textContent = window.conveneTranslate('Could not update your favorites. Please try again.');
     const dismiss = document.createElement('button');
     dismiss.type = 'button';
     dismiss.textContent = '×';
-    dismiss.setAttribute('aria-label', 'Dismiss notification');
+    dismiss.setAttribute('aria-label', window.conveneTranslate('Dismiss notification'));
     dismiss.addEventListener('click', () => toast.remove());
     toast.append(message, dismiss);
     region.append(toast);
@@ -48,7 +48,7 @@ document.querySelectorAll('.place-card__favorite-form').forEach((form) => {
 
             button.classList.toggle('is-active', isFavorite);
             button.setAttribute('aria-pressed', String(isFavorite));
-            button.setAttribute('aria-label', isFavorite ? 'Remove from favorites' : 'Add to favorites');
+            button.setAttribute('aria-label', isFavorite ? window.conveneTranslate('Remove from favorites') : window.conveneTranslate('Add to favorites'));
         } catch {
             showFavoriteError();
         } finally {

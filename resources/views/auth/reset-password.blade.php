@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', "Reset password")
+@section('title', __('Reset password'))
 
 @section('auth-form')
         <h1>{{ __('Reset password') }}</h1>
@@ -26,7 +26,7 @@
                 <input id="password" name="password" type="password"
                        autocomplete="new-password" minlength="8" maxlength="64"
                        aria-describedby="password-help" required>
-                <p id="password-help">Use at least 8 characters, with an uppercase letter, a lowercase letter, and a symbol.</p>
+                <p id="password-help">{{ __('Use at least 8 characters, with an uppercase letter, a lowercase letter, and a symbol.') }}</p>
                 @error('password')
                     <p role="alert">{{ $message }}</p>
                 @enderror

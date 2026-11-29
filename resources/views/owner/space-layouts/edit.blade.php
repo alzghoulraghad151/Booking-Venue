@@ -10,6 +10,6 @@
 
         @include('owner.space-layouts.fields')
 
-        <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" back-label="{{ __('Cancel') }}" save-label="Save layout" />
+        <x-admin.edit-actions :back-url="route('owner.space-layouts.index')" back-label="{{ __('Cancel') }}" save-label="{{ __('Save layout') }}" />
     </form>
 @endsection

@@ -11,6 +11,7 @@ use JsonException;
 use RuntimeException;
 
 use App\Models\Space;
+use App\Models\Venue;
 use Carbon\CarbonImmutable;
 
 class BookingInvitationController extends Controller
@@ -77,7 +78,7 @@ class BookingInvitationController extends Controller
         'عمان', 'amman' => ['عمان', 'عمّان', 'Amman'],
         'اربد', 'إربد', 'irbid' => ['اربد', 'إربد', 'Irbid'],
         'عجلون', 'ajloun' => ['عجلون', 'Ajloun'],
-        default => [$data['city']],
+        default => array_unique([$data['city'], Venue::canonicalCity($data['city'])]),
     };
 
     $guests = (int) $data['in_person_count'];
