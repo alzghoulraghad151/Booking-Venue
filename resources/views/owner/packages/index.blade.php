@@ -47,7 +47,7 @@
         <tbody>
             @forelse ($packages as $package)
                 <tr>
-                    <td><x-admin.table-identity :name="$package->name" :subtitle="'Package #'.$package->id" /></td>
+                    <td><x-admin.table-identity :name="$package->name" /></td>
                     <td>{{ $package->price }} JOD</td>
                     <td>{{ $package->duration_minutes }} min</td>
                     <td>{{ $package->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</td>
