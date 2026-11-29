@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Booking;
 use App\Services\CloudinaryImages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -15,8 +16,30 @@ class ProfileController extends Controller
 {
     public function edit(Request $request): View
     {
-        return view('account.personal-details', [
-            'user' => $request->user(),
+        $user = $request->user();
+
+        // Activity numbers for the account overview (the customer's bookings and reviews).
+        $bookings = Booking::query()
+            ->where('customer_id', $user->getKey())
+            ->withExists(['payments as has_paid_payment' => fn ($payments) => $payments->where('status', 'paid')])
+            ->withMin('details as starts_at', 'start_at')
+            ->withSum('details as total_price', 'total_price')
+            ->withExists('review')
+            ->get();
+
+        $stats = [
+            'bookings' => $bookings->count(),
+            'upcoming' => $bookings->filter(fn ($b) => in_array($b->status, ['pending', 'confirmed'], true)
+                && $b->starts_at && now()->lt($b->starts_at))->count(),
+            'reviews' => $bookings->where('review_exists', true)->count(),
+            'spent' => (float) $bookings->where('has_paid_payment', true)->sum('total_price'),
+            'waiting' => $bookings->filter(fn ($b) => $b->status === 'completed' && $b->has_paid_payment && ! $b->review_exists)->count(),
+            'favourites' => method_exists($user, 'favoriteSpaces') ? $user->favoriteSpaces()->count() : 0,
+        ];
+
+        return view('account.profile-navy', [
+            'user' => $user,
+            'stats' => $stats,
         ]);
     }
 
@@ -152,9 +175,8 @@ public function updatePassword(Request $request): RedirectResponse
 
     $request->session()->regenerate();
 
-    return redirect()
-        ->route('account.settings')
-        ->with('status', 'Your password was changed.');
+    // Back to the page the form was sent from (the account overview or the settings page).
+    return back()->with('status', 'Your password was changed.');
 }
 
 public function destroyAccount(Request $request): RedirectResponse

@@ -1,7 +1,7 @@
 @extends('layouts.owner')
 
-@section('title', 'Bookings')
-@section('subtitle', 'Review requests for your venues and make booking decisions.')
+@section('title', __('Bookings'))
+@section('subtitle', __('Review requests for your venues and make booking decisions.'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-bookings.css') }}">
@@ -69,8 +69,8 @@
                             <th scope="col">Venue / Spaces</th>
                             <th>Event date</th>
                             <th>Total</th>
-                            <th>Status</th>
-                            <th scope="col" class="admin-table-actions">Actions</th>
+                            <th>{{ __('Status') }}</th>
+                            <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -98,7 +98,7 @@
                                 <td colspan="6">
                                     <div class="empty-state">
                                         <span class="empty-mark" aria-hidden="true">E</span>
-                                        <strong>No bookings found</strong>
+                                        <strong>{{ __('No bookings found') }}</strong>
                                         <span>No bookings were found for your venues. Try changing your filters.</span>
                                     </div>
                                 </td>

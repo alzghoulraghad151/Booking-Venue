@@ -12,8 +12,8 @@
     }
 
     const edit = document.querySelector('#management-edit-dialog');
-    const deletion = document.querySelector('#management-delete-dialog');
-    if (typeof edit?.showModal !== 'function' || !deletion) return;
+    // Delete/confirm prompts are handled by the shared convene-dialog.js (forms with data-delete-message).
+    if (typeof edit?.showModal !== 'function') return;
 
     const editBody = edit.querySelector('[data-edit-body]');
     const editTitle = edit.querySelector('h2');
@@ -22,10 +22,8 @@
     let editRequest;
     let originalUrl;
     let directReturnUrl;
-    let pendingDelete;
-    let confirmedForm;
 
-    for (const dialog of [edit, deletion]) {
+    for (const dialog of [edit]) {
         dialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
             button.addEventListener('click', () => dialog.close());
         });
@@ -107,38 +105,4 @@
         else fallback?.focus();
     });
 
-    content.addEventListener('submit', (event) => {
-        const form = event.target;
-        if (!form.matches('form[data-delete-message]') || form === confirmedForm) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        pendingDelete = { form, button: event.submitter };
-        const action = form.dataset.deleteAction || 'Delete';
-        deletion.querySelector('h2').textContent = action === 'Delete' ? 'Confirm deletion' : action + '?';
-        deletion.querySelector('[data-dialog-confirm]').textContent = action;
-        deletion.querySelector('#management-delete-message').textContent = form.dataset.deleteMessage;
-        deletion.showModal();
-    }, true);
-
-    deletion.addEventListener('close', () => {
-        const button = pendingDelete?.button;
-        pendingDelete = undefined;
-        button?.focus();
-    });
-
-    deletion.querySelector('[data-dialog-confirm]').addEventListener('click', () => {
-        if (!pendingDelete) return;
-        const { form, button } = pendingDelete;
-        confirmedForm = form;
-        // The inline confirmation remains available when JavaScript enhancement is unavailable.
-        const nativeConfirmation = form.onsubmit;
-        form.onsubmit = null;
-        deletion.close();
-        try {
-            form.requestSubmit(button || undefined);
-        } finally {
-            form.onsubmit = nativeConfirmation;
-            confirmedForm = undefined;
-        }
-    });
 })();

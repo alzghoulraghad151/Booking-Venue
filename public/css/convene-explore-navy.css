@@ -1,0 +1,160 @@
+/* Convene · Explore spaces C (public/spaces/search-navy.blade.php)
+   White page, navy header band, red accent. No shemagh lines. */
+.nex { background: #FFFFFF; color: #0E1F38; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
+.nex *, .nex *::before, .nex *::after { box-sizing: border-box; }
+.nex-wrap { width: min(1320px, calc(100% - 40px)); margin-inline: auto; }
+.nex-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nex [data-lucide], .nex svg.lucide { width: 18px; height: 18px; flex: none; }
+.nex :focus-visible { outline: 2px solid #8A1F2C; outline-offset: 2px; }
+
+/* ---------- Header band ---------- */
+.nex-band { padding: 44px 0 40px; background: #0E1F38; color: #FFFFFF; }
+.convene-site .nex-band h1 {
+    margin: 0 0 22px; color: #FFFFFF !important;
+    font: 500 clamp(30px, 3.6vw, 48px)/1.12 'Playfair Display', 'Amiri', Georgia, serif !important;
+}
+.nex-sbar {
+    display: flex; align-items: stretch; padding: 8px;
+    border-radius: 22px; background: #FFFFFF; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+.nex-field {
+    flex: 1 1 0; min-width: 0; display: flex; align-items: center; gap: 12px;
+    padding: 8px 16px; border-inline-end: 1px solid rgba(14, 31, 56, 0.1); border-radius: 16px; cursor: pointer;
+}
+.nex-field:hover, .nex-field:focus-within { background: rgba(14, 31, 56, 0.05); }
+.nex-field > svg { color: #8A1F2C; }
+.nex-field--kw { flex-grow: 1.4; }
+.nex-field--guests { flex-grow: .75; border-inline-end: 0; }
+.nex-field > span { display: grid; min-width: 0; flex: 1; }
+.nex-field b { font-size: 13.5px; font-weight: 600; }
+.convene-site #site-content .nex-sbar :is(input, select) {
+    width: 100%; min-height: 0; padding: 0; border: 0 !important; border-radius: 0 !important;
+    background: transparent !important; box-shadow: none !important; outline: 0;
+    color: rgba(14, 31, 56, 0.72); font: 400 13.5px/1.6 'IBM Plex Sans Arabic', sans-serif;
+}
+.nex-go {
+    flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 0 24px; min-height: 52px;
+    border: 0; border-radius: 16px; background: #0E1F38; color: #FFFFFF; font: 600 15px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+}
+.nex-go:hover { background: #8A1F2C; }
+
+/* ---------- Chips + tools bar ---------- */
+.nex-bar { border-bottom: 1px solid rgba(14, 31, 56, 0.1); background: #FFFFFF; }
+.nex-bar__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0; }
+.nex-chips { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nex-chips__none { color: rgba(14, 31, 56, 0.6); font-size: 14px; }
+.nex-chip {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px;
+    border-radius: 999px; background: rgba(14, 31, 56, 0.07); color: #0E1F38; font-size: 13.5px; font-weight: 500; text-decoration: none;
+}
+.nex-chip svg { width: 15px !important; height: 15px !important; }
+.nex-chip:hover { background: #0E1F38; color: #FFFFFF; }
+.nex-clear { color: #8A1F2C; font-size: 13.5px; font-weight: 600; text-underline-offset: 3px; }
+.nex-tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; }
+.nex-tool {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border: 1px solid rgba(14, 31, 56, 0.2); border-radius: 999px; background: #FFFFFF; color: #0E1F38;
+    font: 600 14px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+}
+.nex-tool:hover { border-color: #0E1F38; }
+.nex-tool__count { display: grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #8A1F2C; color: #FFFFFF; font-size: 12px; }
+.nex-sort { position: relative; display: flex; align-items: center; margin: 0; }
+.nex-sort > svg { position: absolute; inset-inline-start: 14px; pointer-events: none; width: 16px !important; height: 16px !important; }
+.convene-site #site-content .nex-sort select {
+    min-height: 44px; padding: 0 16px 0 38px; border: 1px solid rgba(14, 31, 56, 0.2) !important; border-radius: 999px !important;
+    background-color: #FFFFFF !important; color: #0E1F38; font: 600 14px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+}
+html[dir="rtl"] .convene-site #site-content .nex-sort select { padding: 0 38px 0 16px; }
+
+/* ---------- Results ---------- */
+.nex-body { padding: 24px 0 64px; }
+.nex-note, .nex-voice { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: rgba(14, 31, 56, 0.05); }
+.nex-voice p { margin: 0 0 8px; }
+.nex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.nex-tile {
+    position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 22px;
+    background: #213047; isolation: isolate;
+}
+.nex-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, .8, .2, 1); }
+.nex-tile:hover img { transform: scale(1.04); }
+.nex-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14, 31, 56, 0.12) 0%, transparent 35%, rgba(14, 31, 56, 0.25) 55%, rgba(14, 31, 56, 0.9) 100%); pointer-events: none; }
+.nex-tile__link {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
+    padding: 22px 24px; color: #FFFFFF; text-decoration: none;
+}
+.nex-tile__link:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; border-radius: 22px; }
+.nex-tile__name { font: 500 clamp(22px, 2.2vw, 30px)/1.15 'Playfair Display', 'Amiri', Georgia, serif; }
+.nex-tile__meta { color: rgba(255, 255, 255, 0.85); font-size: 14px; }
+.nex-price {
+    position: absolute; top: 16px; inset-inline-start: 16px; z-index: 3;
+    padding: 6px 14px; border-radius: 999px; background: #FFFFFF; color: #0E1F38; font-size: 13.5px; font-weight: 600; pointer-events: none;
+}
+.nex-rating {
+    position: absolute; top: 16px; inset-inline-start: calc(16px + 8px); transform: translateY(40px); z-index: 3;
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(14, 31, 56, 0.55); color: #FFFFFF; font-size: 12.5px; font-weight: 600; pointer-events: none;
+}
+.nex-rating svg { width: 13px !important; height: 13px !important; fill: currentColor; }
+.nex-heart-form { position: absolute; top: 12px; inset-inline-end: 12px; z-index: 3; margin: 0; }
+.nex .nex-heart {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: #0E1F38; cursor: pointer; box-shadow: none;
+}
+.nex .nex-heart svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; }
+.nex .nex-heart.is-active { color: #8A1F2C; }
+.nex .nex-heart.is-active svg { fill: currentColor; }
+.nex-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0; padding: 18px 0; color: rgba(14, 31, 56, 0.7); border-bottom: 1px solid rgba(14, 31, 56, 0.1); }
+.nex-empty svg { color: #8A1F2C; }
+.nex-empty a { display: inline-flex; align-items: center; min-height: 44px; color: #8A1F2C; font-weight: 600; }
+
+/* ---------- All filters panel ---------- */
+.convene-site dialog.nex-panel {
+    position: fixed; inset: 0 0 0 auto; width: min(420px, 100%); max-width: 100%; height: 100%; max-height: 100%;
+    margin: 0; padding: 0; border: 0; border-radius: 0; background: #FFFFFF !important; color: #0E1F38;
+    box-shadow: -30px 0 80px rgba(14, 31, 56, 0.3); overflow: hidden;
+}
+html[dir="rtl"] .convene-site dialog.nex-panel { inset: 0 auto 0 0; }
+.convene-site dialog.nex-panel::before { display: none !important; }
+.nex-panel::backdrop { background: rgba(14, 31, 56, 0.45); }
+.nex-panel[open] { animation: nex-in .3s cubic-bezier(.22, .8, .2, 1) both; }
+@keyframes nex-in { from { transform: translateX(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.nex-panel form { display: flex; flex-direction: column; height: 100%; margin: 0; }
+.convene-site dialog.nex-panel .nex-panel__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 22px; border-bottom: 1px solid rgba(14, 31, 56, 0.1); }
+.convene-site .nex-panel__head h2 { margin: 0; color: #0E1F38 !important; font: 600 20px 'IBM Plex Sans Arabic', sans-serif !important; }
+.nex-icon { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(14, 31, 56, 0.15); border-radius: 50%; background: #FFFFFF; color: #0E1F38; cursor: pointer; }
+.nex-panel__body { flex: 1; overflow: auto; padding: 8px 22px 22px; }
+.nex-group { margin: 0; padding: 18px 0; border: 0; border-bottom: 1px solid rgba(14, 31, 56, 0.1); }
+.nex-group legend { margin-bottom: 10px; padding: 0; font-size: 14px; font-weight: 600; }
+.nex-range { display: flex; align-items: flex-end; gap: 10px; }
+.nex-range label { flex: 1; display: grid; gap: 4px; color: rgba(14, 31, 56, 0.62); font-size: 12.5px; }
+.convene-site #site-content .nex-panel :is(input:not([type="hidden"]), select) {
+    width: 100%; min-height: 46px; padding: 0 14px; border: 1px solid rgba(14, 31, 56, 0.2) !important; border-radius: 12px !important;
+    background-color: #FFFFFF !important; color: #0E1F38; font: 500 15px 'IBM Plex Sans Arabic', sans-serif;
+}
+.nex-panel__foot { display: flex; gap: 10px; padding: 14px 22px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(14, 31, 56, 0.1); }
+.nex-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid transparent; font: 600 15px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; }
+.nex-btn--ghost { border-color: rgba(14, 31, 56, 0.2); background: #FFFFFF; color: #0E1F38; }
+.nex-btn--navy { flex: 1; background: #0E1F38; color: #FFFFFF; }
+.nex-btn--navy:hover { background: #8A1F2C; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+    .nex-sbar { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
+    .nex-field { border: 0; border-bottom: 1px solid rgba(14, 31, 56, 0.1); border-radius: 12px; padding: 10px 12px; min-height: 56px; }
+    .nex-field--kw { grid-column: 1 / -1; }
+    .nex-go { grid-column: 1 / -1; justify-content: center; margin-top: 6px; }
+}
+@media (max-width: 700px) {
+    .nex-band { padding: 30px 0 28px; }
+    .nex-grid { grid-template-columns: minmax(0, 1fr); }
+    .nex-tile { aspect-ratio: 4 / 3; }
+    .nex-tools { width: 100%; margin: 0; }
+    .nex-tool, .nex-sort { flex: 1; }
+    .convene-site #site-content .nex-sort select { width: 100%; }
+    .convene-site dialog.nex-panel { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .nex-panel[open] { animation: none; } .nex-tile img { transition: none; } }
+@media (pointer: coarse), (max-width: 700px) {
+    .nex-chip { min-height: 44px; }
+    .nex .places-pagination :is(a, span) { min-height: 44px; min-width: 44px; }
+}

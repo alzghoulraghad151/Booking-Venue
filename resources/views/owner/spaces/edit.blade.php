@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Edit space')
+@section('title', __('Edit space'))
 @section('hide-layout-heading', '1')
 
 @section('content')

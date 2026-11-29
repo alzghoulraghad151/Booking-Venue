@@ -22,7 +22,7 @@
                             <a href="#reviews-heading">{{ $reviews->count() }} {{ Str::plural('review', $reviews->count()) }}</a>
                         @endif
                     </div>
-                    <a class="space-details__book-link" href="#space-booking-form">Book Now</a>
+                    <a class="space-details__book-link" href="#space-booking-form">{{ __('Book Now') }}</a>
                 </div>
             </header>
 
@@ -40,17 +40,17 @@
 
             <div class="space-details__sections">
                 <section class="space-overview" aria-labelledby="overview-heading">
-                    <h2 id="overview-heading">Overview</h2>
+                    <h2 id="overview-heading">{{ __('Overview') }}</h2>
                     <p>{{ $space->description ?: 'No description available.' }}</p>
 
                     <dl class="space-overview__facts">
                         <div>
-                            <dt>Capacity</dt>
+                            <dt>{{ __('Capacity') }}</dt>
                             <dd>{{ $space->capacity }} guests</dd>
                         </div>
                         @if ($space->hourly_rate !== null)
                             <div>
-                                <dt>Hourly rate</dt>
+                                <dt>{{ __('Hourly rate') }}</dt>
                                 <dd>{{ number_format((float) $space->hourly_rate, 2) }} JOD</dd>
                             </div>
                         @endif
@@ -60,7 +60,7 @@
                 <form id="space-booking-form" class="space-booking-options"
                       method="GET"
                       action="{{ route('bookings.create', ['space' => $space]) }}">
-                    <h2 class="space-booking-options__heading">Configure Your Booking</h2>
+                    <h2 class="space-booking-options__heading">{{ __('Configure Your Booking') }}</h2>
                     @if (is_string(request()->query('guest_count')))
                         
 
@@ -75,11 +75,11 @@
                         <p role="alert">{{ $message }}</p>
                     @enderror
                     <section aria-labelledby="event-type-heading">
-                        <h2 id="event-type-heading">Event Type</h2>
+                        <h2 id="event-type-heading">{{ __('Event Type') }}</h2>
 
-                        <label for="event_type_id">Choose an event type (required)</label>
+                        <label for="event_type_id">{{ __('Choose an event type (required)') }}</label>
                         <select id="event_type_id" name="event_type_id" required>
-                            <option value="">Select an event type</option>
+                            <option value="">{{ __('Select an event type') }}</option>
 
                             @foreach ($eventTypes as $eventType)
                                 <option value="{{ $eventType->id }}"
@@ -95,14 +95,14 @@
                     </section>
 
                     <section aria-labelledby="layouts-heading">
-                        <h2 id="layouts-heading">Space Layouts</h2>
+                        <h2 id="layouts-heading">{{ __('Space Layouts') }}</h2>
 
                         @if ($layouts->isEmpty())
-                            <p>No layouts are available for this space.</p>
+                            <p>{{ __('No layouts are available for this space.') }}</p>
                         @else
                             <p data-layout-status role="status">Choose an event type to see matching layouts.</p>
                             <fieldset class="layout-options" data-layout-options hidden>
-                                <legend>Choose one layout (required)</legend>
+                                <legend>{{ __('Choose one layout (required)') }}</legend>
 
                                 <div class="layout-options__grid">
                                     @foreach ($layouts as $layout)
@@ -132,7 +132,7 @@
                     </section>
 
                     <section aria-labelledby="packages-heading">
-                        <h2 id="packages-heading">Related Packages</h2>
+                        <h2 id="packages-heading">{{ __('Related Packages') }}</h2>
 
                         <p data-package-status role="status">
                             Choose an event type to see matching packages.
@@ -140,7 +140,7 @@
 
                         @if ($packages->isNotEmpty())
                             <fieldset class="layout-options">
-                                <legend>Choose a package (optional)</legend>
+                                <legend>{{ __('Choose a package (optional)') }}</legend>
 
                                 <label class="no-package-option">
                                     <input type="radio"
@@ -170,7 +170,7 @@
                 </form>
 
                 <section class="space-overview" aria-labelledby="reviews-heading">
-                    <h2 id="reviews-heading">Reviews</h2>
+                    <h2 id="reviews-heading">{{ __('Reviews') }}</h2>
 
                     @forelse ($reviews->take(5) as $review)
                         <article>
@@ -188,7 +188,7 @@
                             @endif
                         </article>
                     @empty
-                        <p>No reviews yet for this space.</p>
+                        <p>{{ __('No reviews yet for this space.') }}</p>
                     @endforelse
 
                     @if ($reviews->count() > 5)
@@ -200,7 +200,7 @@
                             <header>
                                 <h2 id="all-reviews-heading">All reviews</h2>
                                 <form method="dialog">
-                                    <button type="submit" class="space-details__more" autofocus>Close</button>
+                                    <button type="submit" class="space-details__more" autofocus>{{ __('Close') }}</button>
                                 </form>
                             </header>
                             @foreach ($reviews as $review)

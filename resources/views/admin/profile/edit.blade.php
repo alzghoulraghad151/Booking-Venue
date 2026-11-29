@@ -1,13 +1,13 @@
 @extends('layouts.admin')
 
-@section('title', 'My profile')
+@section('title', __('My profile'))
 @section('hide-layout-heading', '1')
 
 @section('content')
     <div class="admin-record dar-admin-profile">
         <header class="dar-admin-profile-heading">
-            <p>Administrator account</p>
-            <h1>My profile</h1>
+            <p>{{ __('Administrator account') }}</p>
+            <h1>{{ __('My profile') }}</h1>
         </header>
 
         @if (session('success'))
@@ -19,7 +19,7 @@
             @method('PATCH')
 
             <div class="dar-profile-field">
-                <label for="profile-name">Full name</label>
+                <label for="profile-name">{{ __('Full name') }}</label>
                 <input id="profile-name" name="name" autocomplete="name" value="{{ old('name', $admin->name) }}"
                        required maxlength="255" @error('name') aria-invalid="true" aria-describedby="profile-name-error" @enderror>
                 @error('name')
@@ -28,7 +28,7 @@
             </div>
 
             <div class="dar-profile-field">
-                <label for="profile-email">Email address</label>
+                <label for="profile-email">{{ __('Email address') }}</label>
                 <input id="profile-email" name="email" type="email" autocomplete="email" value="{{ old('email', $admin->email) }}"
                        required maxlength="255" @error('email') aria-invalid="true" aria-describedby="profile-email-error" @enderror>
                 @error('email')
@@ -45,7 +45,7 @@
                 @enderror
             </div>
 
-            <x-admin.edit-actions :back-url="route('admin.dashboard')" back-label="Cancel" save-label="Save changes" />
+            <x-admin.edit-actions :back-url="route('admin.dashboard')" back-label="{{ __('Cancel') }}" save-label="{{ __('Save changes') }}" />
         </form>
     </div>
 @endsection

@@ -3,14 +3,14 @@
 @section('title', "Reset password")
 
 @section('auth-form')
-        <h1>Reset password</h1>
+        <h1>{{ __('Reset password') }}</h1>
 
         <form method="POST" action="{{ route('password.update') }}">
             @csrf
             <input type="hidden" name="token" value="{{ $token }}">
 
             <div>
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email"
                        value="{{ old('email', $email) }}" autocomplete="email" required>
                 @error('email')
@@ -22,7 +22,7 @@
             </div>
 
             <div>
-                <label for="password">New password</label>
+                <label for="password">{{ __('New password') }}</label>
                 <input id="password" name="password" type="password"
                        autocomplete="new-password" minlength="8" maxlength="64"
                        aria-describedby="password-help" required>
@@ -33,18 +33,18 @@
             </div>
 
             <div>
-                <label for="password_confirmation">Confirm new password</label>
+                <label for="password_confirmation">{{ __('Confirm new password') }}</label>
                 <input id="password_confirmation" name="password_confirmation"
                        type="password" autocomplete="new-password" required>
             </div>
 
             <button type="submit" class="auth-submit" data-pending-label="Updating…">
-                Reset password
+                {{ __('Reset password') }}
             </button>
         </form>
 
-        <p><a href="{{ route('password.request') }}">Request a new reset link</a></p>
-        <a href="{{ route('login') }}">Back to sign in</a>
+        <p><a href="{{ route('password.request') }}">{{ __('Request a new reset link') }}</a></p>
+        <a href="{{ route('login') }}">{{ __('Back to sign in') }}</a>
 @endsection
 
 @push('scripts')

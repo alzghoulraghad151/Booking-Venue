@@ -1,6 +1,6 @@
 @extends('layouts.account')
 
-@section('title', 'Personal Details')
+@section('title', __('My profile'))
 @section('content-class', 'account-profile')
 
 @push('styles')
@@ -12,17 +12,16 @@
 @endpush
 
 @section('account-content')
-    <header class="profile-heading">
-        <p class="profile-heading__label">Organizer Account</p>
-        <h1>Personal Details</h1>
+    <header class="profile-intro">
+        <h1>{{ __('My profile') }}</h1>
+        <p>Manage your photo and contact details.</p>
     </header>
 
     @if (session('status'))
-        <p role="status">{{ session('status') }}</p>
+        <p class="profile-status" role="status">{{ session('status') }}</p>
     @endif
 
-    <section class="account-photo" aria-labelledby="profile-photo-heading">
-        <h2 id="profile-photo-heading">Profile Photo</h2>
+    <section class="profile-panel profile-photo" aria-labelledby="profile-photo-heading">
 
         @if ($user->profile_photo_url)
             <img src="{{ $user->profile_photo_url }}"
@@ -33,40 +32,48 @@
             </span>
         @endif
 
-        <form method="POST"
-              action="{{ route('account.profile-photo.update') }}"
-              enctype="multipart/form-data">
-            @csrf
+        <div class="profile-photo-copy">
+            <h2 id="profile-photo-heading">{{ __('Profile photo') }}</h2>
+            <p>Use a JPG, PNG, or WebP image.</p>
+            <div class="profile-photo-actions">
+                <form method="POST"
+                      action="{{ route('account.profile-photo.update') }}"
+                      enctype="multipart/form-data">
+                    @csrf
 
-            <input id="photo" name="photo" type="file"
-                   accept="image/jpeg,image/png,image/webp" hidden>
+                    <input id="photo" name="photo" type="file"
+                           accept="image/jpeg,image/png,image/webp" hidden>
 
-            <button type="button" id="choose-profile-photo">
-                {{ $user->profile_photo_url ? 'Change photo' : 'Upload photo' }}
-            </button>
+                    <button type="button" id="choose-profile-photo">
+                        {{ $user->profile_photo_url ? 'Change photo' : 'Upload photo' }}
+                    </button>
 
-            @error('photo')
-                <p role="alert">{{ $message }}</p>
-            @enderror
-        </form>
+                    @error('photo')
+                        <p role="alert">{{ $message }}</p>
+                    @enderror
+                </form>
 
-        @if ($user->profile_photo_url)
-            <form method="POST" action="{{ route('account.profile-photo.destroy') }}">
-                @csrf
-                @method('DELETE')
+                @if ($user->profile_photo_url)
+                    <form method="POST" action="{{ route('account.profile-photo.destroy') }}">
+                        @csrf
+                        @method('DELETE')
 
-                <button type="submit">Delete photo</button>
-            </form>
-        @endif
+                        <button type="submit">{{ __('Delete photo') }}</button>
+                    </form>
+                @endif
+            </div>
+        </div>
     </section>
 
-    <form class="profile-fields" method="POST"
+    <form class="profile-panel profile-fields" aria-labelledby="contact-details-heading" method="POST"
           action="{{ route('account.personal-details.update') }}">
         @csrf
         @method('PATCH')
 
+        <h2 id="contact-details-heading">{{ __('Contact details') }}</h2>
+
         <div>
-            <label for="name">Full name</label>
+            <label for="name">{{ __('Full name') }}</label>
             <input id="name" name="name" type="text"
                    value="{{ old('name', $user->name) }}"
                    autocomplete="name" maxlength="255" required>
@@ -77,20 +84,7 @@
         </div>
 
         <div>
-            <label for="display-email">Email address</label>
-
-            <div class="account-email-row">
-                <input id="display-email" type="email"
-                       value="{{ $user->email }}" readonly>
-
-                <button type="button" id="edit-email" aria-label="Edit email address">
-                    Edit
-                </button>
-            </div>
-        </div>
-
-        <div>
-            <label for="phone">Phone number</label>
+            <label for="phone">{{ __('Phone number') }}</label>
             <input id="phone" name="phone" type="tel"
                    value="{{ old('phone', $user->phone) }}"
                    autocomplete="tel" maxlength="20">
@@ -100,8 +94,21 @@
             @enderror
         </div>
 
+        <div class="profile-email-field">
+            <label for="display-email">{{ __('Email address') }}</label>
+
+            <div class="account-email-row">
+                <input id="display-email" type="email"
+                       value="{{ $user->email }}" readonly>
+
+                <button type="button" id="edit-email" aria-label="Edit email address">
+                    {{ __('Edit') }}
+                </button>
+            </div>
+        </div>
+
         <div class="profile-save-row">
-            <button type="submit">Save changes</button>
+            <button type="submit">{{ __('Save changes') }}</button>
         </div>
     </form>
 
@@ -109,14 +116,14 @@
             @if ($errors->has('email') || $errors->has('current_password'))
                 data-show-errors
             @endif>
-        <h2 id="email-dialog-title">Change email address</h2>
+        <h2 id="email-dialog-title">{{ __('Change email address') }}</h2>
 
         <form method="POST" action="{{ route('account.email.update') }}">
             @csrf
             @method('PATCH')
 
             <div>
-                <label for="email">New email address</label>
+                <label for="email">{{ __('New email address') }}</label>
                 <input id="email" name="email" type="email"
                        value="{{ old('email') }}" autocomplete="email"
                        maxlength="255" required autofocus>
@@ -127,7 +134,7 @@
             </div>
 
             <div>
-                <label for="current_password">Current password</label>
+                <label for="current_password">{{ __('Current password') }}</label>
                 <input id="current_password" name="current_password" type="password"
                        autocomplete="current-password" required>
 
@@ -137,8 +144,8 @@
             </div>
 
             <div class="profile-dialog-actions">
-                <button type="button" id="cancel-email">Cancel</button>
-                <button type="submit">Save email</button>
+                <button type="button" id="cancel-email">{{ __('Cancel') }}</button>
+                <button type="submit">{{ __('Save email') }}</button>
             </div>
         </form>
     </dialog>

@@ -12,7 +12,7 @@ class RegisteredUserController extends Controller
 {
     public function create(): View
     {
-        return view('auth.register');
+        return view('auth.navy.register');
     }
 
     public function store(RegisterRequest $request): RedirectResponse
