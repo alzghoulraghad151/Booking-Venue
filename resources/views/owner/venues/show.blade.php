@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Venue Details')
+@section('title', __('Venue Details'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
@@ -9,30 +9,30 @@
 
 @section('content')
 <div class="venue-page venue-detail-page">
-        <a class="admin-button admin-button--navy" href="{{ route('owner.venues.index') }}">Back to My Venues</a>
+        <a class="admin-button admin-button--navy" href="{{ route('owner.venues.index') }}">{{ __('Back to My Venues') }}</a>
 
         <header class="venue-detail-heading">
             <h1>{{ $venue->name }}</h1>
             <div class="venue-detail-actions">
-        <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">Edit Venue</a>
+        <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">{{ __('Edit Venue') }}</a>
 <form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
-      onsubmit="return confirm('Archive this venue?')">
+      data-confirm-title="Archive this venue?" data-confirm="It will be hidden from organizers. You can restore it later." data-confirm-button="Archive venue">
     @csrf
     @method('DELETE')
 
-    <button class="admin-button admin-button--danger" type="submit">Archive Venue</button>
+    <button class="admin-button admin-button--danger" type="submit">{{ __('Archive Venue') }}</button>
 </form>
             </div>
         </header>
 
         <section class="venue-card">
-            <h2>Venue images</h2>
+            <h2>{{ __('Venue images') }}</h2>
 
             <div class="venue-gallery">
             @forelse ($venue->images as $image)
                 <img src="{{ $image->image_url }}" alt="{{ $venue->name }}" width="240" loading="lazy">
             @empty
-                <p>No images have been uploaded yet.</p>
+                <p>{{ __('No images have been uploaded yet.') }}</p>
             @endforelse
             </div>
 
@@ -40,13 +40,13 @@
         </section>
 
         <dl class="venue-card venue-details">
-            <dt>Address</dt>
+            <dt>{{ __('Address') }}</dt>
             <dd>{{ $venue->address }}</dd>
 
-            <dt>Status</dt>
+            <dt>{{ __('Status') }}</dt>
             <dd>{{ ucfirst($venue->status) }}</dd>
 
-            <dt>Description</dt>
+            <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
         </dl>
 

@@ -1,10 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Event Types')
+@section('title', __('Event Types'))
 
 @section('hide-layout-heading', '1')
 
 @section('content')
+    <x-admin.list-heading title="{{ __('Event Types') }}" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
     <x-admin.list-heading title="Event Types" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
     <div class="cv-data-list">
 
@@ -17,6 +18,14 @@
         <p role="alert" class="event-types-error">{{ $message }}</p>
     @enderror
 
+    <form action="{{ route('admin.event-types.index') }}" method="GET">
+        <label for="event-type-search">{{ __('Search by name') }}</label>
+        <input id="event-type-search" name="search" value="{{ $search }}" maxlength="100">
+        <button class="admin-button admin-button--outline" type="submit">{{ __('Search') }}</button>
+        @if ($search !== '')
+            <a class="admin-button admin-button--text" href="{{ route('admin.event-types.index') }}">{{ __('Clear') }}</a>
+        @endif
+    </form>
     <x-admin.table-filters :action="route('admin.event-types.index')">
         <div class="cv-field cv-field--search">
             <label for="admin-event-types-index-search">Search</label>
@@ -30,8 +39,8 @@
             <colgroup><col><col style="width: 128px"></colgroup>
                 <thead>
                     <tr>
-                        <th scope="col">Name</th>
-                        <th scope="col" class="admin-table-actions">Actions</th>
+                        <th scope="col">{{ __('Name') }}</th>
+                        <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -40,16 +49,16 @@
                             <th scope="row"><x-admin.table-identity :name="$eventType->name" /></th>
                             <td class="admin-table-actions">
                                 <div class="admin-table-action-group">
-                                    <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.event-types.edit', $eventType) }}" aria-label="Edit {{ $eventType->name }}" title="Edit">
+                                    <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.event-types.edit', $eventType) }}" aria-label="Edit {{ $eventType->name }}" title="{{ __('Edit') }}">
                                         <x-admin.table-action-icon name="edit" />
                                     </a>
                                     <form action="{{ route('admin.event-types.destroy', $eventType) }}" method="POST"
                                           data-delete-message="Delete the event type “{{ $eventType->name }}”?"
-                                          onsubmit="return confirm('Delete this event type?')">
+                                          data-confirm-title="Delete this event type?" data-confirm="Spaces will no longer be listed under it. This can't be undone." data-confirm-button="Delete event type">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="admin-button admin-table-icon admin-table-icon--danger"
-                                                aria-label="Delete {{ $eventType->name }}" title="Delete">
+                                                aria-label="Delete {{ $eventType->name }}" title="{{ __('Delete') }}">
                                             <x-admin.table-action-icon name="delete" />
                                         </button>
                                     </form>

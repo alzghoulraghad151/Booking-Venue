@@ -10,24 +10,26 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
+/**
+ * Review rules for customers:
+ * - a review can only be created for the customer's own booking once it is completed and paid;
+ * - one review per booking;
+ * - a review cannot be edited (update always answers 403);
+ * - the customer who owns the booking may delete its review.
+ */
 class BookingReviewController extends Controller
 {
     public function store(Request $request, int $booking): RedirectResponse
     {
-        return $this->saveReview($request, $booking, editing: false);
-    }
-
-    public function update(Request $request, int $booking): RedirectResponse
-    {
-        return $this->saveReview($request, $booking, editing: true);
-    }
-
-    private function saveReview(Request $request, int $booking, bool $editing): RedirectResponse
-    {
         $customerId = $request->user()->getKey();
 
+        $review = $request->validate([
+            'rating' => ['required', 'integer', 'between:1,5'],
+            'comment' => ['nullable', 'string', 'max:500'],
+        ]);
+
         try {
-            DB::transaction(function () use ($request, $booking, $customerId, $editing) {
+            DB::transaction(function () use ($booking, $customerId, $review) {
                 $ownedBooking = Booking::query()
                     ->where('customer_id', $customerId)
                     ->lockForUpdate()
@@ -40,28 +42,13 @@ class BookingReviewController extends Controller
                     ]);
                 }
 
-                $existingReview = $ownedBooking->review()->first();
-
-                if ($editing && ! $existingReview) {
-                    abort(404);
-                }
-
-                if (! $editing && $existingReview) {
+                if ($ownedBooking->review()->exists()) {
                     throw ValidationException::withMessages([
                         'review' => 'You have already reviewed this booking.',
                     ]);
                 }
 
-                $review = $request->validate([
-                    'rating' => ['required', 'integer', 'between:1,5'],
-                    'comment' => ['nullable', 'string', 'max:2000'],
-                ]);
-
-                if ($existingReview) {
-                    $existingReview->update($review);
-                } else {
-                    $ownedBooking->review()->create($review);
-                }
+                $ownedBooking->review()->create($review);
             });
         } catch (UniqueConstraintViolationException) {
             throw ValidationException::withMessages([
@@ -69,9 +56,24 @@ class BookingReviewController extends Controller
             ]);
         }
 
-        $page = $request->integer('page');
+        return to_route('my-bookings.index')->with('success', 'Thank you, your review is published.');
+    }
 
-        return to_route('my-bookings.index', $page > 1 ? ['page' => $page] : [])
-            ->with('success', $editing ? 'Your review was updated.' : 'Your review was submitted.');
+    public function update(): never
+    {
+        abort(403, 'Reviews cannot be edited. You can delete your review instead.');
+    }
+
+    public function destroy(Request $request, int $booking): RedirectResponse
+    {
+        $ownedBooking = Booking::query()
+            ->where('customer_id', $request->user()->getKey())
+            ->findOrFail($booking);
+
+        $review = $ownedBooking->review()->first();
+        abort_unless($review, 404);
+        $review->delete();
+
+        return to_route('my-bookings.index')->with('success', 'Your review was deleted.');
     }
 }

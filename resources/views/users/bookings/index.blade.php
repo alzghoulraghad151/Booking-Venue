@@ -1,6 +1,6 @@
 @extends('layouts.users')
 
-@section('title', 'My bookings')
+@section('title', __('My bookings'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-my-bookings-dar.css') }}">
@@ -10,8 +10,8 @@
     <div class="site-container site-page site-bookings">
         <header class="site-bookings-heading">
             <div>
-                <p class="site-bookings-eyebrow">Organizer dashboard</p>
-                <h1>My bookings</h1>
+                <p class="site-bookings-eyebrow">{{ __('Organizer dashboard') }}</p>
+                <h1>{{ __('My bookings') }}</h1>
                 <p>Track the status of your venue bookings.</p>
             </div>
         </header>
@@ -38,7 +38,7 @@
                 </div>
                 <div class="site-booking-indicators">
                     @if ($booking->has_paid_payment)
-                        <span class="site-booking-status site-booking-status--paid">Paid</span>
+                        <span class="site-booking-status site-booking-status--paid">{{ __('Paid') }}</span>
                     @endif
                     <span @class(['site-booking-status', 'site-booking-status--' . $booking->status])>{{ ucfirst($booking->status) }}</span>
                 </div>
@@ -54,8 +54,8 @@
             <section class="site-bookings-empty" aria-labelledby="booking-empty-title">
                 <h2 id="booking-empty-title">{{ $bookings->onFirstPage() ? 'No bookings yet' : 'No bookings on this page' }}</h2>
                 @if ($bookings->onFirstPage())
-                    <p>Browse spaces for your next meeting or company event.</p>
-                    <a class="site-button" href="{{ route('spaces.search') }}">Browse spaces</a>
+                    <p>{{ __('Browse spaces for your next meeting or company event.') }}</p>
+                    <a class="site-button" href="{{ route('spaces.search') }}">{{ __('Browse spaces') }}</a>
                 @endif
             </section>
         @endforelse
@@ -63,7 +63,7 @@
         @if ($bookings->hasPages())
             <nav class="site-booking-pagination" aria-label="Booking pages">
                 @if ($bookings->previousPageUrl())
-                    <a class="site-link site-account-link" href="{{ $bookings->previousPageUrl() }}" rel="prev"><span aria-hidden="true">←</span> Previous</a>
+                    <a class="site-link site-account-link" href="{{ $bookings->previousPageUrl() }}" rel="prev"><span aria-hidden="true">←</span> {{ __('Previous') }}</a>
                 @endif
                 @if ($bookings->nextPageUrl())
                     <a class="site-link site-account-link" href="{{ $bookings->nextPageUrl() }}" rel="next">Next <span aria-hidden="true">→</span></a>

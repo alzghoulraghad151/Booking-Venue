@@ -20,7 +20,7 @@ class PasswordResetController extends Controller
 {
   public function requestForm(): View
 {
-    return view('auth.forgot-password');
+    return view('auth.navy.forgot-password');
 }
 
 public function sendLink(Request $request): RedirectResponse
@@ -46,7 +46,7 @@ public function sendLink(Request $request): RedirectResponse
 
 public function resetForm(Request $request, string $token): View
 {
-    return view('auth.reset-password', [
+    return view('auth.navy.reset-password', [
         'token' => $token,
         'email' => $request->string('email')->toString(),
     ]);

@@ -10,7 +10,7 @@
             @method('PUT')
         @endif
 
-        <label for="event-type-name">Name</label>
+        <label for="event-type-name">{{ __('Name') }}</label>
         <input id="event-type-name" type="text" name="name"
                value="{{ old('name', $eventType->name) }}" required maxlength="100"
                @error('name') aria-invalid="true" aria-describedby="event-type-name-error" @enderror>
@@ -20,7 +20,7 @@
 
         <div class="event-types-actions">
             @if ($eventType->exists)
-                <x-admin.edit-actions :back-url="route('admin.event-types.index')" back-label="Cancel" save-label="Save event type" />
+                <x-admin.edit-actions :back-url="route('admin.event-types.index')" back-label="{{ __('Cancel') }}" save-label="Save event type" />
             @else
                 <x-admin.edit-actions :back-url="route('admin.event-types.index')" save-label="Add event type" />
             @endif

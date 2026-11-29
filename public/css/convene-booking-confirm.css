@@ -4,12 +4,12 @@
 :root {
     --bc-primary: #0E1F38;
     --bc-primary-hover: #233349;
-    --bc-on-primary: #F7F5F0;
+    --bc-on-primary: #FFFFFF;
     --bc-accent: #9B414B;
     --bc-brass: #DBBDBD;
-    --bc-bg: #F7F5F0;
-    --bc-card: #F7F5F0;
-    --bc-low: #F6F4EF;
+    --bc-bg: #FFFFFF;
+    --bc-card: #FFFFFF;
+    --bc-low: #FFFFFF;
     --bc-container: #F0EEEA;
     --bc-text: #0E1F38;
     --bc-muted: #3B495C;
