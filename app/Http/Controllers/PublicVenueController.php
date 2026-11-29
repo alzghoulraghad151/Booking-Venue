@@ -15,7 +15,7 @@ class PublicVenueController extends Controller
             ->with([
                 'images',
                 'spaces' => fn ($query) => $query
-                    ->where('status', 'active')
+                    ->visibleInCatalog()
                     ->with(['images', 'spaceLayouts.eventTypes']),
             ])
             ->findOrFail($venue);

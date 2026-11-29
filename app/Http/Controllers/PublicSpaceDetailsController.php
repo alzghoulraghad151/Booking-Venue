@@ -18,7 +18,7 @@ class PublicSpaceDetailsController extends Controller
         $venue = $space->venue;
 
         abort_unless(
-            $space->status === 'active'
+            ($space->status === 'active' || ($space->status === 'inactive' && $space->catalog_preview))
                 && $venue?->status === 'approved'
                 && $venue->is_active_by_owner,
             404
@@ -67,7 +67,7 @@ class PublicSpaceDetailsController extends Controller
 
         $otherSpaces = $venue->spaces()
             ->whereKeyNot($space->getKey())
-            ->where('status', 'active')
+            ->visibleInCatalog()
             ->with([
                 'images' => fn ($query) => $query->orderByDesc('is_primary')->orderBy('id'),
                 'spaceLayouts:id,space_id,capacity',

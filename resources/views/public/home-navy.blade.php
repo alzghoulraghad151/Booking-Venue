@@ -21,7 +21,7 @@
     $favoriteIds = auth()->check() && method_exists(auth()->user(), 'favoriteSpaces')
         ? auth()->user()->favoriteSpaces()->whereIn('spaces.id', $cards->pluck('id'))->pluck('spaces.id')->all()
         : [];
-    $totalSpaces = $locations->sum('space_count');
+    $totalSpaces = $locations->sum('bookable_space_count');
 
     // Event types often share one venue photo; give each tile a distinct real photo when that happens.
     $usedImages = [];
@@ -157,7 +157,9 @@
                         <a class="nvh-card__link" href="{{ route('spaces.show', $place) }}" aria-label="{{ $place->name }}">
                             <img src="{{ $img($place->images->first()?->image_url, 700) }}" alt="" loading="lazy">
                         </a>
-                        @if ($place->hourly_rate !== null)
+                        @if ($place->catalog_preview)
+                            <span class="nvh-chip">{{ __('Viewing only') }}</span>
+                        @elseif ($place->hourly_rate !== null)
                             <span class="nvh-chip" dir="auto"><span >{{ __('From') }}</span> {{ rtrim(rtrim(number_format((float) $place->hourly_rate, 2), '0'), '.') }} <span >{{ __('JOD') }}</span><small> / <span >{{ __('hr') }}</span></small></span>
                         @endif
                         @auth
@@ -176,7 +178,9 @@
                             <h3>{{ $place->name }}</h3>
                             <p>
                                 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> {{ $place->venue->name }} · <span >{{ app()->isLocale('ar') ? $ar($place->venue->address) : $place->venue->address }}</span></span>
-                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> <span >{{ __('Up to') }}</span> {{ $place->capacity }} <span >{{ __('guests') }}</span></span>
+                                @if (! $place->catalog_preview || $place->capacity > 0)
+                                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> <span >{{ __('Up to') }}</span> {{ $place->capacity }} <span >{{ __('guests') }}</span></span>
+                                @endif
                             </p>
                             <a class="nvh-card__more" href="{{ route('spaces.show', $place) }}" >{{ __('View details') }}</a>
                         </div>

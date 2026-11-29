@@ -1074,5 +1074,8 @@
     "The commission was deducted and your share has been transferred.": "خُصمت العمولة وحُوّلت حصتك.",
     "Booking #:id": "الحجز رقم :id",
     "https://www.google.com/maps/place/…  or  31.9686, 35.9010": "رابط خرائط Google أو الإحداثيات 31.9686، 35.9010",
-    "Delete this image?": "هل تريد حذف هذه الصورة؟"
+    "Delete this image?": "هل تريد حذف هذه الصورة؟",
+    "Viewing only": "للاستعراض فقط",
+    "Confirm rates and availability with the venue.": "تأكّد من السعر والتوفّر مع إدارة المكان.",
+    "Capacity to be confirmed": "السعة بحاجة إلى تأكيد"
 }

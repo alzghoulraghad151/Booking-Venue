@@ -47,7 +47,9 @@
                                 <p class="favourite-card__venue">{{ $space->venue->name }} · {{ __($space->venue->address) }}</p>
                                 <div class="favourite-card__meta">
                                     <span>{{ __('Up to') }} {{ $space->capacity }} {{ __($space->capacity == 1 ? 'guest' : 'guests') }}</span>
-                                    @if ($space->hourly_rate !== null)
+                                    @if ($space->catalog_preview)
+                                        <strong>{{ __('Viewing only') }}</strong>
+                                    @elseif ($space->hourly_rate !== null)
                                         <strong>{{ number_format((float) $space->hourly_rate, 2) }} JOD / hour</strong>
                                     @endif
                                 </div>

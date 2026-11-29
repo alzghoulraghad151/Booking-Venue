@@ -57,7 +57,7 @@
 
     $sections = collect([
         'capacity' => 'Capacity',
-        'packages' => 'Packages',
+        'packages' => $space->catalog_preview ? null : 'Packages',
         'reviews' => 'Reviews',
         'other-spaces' => $otherSpaces->isNotEmpty() ? 'Other spaces' : null,
         'location' => 'Location',
@@ -205,10 +205,14 @@
                 <section class="sd-section" id="capacity" aria-labelledby="capacity-heading">
                     <header class="sd-section__head">
                         <h2 id="capacity-heading">{{ __('Capacity') }}</h2>
-                        <p>{{ __('Choose how the room is set up. Your choice carries into the booking.') }}</p>
+                        @unless ($space->catalog_preview)
+                            <p>{{ __('Choose how the room is set up. Your choice carries into the booking.') }}</p>
+                        @endunless
                     </header>
 
-                    @if ($layouts->isEmpty())
+                    @if ($space->catalog_preview)
+                        <p class="sd-note">{{ $space->capacity > 0 ? __('up to :n guests', ['n' => $space->capacity]) : __('Capacity to be confirmed') }}</p>
+                    @elseif ($layouts->isEmpty())
                         <p class="sd-empty">{{ __('The venue hasn\'t added layouts for this space yet.') }}</p>
                     @else
                         <p class="sd-filter-note" data-layout-filter-note hidden></p>
@@ -249,6 +253,7 @@
                 </section>
 
                 {{-- ================= 4 · Offers & packages ================= --}}
+                @unless ($space->catalog_preview)
                 <section class="sd-section" id="packages" aria-labelledby="packages-heading">
                     <header class="sd-section__head">
                         <h2 id="packages-heading">{{ __('Offers & packages') }}</h2>
@@ -362,6 +367,8 @@
                     @error('package_id') <p class="sd-alert" role="alert">{{ $message }}</p> @enderror
                 </section>
 
+                @endunless
+
                 {{-- ================= 5 · Reviews ================= --}}
                 <section class="sd-section" id="reviews" aria-labelledby="reviews-heading">
                     <header class="sd-section__head">
@@ -455,7 +462,11 @@
                                                 <span>{{ $other->spaceLayouts->count() }} {{ Str::plural('layout', $other->spaceLayouts->count()) }}</span>
                                             @endif
                                         </span>
-                                        <span class="sd-other__price">{{ __('from') }} <strong>{{ number_format((float) $other->hourly_rate, 0) }} {{ __('JOD') }}</strong> {{ __('/ hour') }}</span>
+                                        @if ($other->catalog_preview)
+                                            <span class="sd-other__price">{{ __('Viewing only') }}</span>
+                                        @else
+                                            <span class="sd-other__price">{{ __('from') }} <strong>{{ number_format((float) $other->hourly_rate, 0) }} {{ __('JOD') }}</strong> {{ __('/ hour') }}</span>
+                                        @endif
                                     </span>
                                 </a>
                             @endforeach
@@ -500,6 +511,16 @@
             </div>
 
             {{-- ================= Booking card ================= --}}
+            @if ($space->catalog_preview)
+                <aside class="sd-aside" aria-label="{{ __('Viewing only') }}">
+                    <div class="sd-book">
+                        <div class="sd-book__body">
+                            <strong>{{ __('Viewing only') }}</strong>
+                            <p>{{ __('Confirm rates and availability with the venue.') }}</p>
+                        </div>
+                    </div>
+                </aside>
+            @else
             <aside class="sd-aside" id="booking" aria-label="{{ __('Book this space') }}">
                 <form id="space-booking-form" class="sd-book" method="GET" action="{{ route('bookings.create', ['space' => $space]) }}" data-booking-form>
                     <div class="sd-book__head">
@@ -559,13 +580,16 @@
                     </div>
                 </form>
             </aside>
+            @endif
         </div>
     </div>
 
+    @unless ($space->catalog_preview)
     <div class="sd-mobilebar">
         <p><small>{{ __('from') }}</small> <strong>{{ number_format((float) $space->hourly_rate, 0) }} {{ __('JOD') }}</strong> <small>{{ __('/ hour') }}</small></p>
         <a class="sd-solid-btn" href="#booking">{{ __('Book this space') }}</a>
     </div>
+    @endunless
 </div>
 @endsection
 
