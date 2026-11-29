@@ -88,7 +88,7 @@ class OwnerSpaceLayoutController extends Controller
                     'layout' => 'This layout is used in a booking and cannot be deleted.',
                 ]);
             }
-
+             $layout->eventTypes()->detach();
             $layout->delete();
         });
 
