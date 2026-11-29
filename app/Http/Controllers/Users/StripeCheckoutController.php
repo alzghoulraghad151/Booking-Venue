@@ -14,9 +14,13 @@ class StripeCheckoutController extends Controller
     public function __invoke(Request $request, Booking $booking, StripeBookingCheckout $checkout): RedirectResponse
     {
         try {
-            return redirect()->away($checkout->start($booking, (int) $request->user()->getKey()));
+            $url = $checkout->start($booking, (int) $request->user()->getKey());
+
+            return $url === null
+                ? to_route('my-bookings.index')->with('status', __('Payment confirmed.'))
+                : redirect()->away($url);
         } catch (ApiErrorException) {
-            return to_route('my-bookings.index')->with('error', 'Stripe checkout is temporarily unavailable.');
+            return to_route('my-bookings.index')->withErrors(['payment' => 'Stripe checkout is temporarily unavailable.']);
         }
     }
 }

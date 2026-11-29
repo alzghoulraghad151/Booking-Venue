@@ -13,10 +13,20 @@ use Illuminate\View\View;
 
 class MyBookingController extends Controller
 {
-    public function index(Request $request, StripeBookingCheckout $checkout): View
+    public function index(Request $request, StripeBookingCheckout $checkout): View|RedirectResponse
     {
+        $checkoutPending = false;
         if ($request->query('checkout') === 'submitted') {
-            $checkout->reconcileReturnedPayments((int) $request->user()->getKey());
+            $sessionId = $request->query('session_id');
+            if ($sessionId !== null && (! is_string($sessionId) || ! preg_match('/\Acs_test_[a-zA-Z0-9_]{1,240}\z/', $sessionId))) {
+                return to_route('my-bookings.index');
+            }
+
+            if ($checkout->reconcileReturnedPayments((int) $request->user()->getKey(), $sessionId)) {
+                return to_route('my-bookings.index')->with('status', __('Payment confirmed.'));
+            }
+
+            $checkoutPending = $sessionId !== null;
         }
 
         // The ledger filters on the client, so it needs every booking of this customer at once.
@@ -36,7 +46,7 @@ class MyBookingController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        return view('users.bookings.ledger-navy', ['bookings' => $bookings]);
+        return view('users.bookings.ledger-navy', compact('bookings', 'checkoutPending'));
     }
 
     /**

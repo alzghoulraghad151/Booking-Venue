@@ -103,7 +103,10 @@
         @if (session('success'))
             <p class="nbl-flash" role="status" data-toast-source><i data-lucide="check"></i> {{ session('success') }}</p>
         @endif
-        @foreach (['review', 'booking', 'payment', 'rating', 'comment'] as $field)
+        @if ($checkoutPending)
+            <p class="nbl-flash" role="status">{{ __('Waiting for Stripe to confirm your payment. Check My Bookings again shortly.') }}</p>
+        @endif
+        @foreach (['review', 'booking', 'rating', 'comment'] as $field)
             @error($field)
                 <p class="nbl-flash nbl-flash--error" role="alert"><i data-lucide="circle-alert"></i> {{ $message }}</p>
             @enderror
@@ -170,6 +173,9 @@
                         <p class="nbl-price"><span class="nbl-num">{{ $money($row->total) }}</span> <small>{{ __('JOD') }}</small></p>
                         <div class="nbl-badges">
                             <span class="nbl-status nbl-status--{{ $row->group }}">{{ __(ucfirst($row->status)) }}</span>
+                            @if ($row->paid && $row->status === 'confirmed')
+                                <span class="nbl-pay is-paid">{{ __('Paid') }}</span>
+                            @endif
                             @if ($row->review)
                                 <span class="nbr-score" title="{{ __('Your rating') }}"><i data-lucide="star"></i> {{ number_format((float) $row->review->rating, 1) }}</span>
                             @endif
