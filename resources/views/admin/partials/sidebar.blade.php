@@ -24,13 +24,13 @@
         <nav aria-label="{{ __('Account') }}">
             <x-admin.nav-item label="{{ __('My profile') }}" route-name="admin.profile.edit" active-pattern="admin.profile.*" />
         </nav>
-        @include('partials.site.locale-switch')
+        @include('partials.site.locale-switch', ['localeSwitchClass' => 'admin-nav-item'])
         <form class="admin-sidebar-logout" method="POST" action="{{ route('admin.logout') }}">
             @csrf
             <button class="admin-nav-item" type="submit">
-            <x-admin.management-nav-icon name="logout" />
-            {{ __('Logout') }}
-        </button>
+                <x-admin.management-nav-icon name="logout" />
+                {{ __('Logout') }}
+            </button>
         </form>
     </div>
 </aside>
