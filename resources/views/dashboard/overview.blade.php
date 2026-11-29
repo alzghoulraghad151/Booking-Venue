@@ -20,7 +20,7 @@
         <header class="convene-dashboard-header">
             <div>
                 <h2 id="dashboard-insights-title">{{ __('Dashboard Insights') }}</h2>
-                <p>{{ __($isOwner ? 'Profit after platform commission' : 'Commission by booking start') }} · <span data-revenue-scope>{{ __('All governorates') }}</span> · <span data-current-dates>{{ $range['currentDates'] }}</span> {{ __('· Jordan time') }}</p>
+                <p>{{ __($isOwner ? 'Paid amounts after platform commission' : 'Commission by booking start') }} · <span data-revenue-scope>{{ __('All governorates') }}</span> · <span data-current-dates>{{ $range['currentDates'] }}</span> {{ __('· Jordan time') }}</p>
             </div>
             <div class="convene-revenue-filter">
                 <label for="revenue-date-range">{{ __('Date range') }}</label>
@@ -62,7 +62,7 @@
             <span data-current-dates>{{ $range['currentDates'] }}</span>
             <span data-previous-dates>{{ $range['previousDates'] }}</span>
         </div>
-        <p class="convene-revenue-note"><span data-revenue-grouping hidden>{{ __('Bars group up to five days.') }} </span>{{ __($isOwner ? 'Confirmed and completed bookings by start date in Jordan time.' : 'Based on booking start, Jordan time.') }} {{ __('Includes today so far.') }}</p>
+        <p class="convene-revenue-note"><span data-revenue-grouping hidden>{{ __('Bars group up to five days.') }} </span>{{ __($isOwner ? 'Based on customer payment date, Jordan time.' : 'Based on booking start, Jordan time.') }} {{ __('Includes today so far.') }}</p>
         <div class="convene-revenue-plot">
             <ul class="convene-revenue-axis" aria-label="{{ __($financialLabel) }} axis in JOD">
                 @foreach ($totals['axisTicks'] as $tick)
@@ -205,6 +205,9 @@
                 @endforeach
             </dl>
             <p class="convene-revenue-note">{{ __('Paid payments use the payment date. Other statuses use the date the payment record was created.') }}</p>
+            @if ($isOwner)
+                <p class="convene-revenue-note">{{ __('Profit is paid customer amounts minus platform commission. Owner payouts are tracked separately.') }}</p>
+            @endif
         </section>
 
         <section class="convene-dashboard-card convene-dashboard-review" aria-labelledby="venues-review-title">

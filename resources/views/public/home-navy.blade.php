@@ -87,18 +87,23 @@
 
         <div class="nvh-searchbox">
             <form id="landing-search" class="nvh-sbar" action="{{ route('spaces.search') }}" method="GET" aria-label="{{ __('Search event spaces') }}">
-                <label class="nvh-field">
+                <div class="nvh-field nvh-field--city">
                     <span class="nvh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                     <span class="nvh-fl">
-                        <b >{{ __('City') }}</b>
+                        <label for="landing-address">{{ __('City') }}</label>
                         <input id="landing-address" name="address" type="text" list="landing-locations" placeholder="{{ __('All of Jordan') }}" autocomplete="off">
+                        <span class="nvh-city-chevron" aria-hidden="true"></span>
                         <datalist id="landing-locations">
                             @foreach ($locations as $location)
                                 <option value="{{ app()->isLocale('ar') ? $ar($location['address']) : $location['address'] }}"></option>
                             @endforeach
                         </datalist>
                     </span>
-                </label>
+                    <div class="nvh-city-menu" id="landing-address-menu" hidden>
+                        <ul role="listbox" id="landing-address-options" aria-label="{{ __('City') }}"></ul>
+                        <p role="status" hidden></p>
+                    </div>
+                </div>
                 <label class="nvh-field">
                     <span class="nvh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
                     <span class="nvh-fl">
@@ -334,6 +339,7 @@
 @endsection
 
 @push('scripts')
+    <script src="{{ asset('js/home-address-menu.js') }}" defer></script>
     <script src="{{ asset('js/space-voice-search.js') }}" defer></script>
     <script src="{{ asset('js/space-favorites.js') }}?v={{ filemtime(public_path('js/space-favorites.js')) }}" defer></script>
     <script src="{{ asset('js/convene-navy-home.js') }}?v={{ @filemtime(public_path('js/convene-navy-home.js')) }}" defer></script>
