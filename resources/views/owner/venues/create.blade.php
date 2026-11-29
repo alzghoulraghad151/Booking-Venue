@@ -1,7 +1,6 @@
 @extends('layouts.owner')
 
 @section('title', __('Add Venue'))
-@section('hide-layout-heading', '1')
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ @filemtime(public_path('css/convene-venues.css')) }}">

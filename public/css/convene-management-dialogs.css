@@ -75,6 +75,7 @@ body:has(:is(.management-dialog, .admin-nav-drawer)[open]) { overflow: hidden; }
 }
 
 .convene-admin-ui #admin-content .management-dialog [data-edit-page] h1 { display: none; }
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] .admin-title-row { display: none; }
 .convene-admin-ui #admin-content .management-dialog [data-edit-page] :is(.admin-edit-form, .event-types-form) {
     max-width: none;
     margin: 0;
