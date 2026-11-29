@@ -29,10 +29,10 @@
         <link rel="stylesheet" href="{{ asset('css/convene-owner.css') }}?v={{ @filemtime(public_path('css/convene-owner.css')) }}">
     @endif
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-admin-ui.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-admin-ui.css') }}?v={{ filemtime(public_path('css/convene-admin-ui.css')) }}">
     <script src="{{ asset('js/convene-admin-navigation.js') }}" defer></script>
-    <link rel="stylesheet" href="{{ asset('css/convene-management-dialogs.css') }}">
-    <script src="{{ asset('js/convene-management-dialogs.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ asset('css/convene-management-dialogs.css') }}?v={{ filemtime(public_path('css/convene-management-dialogs.css')) }}">
+    <script src="{{ asset('js/convene-management-dialogs.js') }}?v={{ filemtime(public_path('js/convene-management-dialogs.js')) }}" defer></script>
     @if ($adminActions)
         <link rel="stylesheet" href="{{ asset('css/convene-admin-actions.css') }}">
         <script src="{{ asset('js/convene-admin-actions.js') }}" defer></script>

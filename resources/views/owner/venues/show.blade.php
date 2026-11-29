@@ -26,21 +26,12 @@
         </header>
 
         <section class="venue-card">
-            <h2>{{ __('Venue images') }}</h2>
-
-            <div class="venue-gallery">
-            @forelse ($venue->images as $image)
-                <img src="{{ $image->image_url }}" alt="{{ $venue->name }}" width="240" loading="lazy">
-            @empty
-                <p>{{ __('No images have been uploaded yet.') }}</p>
-            @endforelse
-            </div>
-
-          
+            <h2>{{ __('Venue photos') }}</h2>
+            <x-venue-photo-gallery :venue="$venue" />
         </section>
 
         <dl class="venue-card venue-details">
-            <dt>Address</dt>
+            <dt>{{ __('Address') }}</dt>
             <dd>{{ collect([$venue->street_address, $venue->address])->filter()->implode(', ') }}</dd>
 
             <dt>Map pin</dt>

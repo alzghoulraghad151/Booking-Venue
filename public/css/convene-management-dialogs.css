@@ -1,20 +1,21 @@
 .management-dialog {
-    width: min(780px, calc(100% - 32px));
+    box-sizing: border-box;
+    width: min(780px, calc(100% - 24px));
     max-width: none;
-    max-height: calc(100dvh - 48px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
     padding: 0;
     color: var(--convene-navy);
     background: var(--convene-white);
     border: 1px solid var(--admin-ui-border);
-    border-radius: 20px;
-    box-shadow: var(--admin-ui-shadow);
+    border-radius: 14px;
+    box-shadow: 0 20px 64px rgba(14, 31, 56, .23);
     overflow: hidden;
 }
 
 .management-dialog[open] { display: flex; flex-direction: column; }
-.management-dialog::backdrop { background: rgba(25, 41, 64, 0.4); }
-body:has(.management-dialog[open]) { overflow: hidden; }
-.management-dialog--delete { width: min(480px, calc(100% - 32px)); }
+body:has(:is(.management-dialog, .admin-nav-drawer)[open]) { overflow: hidden; }
+.management-dialog--delete, .management-dialog--preview { width: min(480px, calc(100% - 24px)); }
 
 .management-dialog-header,
 .management-dialog-footer {
@@ -22,7 +23,7 @@ body:has(.management-dialog[open]) { overflow: hidden; }
     flex: none;
     align-items: center;
     gap: 8px;
-    padding: 16px 20px;
+    padding: 12px 20px;
 }
 
 .management-dialog-header {
@@ -32,8 +33,10 @@ body:has(.management-dialog[open]) { overflow: hidden; }
 
 .convene-admin-ui #admin-content .management-dialog-header h2 {
     margin: 0;
+    min-width: 0;
     font-size: 22px;
     line-height: 1.3;
+    overflow-wrap: anywhere;
 }
 
 .convene-admin-ui #admin-content .management-dialog-header [data-dialog-close] {
@@ -49,15 +52,17 @@ body:has(.management-dialog[open]) { overflow: hidden; }
     cursor: pointer;
 }
 
-.convene-admin-ui #admin-content .management-dialog-header [data-dialog-close]:hover { background: var(--convene-cream); }
-
 .management-dialog-body {
     min-height: 0;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: 20px;
+    padding: 16px 20px;
+    overflow-wrap: anywhere;
 }
 
+.management-dialog-body > :first-child:not([data-edit-page]),
+.management-dialog--preview p { margin: 0; }
+.management-dialog--preview p { white-space: pre-wrap; }
 .management-dialog--delete .management-dialog-header { padding-block: 12px; }
 .management-dialog--delete .management-dialog-body { padding-block: 16px; }
 .management-dialog--delete p { margin: 0; }
@@ -80,8 +85,9 @@ body:has(.management-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 600px) {
-    .management-dialog { max-height: calc(100dvh - 32px); }
-    .management-dialog-header, .management-dialog-body, .management-dialog-footer { padding-inline: 16px; }
+    .management-dialog { max-height: calc(100dvh - 24px); }
+    .management-dialog-header, .management-dialog-body, .management-dialog-footer { padding-inline: 14px; }
+    .management-dialog-body { padding-block: 14px; }
     .convene-admin-ui #admin-content .management-dialog-header [data-dialog-close] { flex-basis: 44px; height: 44px; }
 }
 
@@ -97,6 +103,25 @@ body:has(.management-dialog[open]) { overflow: hidden; }
     padding-top: 12px;
     border-top: 1px solid var(--admin-ui-border);
     align-self: stretch;
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.convene-admin-ui #admin-content .management-dialog .management-edit-actions > .admin-button {
+    max-width: 100%;
+    text-align: center;
+}
+
+.convene-admin-ui #admin-content .management-dialog [data-edit-page] textarea {
+    min-height: 4.25rem;
+    resize: vertical;
+}
+
+.convene-admin-ui #admin-content .management-dialog .owner-editor > p {
+    margin-block: 0;
 }
 
 .convene-admin-ui #admin-content .management-edit-actions > .admin-button {

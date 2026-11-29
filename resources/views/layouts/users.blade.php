@@ -7,7 +7,7 @@
     <title>@yield('title', __('Find event spaces')) | Convene</title>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-site.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/convene-dar-chrome.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-dar-chrome.css') }}?v={{ filemtime(public_path('css/convene-dar-chrome.css')) }}">
     @stack('styles')
     @if (request()->routeIs('account.personal-details.edit', 'account.favourites.index', 'account.settings'))
         <link rel="stylesheet" href="{{ asset('css/convene-my-bookings-dar.css') }}">

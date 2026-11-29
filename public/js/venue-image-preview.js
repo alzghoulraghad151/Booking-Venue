@@ -43,62 +43,51 @@
         if (primary === photo) primary = photos[0];
     }
 
-    function button(label, icon, action) {
-        const control = document.createElement('button');
-        control.type = 'button';
-        control.title = label;
-        control.setAttribute('aria-label', label);
-        control.textContent = icon;
-        control.addEventListener('click', action);
-        return control;
-    }
-
-    function render() {
+    function render(focusPrimary = false) {
         formDataFiles();
-        let newIndex = 0;
+        const uploads = photos.filter((photo) => photo.file);
         gallery.replaceChildren(...photos.map((photo, index) => {
+            const photoLabel = 'venue photo ' + (index + 1);
             const card = document.createElement('figure');
             const image = document.createElement('img');
             image.src = photo.url;
             image.alt = 'Venue photo ' + (index + 1);
-            const actions = document.createElement('div');
-            actions.className = 'venue-photo-actions';
-            actions.append(button('Replace ' + image.alt, '✎', () => {
-                const replacement = document.createElement('input');
-                replacement.type = 'file';
-                replacement.accept = picker.accept;
-                replacement.addEventListener('change', () => {
-                    const file = replacement.files[0];
-                    if (!file) return;
-                    if (!valid(file)) {
-                        notify('Choose a JPEG, PNG or WebP photo up to 2 MB.');
-                        return;
-                    }
-                    const wasPrimary = primary === photo;
-                    remove(photo);
-                    const next = { file, url: URL.createObjectURL(file) };
-                    photos.splice(index, 0, next);
-                    if (wasPrimary || !primary) primary = next;
-                    notify('');
-                    render();
-                });
-                replacement.click();
-            }), button('Remove ' + image.alt, '×', () => {
+            const removeButton = document.createElement('button');
+            removeButton.type = 'button';
+            removeButton.className = 'venue-photo-remove';
+            removeButton.setAttribute('aria-label', 'Remove ' + photoLabel);
+            removeButton.textContent = '×';
+            removeButton.addEventListener('click', () => {
+                if (photos.length <= 1) return;
                 remove(photo);
                 notify('');
-                render();
-            }));
+                render(true);
+            });
+            removeButton.disabled = photos.length <= 1;
+            removeButton.title = removeButton.disabled ? 'Keep at least one photo' : 'Remove photo';
+
             const label = document.createElement('label');
+            label.className = 'venue-photo-choice';
             const radio = document.createElement('input');
             radio.type = 'radio';
             radio.name = 'primary_image';
-            radio.value = photo.id ? 'saved:' + photo.id : 'new:' + newIndex++;
+            radio.setAttribute('aria-label', 'Make ' + photoLabel + ' primary');
+            radio.value = photo.id ? 'saved:' + photo.id : 'new:' + uploads.indexOf(photo);
             radio.checked = primary === photo;
             radio.addEventListener('change', () => { primary = photo; });
-            label.append(radio, ' Primary');
-            card.append(image, actions, label);
+            const badge = document.createElement('span');
+            badge.className = 'venue-photo-badge';
+            badge.setAttribute('aria-hidden', 'true');
+            const choose = document.createElement('span');
+            choose.textContent = 'Make primary';
+            const selected = document.createElement('span');
+            selected.textContent = '✓ Primary';
+            badge.append(choose, selected);
+            label.append(radio, image, badge);
+            card.append(label, removeButton);
             return card;
         }));
+        if (focusPrimary) gallery.querySelector('input:checked')?.focus();
     }
 
     picker.addEventListener('click', () => { picker.value = ''; });

@@ -15,7 +15,6 @@
 #admin-content .dashboard-panel > .admin-description { margin-bottom: 12px; }
 #admin-content .dashboard-panel-header > div { min-width: 0; }
 #admin-content .admin-record-header > div { flex-basis: 100%; }
-#admin-content .admin-venue-record section .admin-description { flex-basis: 100%; margin-top: -8px; }
 #admin-content .dashboard-panel > h2:has(+ .admin-description) { margin-bottom: 0; }
 
 .convene-admin-ui #admin-content .admin-button {

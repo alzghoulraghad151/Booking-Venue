@@ -189,7 +189,7 @@
                 {{-- ================= 3 · Capacity ================= --}}
                 <section class="sd-section" id="capacity" aria-labelledby="capacity-heading">
                     <header class="sd-section__head">
-                        <h2 id="capacity-heading">Capacity</h2>
+                        <h2 id="capacity-heading">{{ __('Capacity') }}</h2>
                         <p>Choose how the room is set up. Your choice carries into the booking.</p>
                     </header>
 
@@ -223,7 +223,7 @@
                                     <span class="sd-capacity__count">
                                         @include('public.spaces.partials.icon', ['name' => 'users'])
                                         <strong>{{ $layout->capacity }}</strong>
-                                        <span>guests</span>
+                                        <span>{{ __('guests') }}</span>
                                     </span>
                                 </label>
                             @endforeach
@@ -249,7 +249,7 @@
                         <p class="sd-filter-note" data-package-filter-note hidden></p>
                         <p class="sd-empty" data-package-empty hidden></p>
                         <fieldset class="sd-offers">
-                            <legend class="sd-sr">Choose a package (optional)</legend>
+                            <legend class="sd-sr">{{ __('Choose a package (optional)') }}</legend>
 
                             <label class="sd-offer sd-offer--none">
                                 <input type="radio" name="package_choice" value="" form="space-booking-form" data-no-package
@@ -314,21 +314,21 @@
                                     <dialog class="sd-dialog" id="package-dialog-{{ $package->id }}" aria-labelledby="package-dialog-{{ $package->id }}-title">
                                         <header class="sd-dialog__head">
                                             <h3 id="package-dialog-{{ $package->id }}-title">{{ $package->name }}</h3>
-                                            <button type="button" class="sd-icon-btn" data-dialog-close aria-label="Close">
+                                            <button type="button" class="sd-icon-btn" data-dialog-close aria-label="{{ __('Close') }}">
                                                 @include('public.spaces.partials.icon', ['name' => 'close'])
                                             </button>
                                         </header>
                                         <dl class="sd-dialog__facts">
-                                            <div><dt>Price</dt><dd>{{ number_format((float) $package->price, 2) }} JOD</dd></div>
-                                            <div><dt>Duration</dt><dd>{{ $duration((int) $package->duration_minutes) }}</dd></div>
-                                            <div><dt>Guests</dt><dd>{{ $package->min_guests }}–{{ $package->max_guests }}</dd></div>
+                                            <div><dt>{{ __('Price') }}</dt><dd>{{ number_format((float) $package->price, 2) }} JOD</dd></div>
+                                            <div><dt>{{ __('Duration') }}</dt><dd>{{ $duration((int) $package->duration_minutes) }}</dd></div>
+                                            <div><dt>{{ __('Guests') }}</dt><dd>{{ $package->min_guests }}–{{ $package->max_guests }}</dd></div>
                                         </dl>
                                         @if ($package->eventTypes->isNotEmpty())
                                             <h4>Event types</h4>
                                             <p>{{ $package->eventTypes->pluck('name')->implode(', ') }}</p>
                                         @endif
                                         @if (filled($package->description))
-                                            <h4>Description</h4>
+                                            <h4>{{ __('Description') }}</h4>
                                             <p>{{ $package->description }}</p>
                                         @endif
                                         @if ($services->isNotEmpty())
@@ -350,7 +350,7 @@
                 {{-- ================= 5 · Reviews ================= --}}
                 <section class="sd-section" id="reviews" aria-labelledby="reviews-heading">
                     <header class="sd-section__head">
-                        <h2 id="reviews-heading">Reviews</h2>
+                        <h2 id="reviews-heading">{{ __('Reviews') }}</h2>
                     </header>
 
                     @if ($reviewCount === 0)
@@ -485,7 +485,7 @@
             </div>
 
             {{-- ================= Booking card ================= --}}
-            <aside class="sd-aside" id="booking" aria-label="Book this space">
+            <aside class="sd-aside" id="booking" aria-label="{{ __('Book this space') }}">
                 <form id="space-booking-form" class="sd-book" method="GET" action="{{ route('bookings.create', ['space' => $space]) }}" data-booking-form>
                     <div class="sd-book__head">
                         <p class="sd-book__price"><small>from</small> <strong>{{ number_format((float) $space->hourly_rate, 2) }} JOD</strong> <small>/ hour</small></p>
@@ -506,9 +506,9 @@
                         @error('guest_count') <p class="sd-alert" role="alert">{{ $message }}</p> @enderror
 
                         <div class="sd-book__field">
-                            <label for="event_type_id">Event type</label>
+                            <label for="event_type_id">{{ __('Event type') }}</label>
                             <select id="event_type_id" name="event_type_id" required data-event-type>
-                                <option value="">Select an event type</option>
+                                <option value="">{{ __('Select an event type') }}</option>
                                 @foreach ($eventTypes as $eventType)
                                     <option value="{{ $eventType->id }}" @selected((string) old('event_type_id', request()->query('event_type_id')) === (string) $eventType->id)>{{ $eventType->name }}</option>
                                 @endforeach
@@ -517,14 +517,14 @@
                         </div>
 
                         <div class="sd-book__field">
-                            <span class="sd-book__label">Layout</span>
+                            <span class="sd-book__label">{{ __('Layout') }}</span>
                             <p class="sd-book__summary" data-layout-summary>Choose a layout</p>
                             <a class="sd-book__change" href="#capacity">Change layout</a>
                         </div>
 
                         @if ($packages->isNotEmpty())
                             <div class="sd-book__field">
-                                <span class="sd-book__label">Package</span>
+                                <span class="sd-book__label">{{ __('Package') }}</span>
                                 <p class="sd-book__summary" data-package-summary>No package</p>
                                 <p class="sd-book__note" data-package-note role="status" hidden></p>
                                 <span class="sd-book__links">

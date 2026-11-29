@@ -29,41 +29,31 @@
 
         <x-admin.table-filters :action="route('admin.venues.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-venues-index-search">Search</label>
+            <label for="admin-venues-index-search">{{ __('Search') }}</label>
             <input type="search" placeholder="Venue or owner name" id="admin-venues-index-search" name="search"
            value="{{ $search }}" maxlength="100">
-    @error('search')
-        <p>{{ $message }}</p>
-    @enderror
-
-    <label for="status">{{ __('Status') }}</label>
-    <select id="status" name="status">
+        </div>
+        <div class="cv-field">
+            <label for="admin-venues-index-status">{{ __('Status') }}</label>
+            <select id="admin-venues-index-status" name="status">
         <option value="">{{ __('All statuses') }}</option>
         <option value="pending" @selected($status === 'pending')>{{ __('Pending') }}</option>
         <option value="approved" @selected($status === 'approved')>{{ __('Approved') }}</option>
         <option value="rejected" @selected($status === 'rejected')>{{ __('Rejected') }}</option>
         <option value="inactive" @selected($status === 'inactive')>{{ __('Inactive') }}</option>
     </select>
-    @error('status')
-        <p>{{ $message }}</p>
-    @enderror
-
-    <div class="admin-venue-filter-actions">
-        <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
-        <a class="admin-filter-reset" href="{{ route('admin.venues.index') }}">{{ __('Reset') }}</a>
-    </div>
-</form>
+        </div>
+    </x-admin.table-filters>
 
 
     <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Venues table">
-        <table class="cv-table-aligned" data-table-kind="admin-venues-index">
-            <colgroup><col style="width: 27%"><col style="width: 20%"><col style="width: 18%"><col style="width: 15%"><col style="width: 10%"><col style="width: 10%"></colgroup>
+        <table class="dashboard-table cv-admin-list-table" data-table-kind="admin-venues-index">
+            <colgroup><col style="width: 34%"><col><col><col><col class="cv-admin-actions-col"></colgroup>
             <thead>
                 <tr>
                     <th scope="col">{{ __('Venue') }}</th>
                     <th scope="col">{{ __('Owner') }}</th>
-                    <th scope="col">{{ __('Address') }}</th>
                     <th scope="col">Registered on</th>
                     <th scope="col">{{ __('Status') }}</th>
                     <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
@@ -72,15 +62,12 @@
             <tbody>
                 @forelse ($venues as $venue)
                     <tr>
-                        <td><x-admin.table-identity :name="$venue->name" /></td>
-                        <td>{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
-                        <td>{{ $venue->address }}</td>
-                        <td>{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
-                        <td>
-    <span class="venue-status venue-status--{{ $venue->status }}">
-        {{ ucfirst($venue->status) }}
-    </span>
-</td>
+                        <td data-label="{{ __('Venue') }}" data-wide><x-admin.table-identity :name="$venue->name" :subtitle="$venue->address" /></td>
+                        <td data-label="{{ __('Owner') }}">{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
+                        <td data-label="Registered on">{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
+                        <td data-label="{{ __('Status') }}">
+                            <span class="venue-status venue-status--{{ $venue->status }}">{{ ucfirst($venue->status) }}</span>
+                        </td>
                         <td class="admin-table-actions">
                             <a class="admin-table-icon" href="{{ route('admin.venues.show', $venue) }}" aria-label="View {{ $venue->name }}" title="View">
                                     <x-admin.table-action-icon name="view" />
@@ -89,7 +76,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">{{ __('No venues found.') }}</td>
+                        <td colspan="5">{{ __('No venues found.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

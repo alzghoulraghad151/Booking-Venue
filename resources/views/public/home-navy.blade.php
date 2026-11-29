@@ -335,6 +335,6 @@
 
 @push('scripts')
     <script src="{{ asset('js/space-voice-search.js') }}" defer></script>
-    <script src="{{ asset('js/space-favorites.js') }}" defer></script>
+    <script src="{{ asset('js/space-favorites.js') }}?v={{ filemtime(public_path('js/space-favorites.js')) }}" defer></script>
     <script src="{{ asset('js/convene-navy-home.js') }}?v={{ @filemtime(public_path('js/convene-navy-home.js')) }}" defer></script>
 @endpush
