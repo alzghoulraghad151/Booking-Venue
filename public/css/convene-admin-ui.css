@@ -17,7 +17,7 @@
     --admin-ui-body: Nunito, system-ui, sans-serif;
     --admin-ui-heading: 'Baloo 2', system-ui, sans-serif;
     --admin-ui-border: #DBDBDA;
-    --admin-ui-hover: #F7F5F0;
+    --admin-ui-hover: #FFFFFF;
     --admin-ui-radius: 16px;
     --admin-ui-gap: 16px;
     --admin-ui-shadow: 0 4px 16px rgba(25, 41, 64, 0.05);
@@ -85,7 +85,7 @@
     border: 1px solid var(--admin-ui-border);
     border-radius: 10px;
     background: #192940;
-    color: #F7F5F0;
+    color: #FFFFFF;
     font: 700 14px/1.4 var(--admin-ui-body);
     text-align: center;
     text-decoration: none;

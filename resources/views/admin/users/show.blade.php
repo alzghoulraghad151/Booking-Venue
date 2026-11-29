@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin - User Details')
+@section('title', __('Admin - User Details'))
 @section('hide-layout-heading', '1')
 
 @section('content')
@@ -27,9 +27,9 @@
             <a class="admin-button admin-button--outline" href="{{ route('admin.users.index') }}">
                 Back to Users
             </a>
-            <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">Edit user</a>
+            <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">{{ __('Edit user') }}</a>
             <form data-delete-message="Move this user to trash? They will be hidden from active user lists." data-delete-action="Move to trash" action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                onsubmit="return confirm('Move this user to trash? They will be hidden from active user lists.');">
+                data-confirm-title="Move this user to trash?" data-confirm="They will be hidden from the active user lists." data-confirm-button="Move to trash">
                 @csrf
                 @method('DELETE')
                 <button class="admin-button admin-button--danger" type="submit">Move to trash</button>
@@ -40,23 +40,23 @@
             <h2 id="user-details-title">Account details</h2>
             <dl class="cv-detail-facts">
                 <div>
-                    <dt>Email</dt>
+                    <dt>{{ __('Email') }}</dt>
                     <dd><a href="mailto:{{ $user->email }}">{{ $user->email }}</a></dd>
                 </div>
                 <div>
-                    <dt>Phone</dt>
+                    <dt>{{ __('Phone') }}</dt>
                     <dd>{{ $user->phone ?? 'Not provided' }}</dd>
                 </div>
                 <div>
-                    <dt>Role</dt>
+                    <dt>{{ __('Role') }}</dt>
                     <dd>{{ ucfirst(str_replace('_', ' ', $user->role)) }}</dd>
                 </div>
                 <div>
-                    <dt>Status</dt>
+                    <dt>{{ __('Status') }}</dt>
                     <dd><x-admin.table-status :status="$user->status" /></dd>
                 </div>
                 <div>
-                    <dt>User ID</dt>
+                    <dt>{{ __('User ID') }}</dt>
                     <dd>{{ $user->id }}</dd>
                 </div>
                 <div>

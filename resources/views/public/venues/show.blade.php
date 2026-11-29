@@ -14,7 +14,7 @@
 
         @if ($venue->images->isNotEmpty())
             <section class="nvp-panel" aria-labelledby="public-venue-gallery">
-                <h2 id="public-venue-gallery">Venue Gallery</h2>
+                <h2 id="public-venue-gallery">{{ __('Venue Gallery') }}</h2>
                 <div class="nvp-venue-photos">
                     @foreach ($venue->images as $image)
                         <img src="{{ $image->image_url }}" alt="{{ $venue->name }} · Photo {{ $loop->iteration }}" loading="lazy">
@@ -43,18 +43,18 @@
 
                     <dl class="nvp-venue-facts">
                         <div>
-                            <dt>Capacity</dt>
+                            <dt>{{ __('Capacity') }}</dt>
                             <dd>{{ number_format($space->capacity) }} {{ Str::plural('guest', $space->capacity) }}</dd>
                         </div>
                         @if ($space->hourly_rate !== null)
                             <div>
-                                <dt>Hourly rate</dt>
+                                <dt>{{ __('Hourly rate') }}</dt>
                                 <dd>{{ $space->hourly_rate }} JOD</dd>
                             </div>
                         @endif
                     </dl>
 
-                    <h4>Space Layouts</h4>
+                    <h4>{{ __('Space Layouts') }}</h4>
                     <ul class="nvp-venue-layouts">
                         @forelse ($space->spaceLayouts as $layout)
                             <li>

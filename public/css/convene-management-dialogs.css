@@ -204,7 +204,7 @@ body:has(:is(.management-dialog, .admin-nav-drawer)[open]) { overflow: hidden; }
 .convene-admin-ui #admin-content .management-dialog-footer .admin-button--danger {
     border-color: #8A1F2C;
     background: #8A1F2C;
-    color: var(--dar-ivory, #F7F5F0);
+    color: var(--dar-ivory, #FFFFFF);
 }
 
 .convene-admin-ui #admin-content .management-dialog-footer .admin-button--danger:hover {
@@ -216,7 +216,7 @@ body:has(:is(.management-dialog, .admin-nav-drawer)[open]) { overflow: hidden; }
 .convene-admin-ui #admin-content .management-dialog-footer .admin-button--primary {
     border-color: var(--convene-navy);
     background: var(--convene-navy);
-    color: var(--dar-ivory, #F7F5F0);
+    color: var(--dar-ivory, #FFFFFF);
 }
 
 .convene-admin-ui #admin-content .management-dialog-footer .admin-button--primary:hover {

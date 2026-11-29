@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="@yield('language', 'en')" dir="@yield('direction', 'ltr')">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->isLocale('ar') ? 'rtl' : 'ltr' }}">
 <head>
     @include('partials.site.favicon')
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Find event spaces') | Convene</title>
+    <title>@yield('title', __('Find event spaces')) | Convene</title>
     <link rel="stylesheet" href="{{ asset('css/theme.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-site.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-dar-chrome.css') }}?v={{ filemtime(public_path('css/convene-dar-chrome.css')) }}">
@@ -19,11 +19,14 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Unbounded:wght@200;300;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Amiri:wght@400;700&display=swap">
     <link rel="stylesheet" href="{{ asset('css/convene-navy.css') }}?v={{ @filemtime(public_path('css/convene-navy.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-navy-pages.css') }}?v={{ @filemtime(public_path('css/convene-navy-pages.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-overrides.css') }}?v={{ @filemtime(public_path('css/convene-overrides.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-dialog.css') }}?v={{ @filemtime(public_path('css/convene-dialog.css')) }}">
+    <script src="{{ asset('js/convene-dialog.js') }}?v={{ @filemtime(public_path('js/convene-dialog.js')) }}"></script>
 </head>
 <body class="convene-site">
     @php($brandRoute = Route::has('home') ? 'home' : 'spaces.search')
 
-    <a class="site-skip-link" href="#site-content">Skip to content</a>
+    <a class="site-skip-link" href="#site-content">{{ __('Skip to content') }}</a>
 
     @section('navbar')
         @include('partials.site.navbar', ['brandUrl' => route($brandRoute)])

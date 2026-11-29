@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Review details')
+@section('title', __('Review details'))
 @section('hide-layout-heading', '1')
 
 @section('content')
@@ -10,24 +10,24 @@
                 <h1>Review for booking {{ $review->booking_id }}</h1>
                 <p class="admin-description">Read the organizer’s feedback and review the linked booking.</p>
             </div>
-            <a class="admin-button admin-button--outline" href="{{ route('admin.reviews.index') }}">Back to reviews</a>
+            <a class="admin-button admin-button--outline" href="{{ route('admin.reviews.index') }}">{{ __('Back to reviews') }}</a>
             @if (Route::has('admin.bookings.show') && $review->booking)
-                <a class="admin-button admin-button--secondary" href="{{ route('admin.bookings.show', $review->booking) }}">View booking</a>
+                <a class="admin-button admin-button--secondary" href="{{ route('admin.bookings.show', $review->booking) }}">{{ __('View booking') }}</a>
             @endif
         </header>
 
         <section class="dashboard-panel" aria-labelledby="review-comment">
             <dl class="cv-detail-facts">
                 <div>
-                    <dt>Organizer</dt>
+                    <dt>{{ __('Organizer') }}</dt>
                     <dd>{{ $review->booking?->customer?->name ?? 'Unavailable' }}</dd>
                 </div>
                 <div>
-                    <dt>Venue</dt>
+                    <dt>{{ __('Venue') }}</dt>
                     <dd>{{ $review->booking?->venue?->name ?? 'Unavailable' }}</dd>
                 </div>
                 <div>
-                    <dt>Rating</dt>
+                    <dt>{{ __('Rating') }}</dt>
                     <dd>{{ $review->rating }} out of 5</dd>
                 </div>
                 <div>
@@ -39,10 +39,10 @@
             <p class="admin-review-comment">{{ filled($review->comment) ? $review->comment : 'No written comment was provided.' }}</p>
         </section>
 
-        <form data-delete-message="This permanently removes the organizer’s rating and comment. The booking will remain." data-delete-action="Delete" onsubmit="return confirm('Delete this item?')" action="{{ route('admin.reviews.destroy', $review) }}" method="POST">
+        <form data-delete-message="This permanently removes the organizer’s rating and comment. The booking will remain." data-delete-action="Delete" data-confirm-title="Delete this review?" action="{{ route('admin.reviews.destroy', $review) }}" method="POST">
                 @csrf
                 @method('DELETE')
-                <button class="admin-button admin-button--danger" type="submit">Delete review</button>
+                <button class="admin-button admin-button--danger" type="submit">{{ __('Delete review') }}</button>
             </form>
     </div>
 @endsection

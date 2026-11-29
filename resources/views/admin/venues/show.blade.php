@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Venue Details')
+@section('title', __('Venue Details'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
@@ -9,29 +9,29 @@
 
 @section('content')
 <div class="admin-record admin-venue-record">
-        <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">Back to Manage Venues</a>
+        <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">{{ __('Back to Manage Venues') }}</a>
 
         <h1>{{ $venue->name }}</h1>
         <p class="admin-description">Check the listing details and decide whether it should be available for bookings.</p>
 
         <dl>
-            <dt>Owner</dt>
+            <dt>{{ __('Owner') }}</dt>
             <dd>{{ $venue->owner?->name ?? 'Unknown owner' }}</dd>
 
-            <dt>Address</dt>
+            <dt>{{ __('Address') }}</dt>
             <dd>{{ $venue->address }}</dd>
 
-            <dt>Status</dt>
+            <dt>{{ __('Status') }}</dt>
             <dd>{{ ucfirst($venue->status) }}</dd>
 
-            <dt>Description</dt>
+            <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
         </dl>
 
 
 
         <section>
-            <h2>Venue photos</h2>
+            <h2>{{ __('Venue photos') }}</h2>
             <x-venue-photo-gallery :venue="$venue" />
         </section>
 
@@ -47,21 +47,19 @@
 
 @if ($venue->status === 'pending')
     <form method="POST" action="{{ route('admin.venues.approve', $venue) }}"
-          data-delete-message="Approve this venue and make it eligible for bookings?" data-delete-action="Approve venue" data-delete-tone="primary"
-          onsubmit="return confirm('Approve this venue?')">
+          data-confirm-title="Approve this venue?" data-confirm="It will become visible to organizers on Convene." data-confirm-button="Approve venue" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 
-        <button class="admin-button admin-button--primary" type="submit">Approve</button>
+        <button class="admin-button admin-button--primary" type="submit">{{ __('Approve') }}</button>
     </form>
 
     <form method="POST" action="{{ route('admin.venues.reject', $venue) }}"
-          data-delete-message="Reject this venue listing?" data-delete-action="Reject venue"
-          onsubmit="return confirm('Reject this venue?')">
+          data-confirm-title="Reject this venue?" data-confirm="The owner will see that the venue was rejected." data-confirm-button="Reject venue">
         @csrf
         @method('PATCH')
 
-        <button class="admin-button admin-button--danger" type="submit">Reject</button>
+        <button class="admin-button admin-button--danger" type="submit">{{ __('Reject') }}</button>
     </form>
 @endif
 
@@ -77,10 +75,7 @@
 
 @if (in_array($venue->status, ['approved', 'inactive'], true))
     <form method="POST" action="{{ route('admin.venues.status', $venue) }}"
-          data-delete-message="{{ $venue->status === 'approved' ? 'Deactivate this venue listing?' : 'Activate this venue listing?' }}"
-          data-delete-action="{{ $venue->status === 'approved' ? 'Deactivate venue' : 'Activate venue' }}"
-          @if ($venue->status === 'inactive') data-delete-tone="primary" @endif
-          onsubmit="return confirm('Change the status of this venue?')">
+          data-confirm-title="Change this venue's status?" data-confirm="This changes whether organizers can find and book it." data-confirm-button="Change status" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 

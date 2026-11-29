@@ -1,9 +1,9 @@
 /* Shared Convene admin layout. */
 .convene-admin {
     --convene-navy: #192940;
-    --convene-cream: #F5F2ED;
+    --convene-cream: #FFFFFF;
     --convene-warm: #CFA6A7;
-    --convene-white: #F7F5F0;
+    --convene-white: #FFFFFF;
     --convene-sage: #5A6574;
     --admin-sidebar-width: 240px;
     margin: 0;
@@ -159,7 +159,7 @@ a.admin-nav-item:hover, .admin-nav-item[aria-current="page"] { background: var(-
 .calendar-event p { margin: 0 0 4px; }
 .calendar-event p:last-child { margin-bottom: 0; }
 .calendar-event span { display: block; }
-.calendar-status--pending { color: #8B222F; background: #F5F2ED; }
+.calendar-status--pending { color: #8B222F; background: #FFFFFF; }
 .calendar-status--confirmed { color: #2F3E52; background: #EBEAE6; }
 .calendar-status--completed { color: var(--convene-navy); background: #EAE9E6; }
 .calendar-status--cancelled { color: #455263; background: #F1F0EB; }

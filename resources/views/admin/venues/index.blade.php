@@ -29,18 +29,18 @@
 
         <x-admin.table-filters :action="route('admin.venues.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-venues-index-search">Search</label>
+            <label for="admin-venues-index-search">{{ __('Search') }}</label>
             <input type="search" placeholder="Venue or owner name" id="admin-venues-index-search" name="search"
            value="{{ $search }}" maxlength="100">
         </div>
         <div class="cv-field">
-            <label for="admin-venues-index-status">Status</label>
+            <label for="admin-venues-index-status">{{ __('Status') }}</label>
             <select id="admin-venues-index-status" name="status">
-        <option value="">All statuses</option>
-        <option value="pending" @selected($status === 'pending')>Pending</option>
-        <option value="approved" @selected($status === 'approved')>Approved</option>
-        <option value="rejected" @selected($status === 'rejected')>Rejected</option>
-        <option value="inactive" @selected($status === 'inactive')>Inactive</option>
+        <option value="">{{ __('All statuses') }}</option>
+        <option value="pending" @selected($status === 'pending')>{{ __('Pending') }}</option>
+        <option value="approved" @selected($status === 'approved')>{{ __('Approved') }}</option>
+        <option value="rejected" @selected($status === 'rejected')>{{ __('Rejected') }}</option>
+        <option value="inactive" @selected($status === 'inactive')>{{ __('Inactive') }}</option>
     </select>
         </div>
     </x-admin.table-filters>
@@ -52,20 +52,20 @@
             <colgroup><col style="width: 34%"><col><col><col><col class="cv-admin-actions-col"></colgroup>
             <thead>
                 <tr>
-                    <th scope="col">Venue</th>
-                    <th scope="col">Owner</th>
+                    <th scope="col">{{ __('Venue') }}</th>
+                    <th scope="col">{{ __('Owner') }}</th>
                     <th scope="col">Registered on</th>
-                    <th scope="col">Status</th>
-                    <th scope="col" class="admin-table-actions">Actions</th>
+                    <th scope="col">{{ __('Status') }}</th>
+                    <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @forelse ($venues as $venue)
                     <tr>
-                        <td data-label="Venue" data-wide><x-admin.table-identity :name="$venue->name" :subtitle="$venue->address" /></td>
-                        <td data-label="Owner">{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
+                        <td data-label="{{ __('Venue') }}" data-wide><x-admin.table-identity :name="$venue->name" :subtitle="$venue->address" /></td>
+                        <td data-label="{{ __('Owner') }}">{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
                         <td data-label="Registered on">{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
-                        <td data-label="Status">
+                        <td data-label="{{ __('Status') }}">
                             <span class="venue-status venue-status--{{ $venue->status }}">{{ ucfirst($venue->status) }}</span>
                         </td>
                         <td class="admin-table-actions">
@@ -76,7 +76,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5">No venues found.</td>
+                        <td colspan="5">{{ __('No venues found.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

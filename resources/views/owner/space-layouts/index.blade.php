@@ -1,18 +1,17 @@
 @extends('layouts.owner')
 
-@section('title', 'Space Layouts')
+@section('title', __('Space Layouts'))
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Space Layouts" description="Manage seating arrangements, capacities, and event types."
+    <x-admin.list-heading title="{{ __('Space Layouts') }}" description="Manage seating arrangements, capacities, and event types."
         :action-url="route('owner.space-layouts.create')" action-label="Add space layout" />
     <div class="cv-data-list">
 
-
-    <x-admin.table-filters :action="route('owner.space-layouts.index')">
-        <div class="cv-field cv-field--search">
-            <label for="owner-space-layouts-index-search">Search</label>
-            <input type="search" placeholder="Layout name" id="owner-space-layouts-index-search" name="search" maxlength="100"
+    <x-owner.filter-panel form-id="owner-space-layouts-filters" :action="route('owner.space-layouts.index')">
+        <div>
+            <label for="search">{{ __('Layout Name') }}</label>
+            <input id="search" name="search" type="search" maxlength="100"
                    value="{{ $search }}">
         </div>
         <div class="cv-field">
@@ -40,32 +39,32 @@
             <colgroup><col style="width: 25%"><col style="width: 24%"><col style="width: 10%"><col style="width: 21%"><col style="width: 20%"></colgroup>
         <thead>
             <tr>
-                <th scope="col">Layout Name</th>
+                <th scope="col">{{ __('Layout Name') }}</th>
                 <th scope="col">Space</th>
-                <th scope="col">Capacity</th>
-                <th scope="col">Event Types</th>
-                <th scope="col" class="admin-table-actions">Actions</th>
+                <th scope="col">{{ __('Capacity') }}</th>
+                <th scope="col">{{ __('Event Types') }}</th>
+                <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
         </thead>
 
         <tbody>
             @forelse ($layouts as $layout)
                 <tr>
-                    <td><x-admin.table-identity :name="$layout->name" :subtitle="'Layout #'.$layout->id" /></td>
+                    <td><x-admin.table-identity :name="$layout->shortName($layout->space->name)" :subtitle="'Layout #'.$layout->id" /></td>
                     <td>{{ $layout->space->name }}</td>
                     <td>{{ $layout->capacity }}</td>
                     <td>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a class="admin-table-icon" href="{{ route('owner.space-layouts.show', ['id' => $layout->id]) }}" aria-label="View" title="View"><x-admin.table-action-icon name="view" /></a>
-                        <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.space-layouts.edit', ['id' => $layout->id]) }}" aria-label="Edit" title="Edit"><x-admin.table-action-icon name="edit" /></a>
+                        <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.space-layouts.edit', ['id' => $layout->id]) }}" aria-label="{{ __('Edit') }}" title="{{ __('Edit') }}"><x-admin.table-action-icon name="edit" /></a>
 
-                        <form data-delete-message="Delete this space layout?" data-delete-action="Delete" onsubmit="return confirm('Delete this space layout?')" method="POST"
+                        <form data-delete-message="Delete this space layout?" data-delete-action="Delete" data-confirm-title="Delete this layout?" method="POST"
                               action="{{ route('owner.space-layouts.destroy', ['id' => $layout->id]) }}">
                             @csrf
                             @method('DELETE')
 
-                            <button class="admin-button admin-table-icon admin-table-icon--danger" type="submit" aria-label="Delete" title="Delete"><x-admin.table-action-icon name="delete" /></button>
+                            <button class="admin-button admin-table-icon admin-table-icon--danger" type="submit" aria-label="{{ __('Delete') }}" title="{{ __('Delete') }}"><x-admin.table-action-icon name="delete" /></button>
                         </form>
                         </div>
                     </td>

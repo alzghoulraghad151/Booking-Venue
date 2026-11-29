@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 28" width="220" height="280">
+  <!-- Convene "Portal" mark. Navy #0E1F38 arch + threshold, shemagh red #8A1F2C passage. -->
+  <path d="M3.5 26.5V11a7.5 7.5 0 0 1 15 0v15.5" fill="none" stroke="#0E1F38" stroke-width="1.75"/>
+  <path d="M7.5 26.5v-10a3.5 3.5 0 0 1 7 0v10z" fill="#8A1F2C"/>
+  <path d="M1 26.5h20" stroke="#0E1F38" stroke-width="1.75"/>
+</svg>

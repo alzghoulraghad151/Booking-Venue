@@ -23,7 +23,6 @@ class BookingPriceCalculator
         $hourlyRate = (float) $space->hourly_rate;
         $packagePrice = $package ? round((float) $package->price, 2) : 0.0;
 
-        // With a package, the first hour of the space is included in the package price.
         $billableHours = $package ? max(0.0, $hours - self::PACKAGE_INCLUDED_HOURS) : $hours;
         $spacePrice = round($hourlyRate * $billableHours, 2);
         $total = round($spacePrice + $packagePrice, 2);

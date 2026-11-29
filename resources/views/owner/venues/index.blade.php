@@ -1,33 +1,40 @@
 @extends('layouts.owner')
 
-@section('title', 'My Venues')
+@section('title', __('My Venues'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ filemtime(public_path('css/convene-venues.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ @filemtime(public_path('css/convene-venues.css')) }}">
 @endpush
 
 @section('content')
-    <x-admin.list-heading title="My Venues" description="Manage your venue listings and their availability."
+    <x-admin.list-heading title="{{ __('My Venues') }}" description="Manage your venue listings and their availability."
         :action-url="route('owner.venues.create')" action-label="Add venue" />
     <div class="cv-data-list">
 
 <div class="venue-page">
-    <x-admin.table-filters :action="route('owner.venues.index')">
-        <div class="cv-field cv-field--search">
-            <label for="owner-venues-index-search">Search</label>
-            <input type="search" placeholder="Venue name" id="owner-venues-index-search" name="search" value="{{ $filters['search'] ?? '' }}" maxlength="255">
+    <x-owner.filter-panel form-id="owner-venues-filters" :action="route('owner.venues.index')">
+        <div>
+            <label for="venue-search">{{ __('Venue name') }}</label>
+            <input id="venue-search" name="search" value="{{ $filters['search'] ?? '' }}" maxlength="255">
         </div>
-        <div class="cv-field">
-            <label for="owner-venues-index-status">Status</label>
-            <select id="owner-venues-index-status" name="status">
-                <option value="">All statuses</option>
+        <div>
+            <label for="venue-status">{{ __('Status') }}</label>
+            <select id="venue-status" name="status">
+                <option value="">{{ __('All statuses') }}</option>
                 @foreach (['pending', 'approved', 'rejected', 'inactive'] as $status)
                     <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
                 @endforeach
             </select>
         </div>
-    </x-admin.table-filters>
+        <div>
+            <label for="venue-sort">Date added</label>
+            <select id="venue-sort" name="sort">
+                <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>{{ __('Newest first') }}</option>
+                <option value="oldest" @selected(($filters['sort'] ?? '') === 'oldest')>{{ __('Oldest first') }}</option>
+            </select>
+        </div>
+    </x-owner.filter-panel>
 
         @if (session('success'))
     <p role="status">{{ session('success') }}</p>
@@ -39,10 +46,10 @@
             <colgroup><col style="width: 35%"><col style="width: 35%"><col style="width: 15%"><col style="width: 15%"></colgroup>
     <thead>
         <tr>
-            <th scope="col">Venue</th>
-            <th scope="col">Address</th>
-            <th scope="col">Status</th>
-            <th scope="col" class="admin-table-actions">Actions</th>
+            <th scope="col">{{ __('Venue') }}</th>
+            <th scope="col">{{ __('Address') }}</th>
+            <th scope="col">{{ __('Status') }}</th>
+            <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
         </tr>
     </thead>
     <tbody>
@@ -54,7 +61,7 @@
                 <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a class="admin-table-icon" href="{{ route('owner.venues.show', $venue) }}" aria-label="View" title="View"><x-admin.table-action-icon name="view" /></a>
-                    <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.venues.edit', $venue) }}" aria-label="Edit" title="Edit"><x-admin.table-action-icon name="edit" /></a>
+                    <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.venues.edit', $venue) }}" aria-label="{{ __('Edit') }}" title="{{ __('Edit') }}"><x-admin.table-action-icon name="edit" /></a>
                         </div>
                     </td>
             </tr>

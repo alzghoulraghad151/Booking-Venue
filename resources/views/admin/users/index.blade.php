@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Manage Users" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="Create user" />
+    <x-admin.list-heading title="{{ __('Manage Users') }}" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="{{ __('Create user') }}" />
     <div class="cv-data-list">
 
 
@@ -15,13 +15,13 @@
     <div class="admin-users-toolbar">
         <x-admin.table-filters :action="route('admin.users.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-users-index-search">Search</label>
+            <label for="admin-users-index-search">{{ __('Search') }}</label>
             <input type="search" placeholder="Name, email, or phone" id="admin-users-index-search" name="search" aria-label="Search users" value="{{ $filters['search'] }}">
         </div>
         <div class="cv-field">
-            <label for="admin-users-index-role">Role</label>
-            <select id="admin-users-index-role" name="role" aria-label="Role">
-                <option value="">All Roles</option>
+            <label for="admin-users-index-role">{{ __('Role') }}</label>
+            <select id="admin-users-index-role" name="role" aria-label="{{ __('Role') }}">
+                <option value="">{{ __('All Roles') }}</option>
                 <option value="organizer" @selected($filters['role'] === 'organizer')>
                     Organizer
                 </option>
@@ -34,8 +34,8 @@
             </select>
         </div>
         <div class="cv-field">
-            <label for="admin-users-index-status">Status</label>
-            <select id="admin-users-index-status" name="status" aria-label="Status">
+            <label for="admin-users-index-status">{{ __('Status') }}</label>
+            <select id="admin-users-index-status" name="status" aria-label="{{ __('Status') }}">
                 <option value="">All Statuses</option>
                 <option value="active" @selected($filters['status'] === 'active')>
                     Active
@@ -57,10 +57,10 @@
         <thead>
             <tr>
                 <th scope="col">User</th>
-                <th scope="col">Role</th>
-                <th scope="col">Status</th>
+                <th scope="col">{{ __('Role') }}</th>
+                <th scope="col">{{ __('Status') }}</th>
                 <th scope="col">Registered on</th>
-                <th scope="col" class="admin-table-actions">Actions</th>
+                <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
         </thead>
 
@@ -68,15 +68,15 @@
             @forelse ($users as $user)
                 <tr>
                     <td data-label="User" data-wide><x-admin.table-identity :name="$user->name" :subtitle="$user->email" :detail="$user->phone" /></td>
-                    <td data-label="Role"><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
-                    <td data-label="Status"><x-admin.table-status :status="$user->status" /></td>
+                    <td data-label="{{ __('Role') }}"><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
+                    <td data-label="{{ __('Status') }}"><x-admin.table-status :status="$user->status" /></td>
                     <td data-label="Registered on">{{ $user->created_at->format('d M Y') }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a class="admin-table-icon" href="{{ route('admin.users.show', $user) }}" aria-label="View {{ $user->name }}" title="View">
                                         <x-admin.table-action-icon name="view" />
                                     </a>
-                            <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="Edit">
+                            <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="{{ __('Edit') }}">
                                 <x-admin.table-action-icon name="edit" />
                             </a>
                             @if (auth()->id() !== $user->id && Route::has('admin.users.status'))
@@ -96,7 +96,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">No users found.</td>
+                    <td colspan="5">{{ __('No users found.') }}</td>
                 </tr>
             @endforelse
         </tbody>

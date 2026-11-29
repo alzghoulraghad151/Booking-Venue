@@ -1,6 +1,6 @@
 @extends('layouts.users')
 
-@section('title', 'Find your space')
+@section('title', __('Find your space'))
 
 @push('styles')
     <meta name="description" content="Find a venue for your next gathering. Explore event spaces by address and guest count with Convene.">
@@ -26,7 +26,7 @@
                 <p class="home-hero__intro">Private boardrooms, dining salons and gathering spaces across Jordan.</p>
                 <form id="landing-search" class="home-search" action="{{ route('spaces.search') }}" method="GET" aria-label="Search event spaces">
             <div class="home-search__location">
-                <label for="landing-address">Location / Address</label>
+                <label for="landing-address">{{ __('Location / Address') }}</label>
                 <div class="home-address">
                     <input id="landing-address" name="address" type="text" list="landing-locations" placeholder="Choose an address" autocomplete="street-address" required>
                     <datalist id="landing-locations">
@@ -42,10 +42,10 @@
                 </div>
             </div>
             <div class="home-search__guests">
-                <label for="landing-capacity">Number of guests</label>
+                <label for="landing-capacity">{{ __('Number of guests') }}</label>
                 <input id="landing-capacity" name="capacity" type="number" min="1" placeholder="Any group size">
             </div>
-            <button class="home-button home-button--dark" type="submit"><span class="material-symbols-outlined" aria-hidden="true">search</span> Search spaces</button>
+            <button class="home-button home-button--dark" type="submit"><span class="material-symbols-outlined" aria-hidden="true">search</span> {{ __('Search spaces') }}</button>
         </form>
                 <dl class="cv-stats">
                     <div><dt>Event spaces</dt><dd data-count="{{ collect($locations)->sum('space_count') }}">{{ collect($locations)->sum('space_count') }}</dd></div>
@@ -100,7 +100,7 @@
                             </div>
                         </a>
                     @empty
-                        <p class="home-empty">No venue addresses are available yet.</p>
+                        <p class="home-empty">{{ __('No venue addresses are available yet.') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -117,7 +117,7 @@
                 <p>Each venue brings together distinct spaces for different occasions.</p>
             </div>
 
-            <div class="home-carousel" data-home-carousel aria-label="Venues">
+            <div class="home-carousel" data-home-carousel aria-label="{{ __('Venues') }}">
                 <button class="home-carousel__arrow home-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Show previous venues">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
@@ -154,7 +154,7 @@
 
     <section class="home-section home-arrivals" aria-labelledby="home-latest-title" data-home-arrivals>
         <div class="home-section__heading home-section__heading--split">
-            <div><h2 id="home-latest-title">New spaces to discover</h2></div>
+            <div><h2 id="home-latest-title">{{ __('New spaces to discover') }}</h2></div>
             <a class="home-text-link" href="{{ route('spaces.search') }}">Explore all spaces <span aria-hidden="true">→</span></a>
         </div>
 
@@ -181,7 +181,7 @@
                             </div>
                         </article>
                     @empty
-                        <p class="home-empty">No active spaces have been added yet.</p>
+                        <p class="home-empty">{{ __('No active spaces have been added yet.') }}</p>
                     @endforelse
                 </div>
             </div>
@@ -214,7 +214,7 @@
                         <span class="home-occasion-card__go" aria-hidden="true">→</span>
                     </a>
                 @empty
-                    <p class="home-empty">No event types have available spaces yet.</p>
+                    <p class="home-empty">{{ __('No event types have available spaces yet.') }}</p>
                 @endforelse
             </div>
         </div>

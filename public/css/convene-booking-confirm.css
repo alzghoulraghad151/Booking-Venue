@@ -1,132 +1,185 @@
-/* Booking details / confirmation page (user side): "Dar & Brass" design.
-   Loaded only by public/bookings/create.blade.php, so the --bc-* tokens below stay local to this page.
-   Fonts (Playfair Display, Raleway) are linked from the Blade file, with safe fallbacks here. */
-:root {
-    --bc-primary: #0E1F38;
-    --bc-primary-hover: #233349;
-    --bc-on-primary: #F7F5F0;
-    --bc-accent: #9B414B;
-    --bc-brass: #DBBDBD;
-    --bc-bg: #F7F5F0;
-    --bc-card: #F7F5F0;
-    --bc-low: #F6F4EF;
-    --bc-container: #F0EEEA;
-    --bc-text: #0E1F38;
-    --bc-muted: #3B495C;
-    --bc-outline: #6F7885;
-    --bc-line: #C5C7C9;
-    --bc-error: #902A36;
-    --bc-success: #3E4B5E;
-    --bc-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-    --bc-body: 'Raleway', system-ui, -apple-system, 'Segoe UI', sans-serif;
+/* ==========================================================================
+   Convene · Booking details (public/bookings/create.blade.php)
+   Builds on convene-detail-pages.css (white page, cards, headings, buttons).
+   Left: date & time, then price + actions. Right: the selection (sticky).
+   ========================================================================== */
+
+.bc *, .bc *::before, .bc *::after { box-sizing: border-box; }
+.bc :is(h1, h2, p, dl, dd, ul, ol) { margin: 0; }
+.bc .sd-icon { width: 1.1em; height: 1.1em; flex-shrink: 0; vertical-align: -0.18em; }
+.bc [hidden] { display: none !important; }
+
+.bc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Hero (white, part of the page) ---------- */
+.bc-hero { padding: 40px 0 0; background: #FFFFFF; color: var(--cv-navy); }
+.bc-hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    align-items: end;
+    gap: 24px 56px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--cv-line);
 }
+.bc-hero__text { display: grid; gap: 10px; }
+.bc-hero h1 { color: var(--cv-navy) !important; font-size: clamp(32px, 3.4vw, 46px) !important; line-height: 1.1 !important; }
+.bc-hero__lead { max-width: 54ch; color: var(--cv-ink2); font-size: 16px; line-height: 1.6; }
 
-.bc-wrap h1, .bc-wrap h2, .bc-wrap p, .bc-wrap dl, .bc-wrap dd, .bc-wrap ul { margin: 0; }
-.site-main:has(> .bc-wrap) { background: var(--bc-bg); }
+/* Progress bar: the 3 real steps of the booking flow, joined by a thin line */
+.bc-progress { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+.bc-progress__step { position: relative; display: grid; justify-items: center; align-content: start; gap: 10px; padding: 0 6px; color: var(--cv-mute); font-size: 13.5px; font-weight: 500; line-height: 1.35; text-align: center; }
+.bc-progress__step + .bc-progress__step::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: calc(50% + 24px);
+    left: calc(-50% + 24px);
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cv-line-strong);
+}
+.bc-progress__step.is-done + .bc-progress__step::before { background: var(--cv-navy); }
+.bc-progress__dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid var(--cv-line-strong);
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: var(--cv-mute);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+.bc-progress__dot .sd-icon { width: 15px; height: 15px; vertical-align: 0; }
+.bc-progress__step.is-done { color: var(--cv-navy); }
+.bc-progress__step.is-done .bc-progress__dot { border-color: var(--cv-navy); background: var(--cv-navy); color: #FFFFFF; }
+.bc-progress__step.is-current { color: var(--cv-navy); font-weight: 700; }
+.bc-progress__step.is-current .bc-progress__dot { border-color: var(--cv-red); background: var(--cv-red); color: #FFFFFF; box-shadow: 0 0 0 5px var(--cv-red-soft); }
 
-/* Page */
-.bc-page { width: min(100% - 40px, 1160px); margin-inline: auto; padding-block: 20px 36px; display: grid; gap: 24px; }
+/* ---------- Body ---------- */
+.bc-body { display: grid; gap: 20px; padding: 28px 0 72px; }
 
-.bc-header { display: grid; gap: 6px; padding-bottom: 16px; border-bottom: 1px solid var(--bc-line); }
-.bc-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--bc-muted); }
-.bc-breadcrumb a { color: inherit; text-decoration: none; }
-.bc-breadcrumb a:hover { color: var(--bc-primary); }
-.bc-breadcrumb__current { color: var(--bc-accent); }
-.bc-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--bc-accent); }
-.bc-title { font: 500 32px/38px var(--bc-display); letter-spacing: -.25px; color: var(--bc-text); }
-.bc-subtitle { font-size: 16px; line-height: 26px; color: var(--bc-muted); }
-.bc-muted { color: var(--bc-muted); }
+.bc-alert { padding: 14px 18px; border: 1px solid; border-radius: 14px; font-size: 14px; }
+.bc-alert ul { margin: 0; padding-left: 18px; }
+.bc-alert--success { border-color: var(--cv-line-strong); background: var(--cv-tint); color: var(--cv-navy); }
+.bc-alert--error { border-color: rgba(138, 31, 44, 0.4); background: var(--cv-red-soft); color: var(--cv-red); }
 
-.bc-alert { padding: 12px 16px; border-radius: 6px; border: 1px solid; font-size: 14px; }
-.bc-alert ul { padding-left: 18px; }
-.bc-alert--success { background: #F1F0EB; border-color: #BABDC0; color: var(--bc-success); }
-.bc-alert--error { background: #F4F2ED; border-color: #DABCBC; color: var(--bc-error); }
+/* Two balanced columns: the left holds date/time AND the price, so it no longer ends early. */
+.bc-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 28px; align-items: start; }
+.bc-main { display: grid; gap: 20px; min-width: 0; }
+.bc-side { position: sticky; top: calc(var(--cv-header) + 20px); min-width: 0; }
 
-/* Two columns: form left, selected space + price right */
-.bc-layout { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
-.bc-col { display: grid; gap: 32px; min-width: 0; }
-.bc-col--side { gap: 24px; position: sticky; top: 104px; }
-
-.bc-panel { display: grid; gap: 24px; padding: 24px; background: var(--bc-card); border: 1px solid var(--bc-line); border-radius: 6px; }
-.bc-panel h2 { font: 600 24px/30px var(--bc-display); color: var(--bc-text); }
-.bc-panel-head { display: grid; gap: 4px; }
-.bc-panel-head .bc-muted { font-size: 14px; line-height: 22px; }
-.bc-panel-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
-
-/* Selected space */
-.bc-selection { padding: 0; gap: 0; overflow: hidden; }
-.bc-venue__image { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bc-container); }
-.bc-venue__image--empty { display: grid; place-items: center; font-size: 14px; color: var(--bc-muted); }
-.bc-venue__image[hidden] { display: none; }
-.bc-selection__body { display: grid; gap: 20px; padding: 24px; }
-.bc-venue { display: grid; gap: 4px; }
-.bc-venue .bc-muted { font-size: 14px; line-height: 22px; }
-
-.bc-info-list { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--bc-line); }
-.bc-info-item { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-.bc-info-item dt { flex: none; font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--bc-muted); }
-.bc-info-item dd { font-size: 14px; line-height: 22px; font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
-.bc-info-item .bc-muted { font-weight: 400; }
+.bc-card { padding: 26px 28px; }
+.bc-card__head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 22px; }
+.bc-card__icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 14px; background: var(--cv-red-soft); color: var(--cv-red); font-size: 21px; }
 
 /* Date and time */
-.bc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.bc-field { display: grid; gap: 6px; align-content: start; }
+.bc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
+.bc-field { display: grid; gap: 7px; align-content: start; }
 .bc-field--date { grid-column: 1 / -1; }
-.bc-field label { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--bc-muted); }
-.bc-field input {
-    width: 100%; min-height: 46px; padding: 10px 14px;
-    border: 1px solid var(--bc-line); border-radius: 4px;
-    background: var(--bc-bg); color: var(--bc-text);
-    font: 400 14px/22px var(--bc-body); font-variant-numeric: tabular-nums;
-    transition: border-color .12s ease-out, box-shadow .12s ease-out;
+.bc-field label { color: var(--cv-ink2); font-size: 13px; font-weight: 600; }
+/* Colours and states (hover, focus, disabled, error) come from convene-detail-pages.css. */
+.bc .bc-field input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
 }
-.bc-field-error { color: var(--bc-error); font-size: 13px; }
+.convene-site #site-content .bc .bc-field input { min-height: 52px; }
+.bc-field-error { color: var(--cv-red); font-size: 13px; font-weight: 600; }
 
 /* Price summary */
-.bc-pricing { gap: 16px; background: var(--bc-low); }
-.bc-price { display: grid; gap: 12px; }
-.bc-price__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 14px; line-height: 22px; }
-.bc-price__row dt { color: var(--bc-muted); }
-.bc-price__row dd { font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
-.bc-price__row--total { padding-top: 16px; border-top: 1px solid var(--bc-line); }
-.bc-price__row--total dt { font-size: 18px; line-height: 26px; font-weight: 600; color: var(--bc-text); }
-.bc-price__row--total dd { font: 600 24px/30px var(--bc-display); color: var(--bc-accent); }
-.bc-pricing > .bc-muted { font-size: 14px; line-height: 22px; }
+.bc-pricing { background: linear-gradient(180deg, #FFFFFF 0%, var(--cv-tint) 100%); }
+.bc-price { display: grid; gap: 0; }
+.bc-price__row { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 12px 0; border-bottom: 1px dashed var(--cv-line); font-size: 15px; }
+.bc-price__row:first-child { padding-top: 0; }
+.bc-price__row dt { display: grid; gap: 2px; color: var(--cv-ink2); }
+.bc-price__row dt small { color: var(--cv-mute); font-size: 12.5px; }
+.bc-price__row dd { margin: 0; color: var(--cv-navy); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.bc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 16px; padding: 18px 20px; border-radius: 16px; background: var(--cv-navy); color: var(--cv-ivory); }
+.bc-total > span { font-size: 15px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.bc-total strong { font: 500 34px/1 var(--cv-serif); font-variant-numeric: tabular-nums; }
+.bc-total small { font-family: var(--nv-body, sans-serif); font-size: 14px; font-weight: 600; opacity: .8; }
+.bc-hint { margin-top: 10px !important; color: var(--cv-ink2); font-size: 13.5px; font-weight: 600; }
+.bc-hint:empty { display: none; }
 
-/* Actions */
-.bc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.bc-button {
-    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 32px;
-    border: 1px solid transparent; border-radius: 9999px;
-    font: 600 13px/18px var(--bc-body); letter-spacing: .5px; text-transform: uppercase; text-decoration: none; cursor: pointer;
-    transition: background-color .12s ease-out, border-color .12s ease-out, color .12s ease-out;
+.bc-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.bc-actions .cv-btn--primary { flex: 1 1 240px; }
+.bc-actions .cv-btn--secondary { flex: 0 1 auto; }
+.bc-fine { display: flex; gap: 8px; margin-top: 14px !important; color: var(--cv-mute); font-size: 13px; line-height: 1.55; }
+.bc-fine .sd-icon { margin-top: 2px; }
+
+/* ---------- Selection card ---------- */
+.bc-space { overflow: hidden; }
+.bc-space__photo { aspect-ratio: 16 / 10; background: var(--cv-navy3); }
+.bc-space__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bc-space__nophoto { display: grid; place-items: center; height: 100%; color: rgba(247, 245, 240, 0.75); font-size: 14px; }
+.bc-space__body { display: grid; gap: 8px; padding: 22px 24px 24px; }
+.bc-space h2 { font-size: 24px !important; line-height: 1.2 !important; }
+.bc-space__venue { display: flex; align-items: center; gap: 6px; color: var(--cv-ink2); font-size: 14px; }
+.bc-facts { display: grid; margin-top: 10px !important; border-top: 1px solid var(--cv-line); }
+.bc-facts > div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--cv-line); }
+.bc-facts dt { display: inline-flex; align-items: center; gap: 8px; color: var(--cv-mute); font-size: 13.5px; white-space: nowrap; }
+.bc-facts dt .sd-icon { color: var(--cv-navy3); }
+.bc-facts dd { display: grid; justify-items: end; gap: 2px; margin: 0; color: var(--cv-navy); font-size: 14.5px; font-weight: 600; text-align: right; }
+.bc-facts dd small { color: var(--cv-mute); font-size: 12.5px; font-weight: 500; }
+.bc .bc-space__link { display: inline-flex; align-items: center; gap: 6px; justify-self: start; margin-top: 8px; color: var(--cv-red); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.bc .bc-space__link:hover { color: var(--cv-navy); }
+
+/* Phone action bar */
+.bc-mobilebar { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .bc-hero__inner { grid-template-columns: 1fr; }
+    .bc-progress { max-width: 560px; }
+    .bc-layout { grid-template-columns: 1fr; gap: 20px; }
+    .bc-side { position: static; order: -1; }   /* selection first: context, then date/time, then price */
+    .bc-space { display: grid; grid-template-columns: 220px minmax(0, 1fr); }
+    .bc-space__photo { aspect-ratio: auto; min-height: 100%; }
 }
-.bc-button--primary { background: var(--bc-primary); color: var(--bc-on-primary); }
-.bc-button--primary:hover { background: var(--bc-primary-hover); }
-.bc-button--quiet { background: var(--bc-bg); color: var(--bc-text); border-color: var(--bc-line); }
-.bc-button--quiet:hover { background: var(--bc-container); border-color: var(--bc-outline); }
 
+@media (max-width: 720px) {
+    .bc-hero { padding-top: 26px; }
+    .bc-hero__inner { gap: 22px; padding-bottom: 22px; }
+    .bc-hero__lead { font-size: 15px; }
+    .bc-progress__step { gap: 8px; padding: 0 2px; font-size: 12px; }
+    .bc-progress__dot { width: 28px; height: 28px; font-size: 12px; }
+    .bc-progress__step + .bc-progress__step::before { top: 13px; right: calc(50% + 20px); left: calc(-50% + 20px); }
+    .bc-body { padding: 20px 0 120px; }
+    .bc-card { padding: 20px; }
+    .bc-card__head { margin-bottom: 18px; }
+    .bc-fields { grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bc-space { display: block; }
+    .bc-space__photo { aspect-ratio: 21 / 9; }
+    .bc-space__body { padding: 18px 20px 20px; }
+    .bc-total strong { font-size: 28px; }
+    .bc-actions__confirm { display: none !important; }   /* the bottom bar carries Confirm on phones */
+    .bc-actions .cv-btn--secondary { flex: 1 1 100%; }
 
-@media (min-width: 768px) {
-    .bc-title { font-size: 36px; line-height: 42px; }
-    .bc-page { width: min(100% - 80px, 1160px); padding-block: 24px 40px; }
-    .bc-panel { padding: 32px; }
+    .bc-mobilebar {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        border-top: 1px solid var(--cv-line);
+        background: rgba(255, 255, 255, 0.97);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 -8px 24px rgba(14, 31, 56, 0.08);
+    }
+    .bc-mobilebar p { display: grid; color: var(--cv-mute); font-size: 12px; }
+    .bc-mobilebar strong { color: var(--cv-navy); font-size: 19px; font-variant-numeric: tabular-nums; }
+    .bc-mobilebar .cv-btn { min-height: 46px; padding: 10px 20px; font-size: 14.5px; }
 }
 
-/* Tablet and phone: one column, ordered selection -> date and time -> price -> actions. */
-@media (max-width: 900px) {
-    .bc-layout { display: flex; flex-direction: column; gap: 24px; }
-    .bc-col, .bc-col--side { display: contents; position: static; }
-    .bc-selection { order: 1; }
-    .bc-when { order: 2; }
-    .bc-pricing { order: 3; }
-    .bc-actions { order: 4; }
-}
-
-@media (max-width: 639px) {
+@media (max-width: 380px) {
     .bc-fields { grid-template-columns: 1fr; }
-    .bc-info-item { flex-direction: column; gap: 2px; }
-    .bc-info-item dd { text-align: left; }
-    .bc-actions { flex-direction: column; align-items: stretch; }
-    .bc-button { width: 100%; }
 }

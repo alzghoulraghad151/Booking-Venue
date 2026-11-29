@@ -12,19 +12,16 @@
     }
 
     const edit = document.querySelector('#management-edit-dialog');
-    const deletion = document.querySelector('#management-delete-dialog');
-    if (typeof edit?.showModal !== 'function' || !deletion) return;
+    // Delete/confirm prompts are handled by the shared convene-dialog.js (forms with data-delete-message).
+    if (typeof edit?.showModal !== 'function') return;
 
     const editBody = edit.querySelector('[data-edit-body]');
     const editTitle = edit.querySelector('h2');
     const content = document.querySelector('#admin-content');
-    const confirmButton = deletion.querySelector('[data-dialog-confirm]');
     let editTrigger;
     let editRequest;
     let originalUrl;
     let directReturnUrl;
-    let pendingDelete;
-    let confirmedForm;
 
     content.addEventListener('change', ({ target }) => {
         const dropdown = target.closest('[data-selection-dropdown]');
@@ -41,7 +38,7 @@
         dropdown.querySelector('summary').focus();
     });
 
-    for (const dialog of [edit, deletion]) {
+    for (const dialog of [edit]) {
         dialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
             button.addEventListener('click', () => dialog.close());
         });
@@ -99,12 +96,12 @@
             history.replaceState(history.state, '', link.href);
             renderEdit(document.adoptNode(page));
 
-            const preview = page.querySelector('script[data-venue-preview]');
-            if (preview) {
+            // Re-create the form's helper scripts (photos, map location) so they run inside the dialog.
+            page.querySelectorAll('script[data-venue-preview]').forEach((preview) => {
                 const script = document.createElement('script');
                 script.src = preview.src;
                 preview.replaceWith(script);
-            }
+            });
         } catch {
             if (!request.signal.aborted) location.assign(link.href);
         }
@@ -124,44 +121,4 @@
         else fallback?.focus();
     });
 
-    content.addEventListener('submit', (event) => {
-        const form = event.target;
-        if (!(form instanceof HTMLFormElement) || form === confirmedForm) return;
-        const button = event.submitter;
-        const confirmation = button?.hasAttribute('data-delete-message') ? button : form;
-        if (!confirmation.hasAttribute('data-delete-message')) return;
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        pendingDelete = { form, button };
-        const action = confirmation.dataset.deleteAction || 'Delete';
-        deletion.querySelector('h2').textContent = action === 'Delete' ? 'Confirm deletion' : action + '?';
-        confirmButton.textContent = action;
-        const primary = confirmation.dataset.deleteTone === 'primary';
-        confirmButton.classList.toggle('admin-button--primary', primary);
-        confirmButton.classList.toggle('admin-button--danger', !primary);
-        deletion.querySelector('#management-delete-message').textContent = confirmation.dataset.deleteMessage;
-        deletion.showModal();
-    }, true);
-
-    deletion.addEventListener('close', () => {
-        const button = pendingDelete?.button;
-        pendingDelete = undefined;
-        button?.focus();
-    });
-
-    confirmButton.addEventListener('click', () => {
-        if (!pendingDelete) return;
-        const { form, button } = pendingDelete;
-        confirmedForm = form;
-        // The inline confirmation remains available when JavaScript enhancement is unavailable.
-        const nativeConfirmation = form.onsubmit;
-        form.onsubmit = null;
-        deletion.close();
-        try {
-            form.requestSubmit(button || undefined);
-        } finally {
-            form.onsubmit = nativeConfirmation;
-            confirmedForm = undefined;
-        }
-    });
 })();

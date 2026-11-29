@@ -16,19 +16,19 @@
             @endif
             <dl class="cv-detail-facts">
                 <div>
-                    <dt>Price</dt>
+                    <dt>{{ __('Price') }}</dt>
                     <dd>{{ $package->price }} JOD</dd>
                 </div>
                 <div>
-                    <dt>Duration</dt>
+                    <dt>{{ __('Duration') }}</dt>
                     <dd>{{ $package->duration_minutes }} {{ Str::plural('minute', $package->duration_minutes) }}</dd>
                 </div>
                 <div>
-                    <dt>Guests</dt>
+                    <dt>{{ __('Guests') }}</dt>
                     <dd>{{ $package->min_guests }}–{{ $package->max_guests }}</dd>
                 </div>
                 <div>
-                    <dt>Status</dt>
+                    <dt>{{ __('Status') }}</dt>
                     <dd><x-admin.table-status :status="$package->is_active ? 'active' : 'inactive'" /></dd>
                 </div>
             </dl>
@@ -47,7 +47,7 @@
             </section>
 
             <section class="dashboard-panel" aria-labelledby="package-services">
-                <h2 id="package-services">Included Services</h2>
+                <h2 id="package-services">{{ __('Included Services') }}</h2>
                 <ul class="cv-detail-list">
                     @forelse ($package->items->whereNull('space_id') as $service)
                         <li>{{ $service->name }}</li>
@@ -58,7 +58,7 @@
             </section>
 
             <section class="dashboard-panel" aria-labelledby="package-event-types">
-                <h2 id="package-event-types">Event Types</h2>
+                <h2 id="package-event-types">{{ __('Event Types') }}</h2>
                 <ul class="cv-detail-list">
                     @forelse ($package->eventTypes as $eventType)
                         <li>{{ $eventType->name }}</li>
