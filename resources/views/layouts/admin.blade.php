@@ -45,8 +45,12 @@
     <link rel="stylesheet" href="{{ asset('css/convene-navy.css') }}?v={{ @filemtime(public_path('css/convene-navy.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-data-tables.css') }}?v={{ filemtime(public_path('css/convene-data-tables.css')) }}">
     <script src="{{ asset('js/convene-data-tables.js') }}?v={{ filemtime(public_path('js/convene-data-tables.js')) }}" defer></script>
+    @if (request()->routeIs('owner.*'))
+        <link rel="stylesheet" href="{{ asset('css/convene-owner-tables.css') }}?v={{ filemtime(public_path('css/convene-owner-tables.css')) }}">
+        <script src="{{ asset('js/convene-owner-tables.js') }}?v={{ filemtime(public_path('js/convene-owner-tables.js')) }}" defer></script>
+    @endif
 </head>
-<body class="convene-admin convene-admin-ui convene-dar-management{{ request()->routeIs('admin.dashboard', 'admin.users.*', 'admin.venues.*', 'admin.event-types.*', 'admin.reviews.*', 'admin.profile.*', 'admin.bookings.*', 'owner.*') ? ' admin-warm-actions' : '' }}">
+<body class="{{ request()->routeIs('owner.*') ? 'cv-owner-area ' : '' }}convene-admin convene-admin-ui convene-dar-management{{ request()->routeIs('admin.dashboard', 'admin.users.*', 'admin.venues.*', 'admin.event-types.*', 'admin.reviews.*', 'admin.profile.*', 'admin.bookings.*', 'owner.*') ? ' admin-warm-actions' : '' }}">
     <a class="admin-skip" href="#admin-content">Skip to content</a>
 
     @section('sidebar')

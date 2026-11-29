@@ -28,10 +28,10 @@ class OwnerDashboardController extends Controller
             'totalBookings' => (clone $bookings)->count(),
             'pendingBookings' => (clone $bookings)->where('status', 'pending')->count(),
             'pendingVenues' => (clone $venues)->where('status', 'pending')->count(),
-            'recentBookings' => $bookings->with('venue')
+            'recentBookings' => $bookings->with(['venue', 'customer'])
                 ->latest()
                 ->orderByDesc('id')
-                ->limit(8)
+                ->limit(6)
                 ->get(),
             'venuesAwaitingReview' => $venues->where('status', 'pending')
                 ->latest()
