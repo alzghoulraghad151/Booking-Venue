@@ -86,6 +86,132 @@
 .convene-admin-ui #admin-content .owner-editor fieldset label:has(input[type="checkbox"]) { margin: 0; }
 .convene-admin-ui #admin-content .owner-editor button[type="submit"] { justify-self: start; }
 .convene-admin-ui #admin-content .owner-editor [role="alert"] { margin: 4px 0 0; }
+
+.convene-admin-ui #admin-content :is(.package-editor--edit, .space-editor) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.package-editor--edit .package-name-field { grid-column: span 2; }
+.package-editor--edit > :is(fieldset, .package-form-wide, .management-edit-actions) { grid-column: 1 / -1; }
+.space-editor > :is(fieldset, .space-editor-wide, .management-edit-actions) { grid-column: 1 / -1; }
+
+.convene-admin-ui #admin-content .owner-editor :is(.package-field-hint, #space-images-hint) {
+    margin: 0;
+    color: var(--convene-sage);
+    font-size: .875rem;
+}
+
+.package-space-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 195px), 1fr));
+    gap: 6px;
+}
+
+.convene-admin-ui #admin-content .package-editor .package-choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    min-height: 34px;
+    color: var(--convene-navy);
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+
+.convene-admin-ui #admin-content .package-editor .package-choice input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--nv-wine, #8A1F2C);
+}
+
+.package-space-option {
+    padding: 6px 8px;
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 8px;
+}
+
+.package-space-option:hover { background: var(--dar-stone, var(--convene-cream)); }
+.package-space-option:has(input:checked) {
+    background: var(--nv-wine-soft, #EEE4E0);
+    border-color: var(--nv-wine, #8A1F2C);
+}
+
+.package-dropdown-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.package-dropdown {
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 10px;
+    background: var(--convene-white);
+}
+
+.package-dropdown summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border-radius: inherit;
+    cursor: pointer;
+    list-style: none;
+    overflow-wrap: anywhere;
+}
+
+.package-dropdown summary::-webkit-details-marker { display: none; }
+
+.package-dropdown summary::after {
+    content: "";
+    flex: 0 0 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.package-dropdown[open] summary::after { transform: translateY(2px) rotate(225deg); }
+
+.package-dropdown-options {
+    max-height: 12rem;
+    overflow-y: auto;
+    padding: 4px 6px;
+    border-top: 1px solid var(--admin-ui-border);
+}
+
+.package-dropdown-options .package-choice {
+    padding: 5px 6px;
+    border-radius: 6px;
+}
+
+.package-dropdown-options .package-choice:hover { background: var(--dar-stone, var(--convene-cream)); }
+.package-dropdown-options .package-choice:has(input:checked) { background: var(--nv-wine-soft, #EEE4E0); }
+
+.package-service-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    column-gap: 12px;
+}
+
+.package-service-row > div { flex: 1 1 190px; min-width: 0; }
+
+@media (max-width: 600px) {
+    .convene-admin-ui #admin-content :is(.package-editor--edit, .space-editor) { grid-template-columns: minmax(0, 1fr); }
+    .package-editor--edit .package-name-field { grid-column: auto; }
+}
+
 .convene-admin-ui #admin-content .owner-editor .owner-space-images {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));

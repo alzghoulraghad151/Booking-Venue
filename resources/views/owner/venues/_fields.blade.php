@@ -64,12 +64,18 @@
 </div>
 <fieldset class="venue-form-wide venue-photo-editor" data-venue-photos>
     <legend>{{ __('Venue photos') }}</legend>
-    <p class="venue-photo-hint">Choose 1–3 photos. JPEG, PNG or WebP, up to 2 MB each.</p>
+    <p class="venue-photo-hint">Select a photo to make it primary. Keep 1–3 photos (JPEG, PNG or WebP, up to 2 MB each).</p>
     <div data-photo-cards class="venue-photo-grid">
         @foreach ($venue?->images ?? [] as $image)
             <figure data-saved-photo="{{ $image->id }}">
-                <img src="{{ $image->image_url }}" alt="Venue photo {{ $loop->iteration }}">
-                <label><input type="radio" name="primary_image" value="saved:{{ $image->id }}" @checked($image->is_primary)> {{ __('Primary') }}</label>
+                <label class="venue-photo-choice">
+                    <input type="radio" name="primary_image" value="saved:{{ $image->id }}"
+                           aria-label="Make venue photo {{ $loop->iteration }} primary" @checked($loop->first)>
+                    <img src="{{ $image->image_url }}" alt="Venue photo {{ $loop->iteration }}">
+                    <span class="venue-photo-badge" aria-hidden="true">
+                        <span>Make primary</span><span>✓ Primary</span>
+                    </span>
+                </label>
             </figure>
         @endforeach
     </div>

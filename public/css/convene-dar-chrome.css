@@ -99,6 +99,10 @@
         align-items: stretch;
         max-height: calc(100dvh - 72px);
         overflow-y: auto;
+        overscroll-behavior: contain;
+        margin-top: 8px;
+        padding-block: 8px;
+        border-top: 1px solid rgba(14, 31, 56, .14);
     }
     .site-header--dar .site-menu-toggle:not([hidden])[aria-expanded="false"] + .site-navigation {
         display: none;

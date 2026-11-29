@@ -23,6 +23,21 @@
     let originalUrl;
     let directReturnUrl;
 
+    content.addEventListener('change', ({ target }) => {
+        const dropdown = target.closest('[data-selection-dropdown]');
+        if (!dropdown || !target.matches('input[type="checkbox"]')) return;
+        const selected = Array.from(dropdown.querySelectorAll('input:checked'), input => input.labels[0].textContent.trim());
+        dropdown.querySelector('[data-selection-summary]').textContent = selected.join(', ') || 'Select event types';
+    });
+
+    content.addEventListener('keydown', (event) => {
+        const dropdown = event.target.closest('[data-selection-dropdown][open]');
+        if (event.key !== 'Escape' || !dropdown) return;
+        event.preventDefault();
+        dropdown.open = false;
+        dropdown.querySelector('summary').focus();
+    });
+
     for (const dialog of [edit]) {
         dialog.querySelectorAll('[data-dialog-close]').forEach((button) => {
             button.addEventListener('click', () => dialog.close());
@@ -32,6 +47,7 @@
     function renderEdit(page) {
         editTitle.textContent = page.dataset.title;
         editBody.replaceChildren(page);
+        editBody.scrollTop = 0;
         editBody.setAttribute('aria-busy', 'false');
         page.querySelector('[aria-invalid="true"]')?.focus();
     }

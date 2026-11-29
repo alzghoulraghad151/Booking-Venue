@@ -270,7 +270,7 @@
 /* Facts (organizer, email, date...) */
 .owner-booking-page .bk-facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
     gap: 18px 24px;
     margin: 0;
     padding-top: 16px;
@@ -320,42 +320,68 @@
 .owner-booking-page .bk-summary-list dd.amount--negative { color: #8B212D; }
 .owner-booking-page .bk-summary-list dd.amount--positive { color: #4C5869; }
 
-/* Tables: no forced 1000px here, and they turn into cards on narrow screens */
-.convene-admin-ui .owner-booking-page .data-table { min-width: 0; }
+/* Match the management tables while keeping the details readable alongside earnings. */
 .owner-booking-page .bk-stack { container-type: inline-size; }
 
-@container (max-width: 640px) {
-    .owner-booking-page .bk-stack .data-table thead {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+.convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table {
+    min-width: 0;
+    table-layout: fixed;
+}
+
+.convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table :is(th, td) {
+    height: auto;
+    padding: 10px 12px;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table .bk-number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+.convene-admin #admin-content .owner-booking-page .bk-detail-table .cv-identity-subtitle:empty { display: none; }
+.owner-booking-page .bk-payment-amount { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.owner-booking-page .bk-payment-table .ob-reference-fallback { width: min(100%, 12rem); max-width: 100%; }
+.owner-booking-page .bk-payment-table .ob-reference-fallback[hidden] { display: none; }
+
+@container (max-width: 510px) {
+    .owner-booking-page .bk-detail-table colgroup { display: none; }
+    .owner-booking-page .bk-detail-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
-    .owner-booking-page .bk-stack .data-table,
-    .owner-booking-page .bk-stack .data-table tbody { display: block; }
-    .convene-admin-ui .owner-booking-page .bk-stack .data-table tbody tr {
+    .owner-booking-page .bk-detail-table,
+    .owner-booking-page .bk-detail-table tbody { display: block; }
+    .convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table tbody tr {
         display: grid;
-        gap: 6px;
-        margin-bottom: 12px;
-        padding: 12px 14px;
-        border: 1px solid var(--admin-ui-border);
-        border-radius: var(--admin-ui-radius, 6px);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 14px;
+        padding: 12px;
+        border-bottom: 1px solid var(--dt-line);
+        background: var(--dt-surface);
     }
-    .convene-admin-ui .admin-content .owner-booking-page .bk-stack .data-table tbody td {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        height: auto;
-        padding: 4px 0;
+    .convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table tbody tr:last-child { border-bottom: 0; }
+    .convene-admin.convene-admin-ui #admin-content .owner-booking-page .bk-detail-table tbody :is(td, td.bk-number) {
+        display: block;
+        padding: 0;
         border: 0;
-        text-align: right;
+        text-align: start;
     }
-    .owner-booking-page .bk-stack .data-table td[data-label]::before {
+    .owner-booking-page .bk-detail-table td:is([data-wide], [colspan]) { grid-column: 1 / -1; }
+    .owner-booking-page .bk-detail-table td[data-label]::before {
         content: attr(data-label);
-        flex: none;
-        color: var(--convene-sage);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--dt-muted);
         font-size: 11px;
-        font-weight: 700;
+        font-weight: 500;
         letter-spacing: .08em;
-        text-align: left;
         text-transform: uppercase;
     }
-    .owner-booking-page .bk-stack .data-table td[colspan] { display: block; text-align: left; }
 }

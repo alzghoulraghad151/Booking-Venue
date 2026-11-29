@@ -6,7 +6,7 @@
 @section('content')
     <h1>{{ __('Add Package') }}</h1>
 
-    <form class="admin-edit-form owner-editor management-create-grid" method="POST" action="{{ route('owner.packages.store') }}">
+    <form class="admin-edit-form owner-editor management-create-grid package-editor" method="POST" action="{{ route('owner.packages.store') }}">
         @csrf
 
         <div>
@@ -47,31 +47,7 @@
             <textarea id="description" name="description" rows="2">{{ old('description') }}</textarea>
         </div>
 
-        <fieldset @if ($spaces->isNotEmpty()) aria-describedby="space_ids_hint" @endif>
-            <legend>Eligible Spaces</legend>
-
-            @forelse ($spaces as $space)
-                <div>
-                    <label>
-                        <input type="checkbox" name="space_ids[]" value="{{ $space->id }}"
-                               @checked(in_array($space->id, (array) old('space_ids', [])))>
-                        {{ $space->name }}
-                    </label>
-                </div>
-            @empty
-                <p>No spaces available. Add a space first.</p>
-            @endforelse
-
-            @if ($spaces->isNotEmpty())
-            <p id="space_ids_hint">
-                Select at least one eligible space to make this package bookable.
-            </p>
-            @endif
-
-            @error('space_ids')
-                <p role="alert">{{ $message }}</p>
-            @enderror
-        </fieldset>
+        @include('owner.packages._eligible-spaces', ['checkedSpaces' => (array) old('space_ids', [])])
 
         <div>
             <label for="event_type_ids">{{ __('Event Types') }}</label>

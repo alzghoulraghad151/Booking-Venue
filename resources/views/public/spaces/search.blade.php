@@ -188,5 +188,5 @@
         <script type="module" src="{{ asset('js/space-search-summary-audio.js') }}"></script>
     @endif
     <script src="{{ asset('js/space-card-gallery.js') }}" defer></script>
-    <script src="{{ asset('js/space-favorites.js') }}" defer></script>
+    <script src="{{ asset('js/space-favorites.js') }}?v={{ filemtime(public_path('js/space-favorites.js')) }}" defer></script>
 @endpush

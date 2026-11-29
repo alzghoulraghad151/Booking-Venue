@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <div class="admin-record admin-review-detail">
+    <div class="admin-record admin-review-detail cv-detail-page">
         <header class="admin-record-header">
             <div>
                 <h1>Review for booking {{ $review->booking_id }}</h1>
@@ -16,18 +16,25 @@
             @endif
         </header>
 
-        <dl>
-            <dt>{{ __('Organizer') }}</dt>
-            <dd>{{ $review->booking?->customer?->name ?? 'Unavailable' }}</dd>
-            <dt>{{ __('Venue') }}</dt>
-            <dd>{{ $review->booking?->venue?->name ?? 'Unavailable' }}</dd>
-            <dt>{{ __('Rating') }}</dt>
-            <dd>{{ $review->rating }}</dd>
-            <dt>Reviewed on</dt>
-            <dd>{{ $review->created_at?->format('d M Y') ?? 'Unavailable' }}</dd>
-        </dl>
-
         <section class="dashboard-panel" aria-labelledby="review-comment">
+            <dl class="cv-detail-facts">
+                <div>
+                    <dt>{{ __('Organizer') }}</dt>
+                    <dd>{{ $review->booking?->customer?->name ?? 'Unavailable' }}</dd>
+                </div>
+                <div>
+                    <dt>{{ __('Venue') }}</dt>
+                    <dd>{{ $review->booking?->venue?->name ?? 'Unavailable' }}</dd>
+                </div>
+                <div>
+                    <dt>{{ __('Rating') }}</dt>
+                    <dd>{{ $review->rating }} out of 5</dd>
+                </div>
+                <div>
+                    <dt>Reviewed on</dt>
+                    <dd>{{ $review->created_at?->format('d M Y') ?? 'Unavailable' }}</dd>
+                </div>
+            </dl>
             <h2 id="review-comment">Organizer comment</h2>
             <p class="admin-review-comment">{{ filled($review->comment) ? $review->comment : 'No written comment was provided.' }}</p>
         </section>

@@ -16,7 +16,7 @@
             @include('owner.venues._fields', ['venue' => $venue ?? null])
             <x-admin.edit-actions :back-url="route('owner.venues.index')" save-label="{{ __('Add Venue') }}" />
         </form>
-        <script data-venue-preview src="{{ asset('js/venue-image-preview.js') }}" defer></script>
+        <script data-venue-preview src="{{ asset('js/venue-image-preview.js') }}?v={{ filemtime(public_path('js/venue-image-preview.js')) }}" defer></script>
         <script data-venue-preview src="{{ asset('js/venue-location.js') }}?v={{ @filemtime(public_path('js/venue-location.js')) }}" defer></script>
     </div>
 @endsection
