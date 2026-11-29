@@ -85,8 +85,8 @@
         </nav>
 
         {{-- ================= 1 · Gallery ================= --}}
-        <section class="sd-gallery sd-gallery--{{ min(5, max(1, $gallery->count())) }}" aria-label="{{ __('Photos of :space', ['space' => $space->name]) }}">
-            @forelse ($gallery->take(5) as $photo)
+        <section class="sd-gallery" aria-label="{{ __('Photos of :space', ['space' => $space->name]) }}">
+            @forelse ($gallery->take(1) as $photo)
                 <button type="button" class="sd-gallery__photo" data-gallery-open="{{ $loop->index }}"
                         aria-label="{{ __('Open photo :number of :count', ['number' => $loop->iteration, 'count' => $gallery->count()]) }}">
                     <img src="{{ $cl($photo, $loop->first ? 2000 : 1000) }}"
@@ -107,6 +107,19 @@
                 </button>
             @endif
         </section>
+
+        @if ($gallery->count() > 1)
+            <div class="sd-thumbs" aria-label="{{ __('All photos') }}">
+                @foreach ($gallery as $photo)
+                    <button type="button" class="sd-thumb" data-space-thumb="{{ $cl($photo, 1600) }}"
+                            data-photo-index="{{ $loop->index }}" aria-pressed="{{ $loop->first ? 'true' : 'false' }}"
+                            aria-label="{{ __('Open photo :number of :count', ['number' => $loop->iteration, 'count' => $gallery->count()]) }}"
+                            data-photo-alt="{{ __(':space — photo :number', ['space' => $space->name, 'number' => $loop->iteration]) }}">
+                        <img src="{{ $cl($photo, 240) }}" alt="" loading="lazy">
+                    </button>
+                @endforeach
+            </div>
+        @endif
 
         @if ($gallery->isNotEmpty())
             <dialog class="sd-lightbox" data-gallery-dialog aria-label="{{ __('All photos') }}">

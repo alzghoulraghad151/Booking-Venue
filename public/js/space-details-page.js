@@ -285,6 +285,21 @@
         if (!expand) document.getElementById('reviews')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
+    const mainPhoto = page.querySelector('.sd-gallery__photo img');
+    page.querySelectorAll('[data-space-thumb]').forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+            if (!mainPhoto) return;
+            mainPhoto.src = thumb.dataset.spaceThumb;
+            mainPhoto.alt = thumb.dataset.photoAlt;
+            const opener = mainPhoto.closest('[data-gallery-open]');
+            opener.dataset.galleryOpen = thumb.dataset.photoIndex;
+            opener.setAttribute('aria-label', thumb.getAttribute('aria-label'));
+            page.querySelectorAll('[data-space-thumb]').forEach((item) => {
+                item.setAttribute('aria-pressed', String(item === thumb));
+            });
+        });
+    });
+
     /* ---------- Dialogs: photos + package details ---------- */
     const gallery = page.querySelector('[data-gallery-dialog]');
     page.querySelectorAll('[data-gallery-open]').forEach((button) => {
