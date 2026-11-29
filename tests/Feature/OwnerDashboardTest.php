@@ -74,6 +74,7 @@ class OwnerDashboardTest extends TestCase
             ['booking_id' => 13, 'status' => 'paid', 'amount' => 900, 'paid_at' => '2026-11-18 10:00:00', 'created_at' => null],
             ['booking_id' => 14, 'status' => 'paid', 'amount' => 500, 'paid_at' => '2026-11-18 10:00:00', 'created_at' => null],
             ['booking_id' => 15, 'status' => 'pending', 'amount' => 70, 'paid_at' => null, 'created_at' => '2026-11-18 10:00:00'],
+            ['booking_id' => 16, 'status' => 'paid', 'amount' => 20, 'paid_at' => '2026-11-12 10:00:00', 'created_at' => null],
         ]);
 
         $this->signIn(1);
@@ -94,15 +95,15 @@ class OwnerDashboardTest extends TestCase
 
         $ranges = $response->viewData('financialRanges');
         $week = $ranges['7-days'];
-        $this->assertSame(17100, $week['overall']['currentTotal']);
-        $this->assertSame(4500, $week['overall']['previousTotal']);
+        $this->assertSame(10800, $week['overall']['currentTotal']);
+        $this->assertSame(1800, $week['overall']['previousTotal']);
         $this->assertSame(12000, $week['overall']['paidAmount']);
         $this->assertSame(['paid' => 1, 'pending' => 1, 'failed' => 0, 'refunded' => 0], $week['overall']['paymentCounts']);
         $this->assertSame(10800, $week['regions']['JO-AM']['currentTotal']);
-        $this->assertSame(6300, $week['regions']['JO-IR']['currentTotal']);
+        $this->assertSame(0, $week['regions']['JO-IR']['currentTotal']);
         $this->assertSame(0, $week['regions']['JO-AQ']['currentTotal']);
         $this->assertSame(0, $week['regions']['JO-AQ']['paidAmount']);
-        $this->assertSame(21600, $ranges['this-month']['overall']['currentTotal']);
+        $this->assertSame(12600, $ranges['this-month']['overall']['currentTotal']);
         $this->assertSame(0, $response->viewData('jordanMap')['regions']['JO-AQ']['total']);
 
         $this->signIn(2);

@@ -38,33 +38,21 @@ class DashboardFinancials
 
         $regionalDays = array_fill_keys(array_values($governorateCodes), $days);
 
-        $details = DB::table('booking_details')
-            ->join('bookings', 'bookings.id', '=', 'booking_details.booking_id')
-            ->leftJoin('venues', 'venues.id', '=', 'bookings.venue_id')
-            ->when($ownerId !== null, fn (Builder $query) => $query->where('venues.owner_id', $ownerId)->whereNull('venues.deleted_at'))
-            ->whereIn('bookings.status', ['confirmed', 'completed'])
-            ->where('booking_details.start_at', '>=', $firstDay->utc())
-            ->where('booking_details.start_at', '<=', $now->utc())
-            ->select('booking_details.start_at', 'booking_details.commission_amount', 'venues.address');
+        $entries = $ownerId === null
+            ? DB::table('booking_details')
+                ->join('bookings', 'bookings.id', '=', 'booking_details.booking_id')
+                ->leftJoin('venues', 'venues.id', '=', 'bookings.venue_id')
+                ->whereIn('bookings.status', ['confirmed', 'completed'])
+                ->whereBetween('booking_details.start_at', [$firstDay->utc(), $now->utc()])
+                ->select('booking_details.start_at as recorded_at', 'booking_details.commission_amount', 'venues.address')
+            : $this->ownerPaidPayments($firstDay, $now, $ownerId);
 
-        if ($ownerId !== null) {
-            $bookingDetails = DB::table('booking_details as sibling')
-                ->whereColumn('sibling.booking_id', 'booking_details.booking_id');
-
-            $details->addSelect('booking_details.total_price')
-                ->selectSub((clone $bookingDetails)->selectRaw('SUM(sibling.commission_amount)'), 'booking_commission')
-                ->selectSub($bookingDetails->whereColumn('sibling.id', '<', 'booking_details.id')->selectRaw('SUM(sibling.total_price)'), 'earlier_gross');
-        }
-
-        foreach ($details->cursor() as $detail) {
-            $date = CarbonImmutable::parse($detail->start_at, 'UTC')->setTimezone($today->timezone)->toDateString();
-            $platformShare = (int) round($detail->commission_amount * 100);
-            $amount = $ownerId === null
-                ? $platformShare
-                : $this->ownerProfit($detail, $platformShare);
+        foreach ($entries->cursor() as $entry) {
+            $date = CarbonImmutable::parse($entry->recorded_at, 'UTC')->setTimezone($today->timezone)->toDateString();
+            $amount = $ownerId === null ? (int) round($entry->commission_amount * 100) : $this->ownerProfit($entry);
             $days[$date]['amount'] += $amount;
 
-            $code = $this->governorateCode($detail->address ?? '', $governorateCodes);
+            $code = $this->governorateCode($entry->address ?? '', $governorateCodes);
             if ($code !== null) {
                 $regionalDays[$code][$date]['amount'] += $amount;
             }
@@ -93,18 +81,30 @@ class DashboardFinancials
         return $ranges;
     }
 
-    private function ownerProfit(object $detail, int $platformShare): int
+    private function ownerPaidPayments(CarbonImmutable $start, CarbonImmutable $end, int $ownerId): Builder
     {
-        $gross = (int) round($detail->total_price * 100);
+        $details = DB::table('booking_details')->whereColumn('booking_details.booking_id', 'payments.booking_id');
 
-        if ((float) $detail->booking_commission <= 0) {
-            // Allocate the legacy booking-level commission across details without losing cents to rounding.
-            $earlierGross = (int) round((float) $detail->earlier_gross * 100);
-            $rate = BookingPriceCalculator::COMMISSION_RATE / 100;
-            $platformShare = (int) round(($earlierGross + $gross) * $rate) - (int) round($earlierGross * $rate);
-        }
+        return DB::table('payments')
+            ->join('bookings', 'bookings.id', '=', 'payments.booking_id')
+            ->join('venues', 'venues.id', '=', 'bookings.venue_id')
+            ->where('venues.owner_id', $ownerId)
+            ->whereNull('venues.deleted_at')
+            ->where('payments.status', 'paid')
+            ->whereBetween('payments.paid_at', [$start->utc(), $end->utc()])
+            ->select('payments.paid_at as recorded_at', 'payments.amount', 'venues.address')
+            ->selectSub((clone $details)->selectRaw('SUM(total_price)'), 'booking_total')
+            ->selectSub($details->selectRaw('SUM(commission_amount)'), 'booking_commission');
+    }
 
-        return $gross - $platformShare;
+    private function ownerProfit(object $payment): int
+    {
+        $paid = (int) round($payment->amount * 100);
+        $rate = $payment->booking_total > 0 && $payment->booking_commission > 0
+            ? $payment->booking_commission / $payment->booking_total
+            : BookingPriceCalculator::COMMISSION_RATE / 100;
+
+        return max(0, $paid - (int) round($paid * $rate));
     }
 
     private function paymentsByPeriod(array $periods, array $governorateCodes, CarbonImmutable $now, ?int $ownerId): array
