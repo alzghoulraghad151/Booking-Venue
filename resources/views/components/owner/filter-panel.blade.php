@@ -4,7 +4,7 @@
     @if ($description)
         <header class="dashboard-panel-header owner-filter-header">
             <div>
-                <h2 id="{{ $formId }}-title">Search and filters</h2>
+                <h2 id="{{ $formId }}-title">{{ __('Search and filters') }}</h2>
                 <p class="dashboard-note">{{ $description }}</p>
             </div>
         </header>
@@ -12,8 +12,8 @@
     <form id="{{ $formId }}" class="owner-filter-form{{ $description ? '' : ' owner-filter-form--compact' }}" action="{{ $action }}" method="GET">
         {{ $slot }}
         <div class="owner-filter-actions">
-            <button class="admin-button admin-filter-submit" type="submit">Apply filters</button>
-            <a class="admin-filter-reset" href="{{ $action }}">Reset</a>
+            <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
+            <a class="admin-filter-reset" href="{{ $action }}">{{ __('Reset') }}</a>
         </div>
     </form>
 </section>

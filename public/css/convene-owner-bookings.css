@@ -9,8 +9,8 @@
 #admin-content .owner-bookings {
     --ob-ink: #0E1F38;
     --ob-ink-soft: #233349;
-    --ob-ivory: #F7F5F0;
-    --ob-stone: #F6F4EF;
+    --ob-ivory: #FFFFFF;
+    --ob-stone: #FFFFFF;
     --ob-stone-2: #F0EEEA;
     --ob-line: #C5C7C9;
     --ob-outline: #6F7885;
@@ -95,7 +95,7 @@
     font-weight: 600;
 }
 #admin-content .owner-bookings .alert--success { background: #F3F2ED; border-color: #B0B4B8; color: #2E3C51; }
-#admin-content .owner-bookings .alert--error { background: #F6F4EF; border-color: #D8B8B8; color: var(--ob-error-ink); }
+#admin-content .owner-bookings .alert--error { background: #FFFFFF; border-color: #D8B8B8; color: var(--ob-error-ink); }
 #admin-content .owner-bookings .alert ul { margin: 0; padding-inline-start: 18px; }
 
 /* ---------- Panels ---------- */
@@ -113,7 +113,7 @@
     gap: 0;
     padding: 0;
     overflow: hidden;
-    background: #F7F5F0;
+    background: #FFFFFF;
 }
 
 #admin-content .owner-bookings .ob-panel-head {
@@ -166,7 +166,7 @@
     padding: 9px 14px;
     border: 1px solid var(--ob-outline);
     border-radius: 4px;
-    background-color: #F7F5F0;
+    background-color: #FFFFFF;
     color: var(--ob-ink);
     font: 500 14px/1.5 var(--ob-body);
 }
@@ -201,15 +201,15 @@
 #admin-content .owner-bookings .ob-btn--primary { background: var(--ob-ink); border-color: var(--ob-ink); color: var(--ob-ivory); }
 #admin-content .owner-bookings .ob-btn--primary:not(:disabled):hover { background: var(--ob-ink-soft); border-color: var(--ob-ink-soft); }
 
-#admin-content .owner-bookings .ob-btn--danger { background: #F7F5F0; border-color: var(--ob-error); color: var(--ob-error-ink); }
-#admin-content .owner-bookings .ob-btn--danger:not(:disabled):hover { background: #F6F4EF; border-color: var(--ob-error-ink); }
+#admin-content .owner-bookings .ob-btn--danger { background: #FFFFFF; border-color: var(--ob-error); color: var(--ob-error-ink); }
+#admin-content .owner-bookings .ob-btn--danger:not(:disabled):hover { background: #FFFFFF; border-color: var(--ob-error-ink); }
 
 #admin-content .owner-bookings .ob-btn--text { padding-inline: 12px; background: transparent; color: var(--ob-brass); }
 #admin-content .owner-bookings .ob-btn--text:hover { background: var(--ob-stone-2); text-decoration: underline; text-underline-offset: 4px; }
 
 /* ---------- Tables ---------- */
 #admin-content .owner-bookings .ob-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
-#admin-content .owner-bookings .ob-table-wrap--inset { border: 1px solid var(--ob-line); border-radius: 4px; background: #F7F5F0; }
+#admin-content .owner-bookings .ob-table-wrap--inset { border: 1px solid var(--ob-line); border-radius: 4px; background: #FFFFFF; }
 
 #admin-content .owner-bookings .ob-table { width: 100%; border-collapse: collapse; text-align: start; }
 
@@ -269,13 +269,13 @@
     padding: 0;
     border: 1px solid var(--ob-line);
     border-radius: 999px;
-    background: #F7F5F0;
+    background: #FFFFFF;
     color: var(--ob-ink);
     font: 700 13px/1.4 var(--ob-body);
     text-decoration: none;
     transition: border-color 120ms ease-out, color 120ms ease-out;
 }
-#admin-content .owner-bookings .ob-icon-btn:hover { border-color: var(--ob-brass); color: var(--ob-brass); background: #F7F5F0; }
+#admin-content .owner-bookings .ob-icon-btn:hover { border-color: var(--ob-brass); color: var(--ob-brass); background: #FFFFFF; }
 #admin-content .owner-bookings .ob-icon-btn svg { width: 18px; height: 18px; flex: 0 0 18px; }
 #admin-content .owner-bookings .ob-icon-btn-label { display: none; }
 
@@ -336,11 +336,11 @@
     min-height: 36px;
     border-color: var(--ob-line);
     border-radius: 4px;
-    background: #F7F5F0;
+    background: #FFFFFF;
     color: var(--ob-ink);
     font: 700 13px/1.4 var(--ob-body);
 }
-#admin-content .owner-bookings .admin-pagination-links a:hover { border-color: var(--ob-brass); background: #F7F5F0; }
+#admin-content .owner-bookings .admin-pagination-links a:hover { border-color: var(--ob-brass); background: #FFFFFF; }
 #admin-content .owner-bookings .admin-pagination-links [aria-current="page"] { background: var(--ob-ink); border-color: var(--ob-ink); color: var(--ob-ivory); }
 #admin-content .owner-bookings .admin-pagination-links [aria-disabled="true"] { background: transparent; color: var(--ob-secondary); }
 

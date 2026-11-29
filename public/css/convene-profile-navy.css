@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Convene · My profile (account overview)
+   Two halves: navy overview on the left, ivory ledger of details on the right.
+   No cards, no avatar. Palette: navy #0E1F38, ivory #F7F5F0, red #8A1F2C (+ alpha).
+   ========================================================================== */
+
+.npf {
+    --navy: #0E1F38;
+    --ivory: #F7F5F0;
+    --red: #8A1F2C;
+    --hair: rgba(14, 31, 56, 0.1);
+    --hair-light: rgba(247, 245, 240, 0.14);
+    --mute: rgba(14, 31, 56, 0.62);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: calc(100vh - 72px);
+    min-height: calc(100svh - 72px);
+    background: var(--ivory);
+    color: var(--navy);
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+.convene-site .site-main:has(> .npf) { background: var(--ivory) !important; }
+.npf *, .npf *::before, .npf *::after { box-sizing: border-box; }
+.npf-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.npf [data-lucide], .npf svg.lucide { width: 18px; height: 18px; flex: none; stroke-width: 1.8; }
+
+/* ---------- Left: navy overview ---------- */
+.npf-left {
+    display: flex; flex-direction: column;
+    padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px);
+    background:
+        radial-gradient(60% 50% at 0% 100%, rgba(138, 31, 44, 0.22), transparent 70%),
+        var(--navy);
+    color: var(--ivory);
+}
+.npf-id { position: relative; padding-bottom: 26px; }
+.npf-eyebrow { margin: 0 0 10px; color: rgba(247, 245, 240, 0.6); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.convene-site .npf-name {
+    margin: 0; color: var(--ivory) !important;
+    font: 500 clamp(34px, 4.2vw, 56px)/1.08 'Playfair Display', 'Amiri', serif !important;
+    overflow-wrap: anywhere;
+}
+.npf-email { margin: 10px 0 0; color: rgba(247, 245, 240, 0.7); font-size: 15px; overflow-wrap: anywhere; }
+
+.npf-stats { display: grid; grid-template-columns: 1fr 1fr; margin: 30px 0 0; }
+.npf-stats > div { display: flex; flex-direction: column; padding: 22px 0 22px; }
+.npf-stats > div:nth-child(odd) { padding-inline-end: 24px; border-inline-end: 1px solid var(--hair-light); }
+.npf-stats > div:nth-child(even) { padding-inline-start: 24px; }
+.npf-stats > div:nth-child(-n+2) { border-bottom: 1px solid var(--hair-light); }
+.npf-stats dd { margin: 0; color: var(--ivory); font: 300 clamp(34px, 3.6vw, 48px)/1 'Unbounded', 'Alexandria', sans-serif; font-variant-numeric: tabular-nums; }
+.npf-stats dt { order: 2; margin-top: 8px; color: rgba(247, 245, 240, 0.62); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+
+.npf-links { display: flex; flex-direction: column; margin-top: 26px; border-top: 1px solid var(--hair-light); }
+.npf-links a {
+    display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 0 4px;
+    border-bottom: 1px solid var(--hair-light); color: var(--ivory); text-decoration: none; font-size: 15px;
+    transition: background .25s, padding .25s;
+}
+.npf-links a:hover { background: rgba(247, 245, 240, 0.05); padding-inline-start: 10px; }
+.npf-links a span { flex: 1; }
+.npf-links a b { margin-inline-start: 6px; padding: 1px 8px; border-radius: 999px; background: rgba(247, 245, 240, 0.14); font-size: 12px; font-weight: 600; }
+.npf-links a svg:last-child { opacity: .6; }
+html[dir="rtl"] .npf-links a svg:last-child { transform: scaleX(-1); }
+.npf-links__alert svg:first-child { color: var(--ivory); fill: var(--red); stroke: var(--red); }
+.npf-left :focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
+
+/* ---------- Right: ivory ledger ---------- */
+.npf-right { padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px); }
+.convene-site .npf-label {
+    margin: 0 0 6px; padding-top: 6px; color: var(--red) !important;
+    font: 600 12px/1.4 'IBM Plex Sans Arabic', sans-serif !important; letter-spacing: .16em; text-transform: uppercase;
+}
+.convene-site .npf-label + * { margin-top: 0; }
+.npf-row + .npf-label { margin-top: 34px; }
+
+.npf-row {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr) auto;
+    align-items: center; column-gap: 16px;
+    min-height: 64px; padding: 10px 0; margin: 0;
+    border-bottom: 1px solid var(--hair);
+}
+.npf-row__label { display: flex; align-items: center; gap: 10px; color: var(--mute); font-size: 13.5px; font-weight: 500; }
+.npf-row__label svg { color: var(--red); }
+.npf-row__value { min-width: 0; font-size: 16px; font-weight: 500; overflow-wrap: anywhere; }
+.npf-row__value[hidden] { display: none; }
+.npf-row__field { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.npf-row__field[hidden] { display: none; }
+.convene-site #site-content .npf input:not([type="hidden"]) {
+    flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 0 12px;
+    border: 0 !important; border-bottom: 1.5px solid var(--navy) !important; border-radius: 0 !important;
+    background: rgba(14, 31, 56, 0.04) !important; box-shadow: none !important;
+    color: var(--navy); font: 500 15px 'IBM Plex Sans Arabic', sans-serif;
+}
+.convene-site #site-content .npf input:focus { background: rgba(14, 31, 56, 0.07) !important; outline: none; }
+.npf-row.is-editing { background: rgba(14, 31, 56, 0.025); }
+.npf-row--static { grid-template-columns: 170px minmax(0, 1fr); }
+.npf-error { grid-column: 2 / -1; margin: 6px 0 0; color: var(--red); font-size: 13px; }
+.npf-error[hidden] { display: none; }
+
+.npf-icon {
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 1px solid var(--hair); border-radius: 50%; background: transparent; color: var(--navy); cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s;
+}
+.npf-icon[hidden] { display: none; }
+.npf-icon:hover { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.npf-icon--save { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.npf-icon--save:hover { background: var(--red); border-color: var(--red); }
+.npf-icon:disabled { opacity: .5; cursor: progress; }
+
+.npf-pill {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 0 18px; border: 1px solid rgba(14, 31, 56, 0.2); border-radius: 999px;
+    background: transparent; color: var(--navy); font: 600 13.5px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+    transition: background .25s, color .25s, border-color .25s;
+}
+.npf-pill[hidden] { display: none; }
+.npf-pill:hover { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.npf-pill--dark { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.npf-pill--dark:hover { background: var(--red); border-color: var(--red); }
+.npf-pill--red { border-color: var(--red); color: var(--red); }
+.npf-pill--red:hover { background: var(--red); border-color: var(--red); color: var(--ivory); }
+.npf-pill--red-solid { background: var(--red); border-color: var(--red); color: var(--ivory); }
+.npf-pill--red-solid:hover { background: var(--navy); border-color: var(--navy); }
+.npf-pill svg { width: 16px; height: 16px; }
+.npf-right :focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+
+.npf-subform { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; margin: 12px 0 6px; }
+.npf-subform[hidden] { display: none; }
+.npf-subform label { display: grid; gap: 6px; color: var(--mute); font-size: 12.5px; font-weight: 600; }
+.npf-subform .npf-hint { grid-column: 1 / -1; margin: 0; color: var(--mute); font-size: 12.5px; }
+.npf-subform .npf-error { grid-column: 1 / -1; margin: 0; }
+.npf-subform__actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; }
+.npf-row--danger { margin-top: 34px; border-top: 1px solid rgba(138, 31, 44, 0.35); border-bottom-color: rgba(138, 31, 44, 0.35); }
+.npf-row--danger .npf-row__label { color: var(--red); }
+.npf-row--danger .npf-row__value { color: var(--mute); font-size: 14px; font-weight: 400; }
+.npf-row--danger .npf-subform { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+
+/* ---------- Toast ---------- */
+.npf-toast {
+    position: fixed; left: 50%; bottom: 24px; z-index: 120;
+    margin: 0; padding: 11px 22px; border-radius: 999px;
+    background: var(--navy); color: var(--ivory); font-size: 14px; font-weight: 500;
+    box-shadow: 0 18px 40px rgba(14, 31, 56, 0.3);
+    transform: translate(-50%, 16px); opacity: 0; transition: transform .3s, opacity .3s;
+}
+.npf-toast.is-on { transform: translate(-50%, 0); opacity: 1; }
+.npf-toast[hidden] { display: none; }
+
+/* ---------- Stacked under 900px ---------- */
+@media (max-width: 899px) {
+    .npf { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .npf-left, .npf-right { padding: 28px 18px; }
+    .npf-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; min-height: 0; padding: 12px 0; }
+    .npf-row__label { grid-column: 1; grid-row: 1; }
+    .npf-row__value, .npf-row__field { grid-column: 1; grid-row: 2; }
+    .npf-row > .npf-icon, .npf-row > .npf-pill { grid-column: 2; grid-row: 1 / span 2; }
+    .npf-row--static { grid-template-columns: minmax(0, 1fr); }
+    .npf-error { grid-column: 1 / -1; }
+    .npf-subform { grid-template-columns: minmax(0, 1fr); }
+    .npf-subform__actions { justify-content: stretch; }
+    .npf-subform__actions .npf-pill { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .npf * , .npf-toast { transition: none !important; }
+}

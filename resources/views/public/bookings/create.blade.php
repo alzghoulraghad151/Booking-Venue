@@ -1,6 +1,6 @@
 @extends('layouts.users')
 
-@section('title', 'Booking details')
+@section('title', __('Booking details'))
 
 @push('styles')
     <link rel="stylesheet" href="{{ asset('css/convene-detail-pages.css') }}?v={{ @filemtime(public_path('css/convene-detail-pages.css')) }}">

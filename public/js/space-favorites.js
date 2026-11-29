@@ -24,7 +24,9 @@ document.querySelectorAll('.place-card__favorite-form').forEach((form) => {
             button.setAttribute('aria-pressed', String(isFavorite));
             button.setAttribute('aria-label', isFavorite ? 'Remove from favorites' : 'Add to favorites');
         } catch {
-            window.alert('Could not update your favorites. Please try again.');
+            window.convene?.alert
+                ? window.convene.alert({ title: 'Favourites not updated', message: 'Could not update your favourites. Please try again.' })
+                : console.error('Could not update your favourites.');
         } finally {
             pending = false;
             button.removeAttribute('aria-disabled');

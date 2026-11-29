@@ -1,12 +1,10 @@
 @extends('layouts.admin')
 
-@section('title', 'Reviews')
+@section('title', __('Reviews'))
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Reviews" description="Find organizer feedback and review ratings across venues." />
-    <div class="cv-data-list">
-
+    <x-admin.list-heading title="{{ __('Reviews') }}" description="Find organizer feedback and review ratings across venues." />
 
     @if (session('success'))
         <p role="status">{{ session('success') }}</p>
@@ -20,6 +18,12 @@
         </ul>
     @endif
 
+    <form action="{{ route('admin.reviews.index') }}" method="GET" class="admin-review-filters">
+        <label for="review-search">{{ __('Search reviews') }}</label>
+        <input id="review-search" type="search" name="search" value="{{ $search }}"
+               placeholder="Booking ID, organizer, venue, or comment" maxlength="100">
+        <label for="review-rating">{{ __('Rating') }}</label>
+        <select id="review-rating" name="rating">
     <x-admin.table-filters :action="route('admin.reviews.index')">
         <div class="cv-field cv-field--search">
             <label for="admin-reviews-index-search">Search</label>
@@ -33,12 +37,23 @@
                 <option value="{{ $value }}" @selected($rating === (string) $value)>{{ $value }}</option>
             @endforeach
         </select>
+        <label for="review-sort">{{ __('Sort by') }}</label>
+        <select id="review-sort" name="sort">
+            @foreach (['newest' => 'Newest first', 'oldest' => 'Oldest first', 'highest' => 'Highest rating', 'lowest' => 'Lowest rating'] as $value => $label)
+                <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+            @endforeach
+        </select>
+        <button type="submit" class="admin-button admin-filter-submit">{{ __('Apply filters') }}</button>
+        @if ($search !== '' || $rating !== '' || $sort !== 'newest')
+            <a class="admin-button admin-button--text" href="{{ route('admin.reviews.index') }}">{{ __('Clear filters') }}</a>
+        @endif
+    </form>
         </div>
     </x-admin.table-filters>
 
     <section id="reviews" class="dashboard-panel" aria-labelledby="reviews-title">
         <header class="dashboard-panel-header">
-            <h2 id="reviews-title">Venue Reviews</h2>
+            <h2 id="reviews-title">{{ __('Venue Reviews') }}</h2>
             <p class="dashboard-badge">Overall average: {{ $averageRating === null ? 'No ratings yet' : number_format($averageRating, 1) }}</p>
         </header>
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-labelledby="reviews-title">
@@ -46,13 +61,13 @@
             <colgroup><col style="width: 10%"><col style="width: 19%"><col style="width: 22%"><col style="width: 9%"><col style="width: 10%"><col style="width: 18%"><col style="width: 12%"></colgroup>
                 <thead>
                     <tr>
-                        <th scope="col">Booking</th>
-                        <th scope="col">Organizer</th>
-                        <th scope="col">Venue</th>
-                        <th scope="col">Rating</th>
-                        <th scope="col" class="admin-review-comment-column">Comment</th>
+                        <th scope="col">{{ __('Booking') }}</th>
+                        <th scope="col">{{ __('Organizer') }}</th>
+                        <th scope="col">{{ __('Venue') }}</th>
+                        <th scope="col">{{ __('Rating') }}</th>
+                        <th scope="col" class="admin-review-comment-column">{{ __('Comment') }}</th>
                         <th scope="col">Reviewed on</th>
-                        <th scope="col" class="admin-table-actions">Actions</th>
+                        <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>

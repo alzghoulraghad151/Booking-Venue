@@ -6,9 +6,9 @@
     --ia-ink: #0E1F38;
     --ia-ink-hover: #233349;
     --ia-accent: #9B414B;
-    --ia-bg: #F7F5F0;
-    --ia-card: #F7F5F0;
-    --ia-low: #F6F4EF;
+    --ia-bg: #FFFFFF;
+    --ia-card: #FFFFFF;
+    --ia-low: #FFFFFF;
     --ia-container: #F0EEEA;
     --ia-text: #0E1F38;
     --ia-muted: #3B495C;
@@ -113,7 +113,7 @@
     border: 0;
     border-radius: 999px;
     background: var(--ia-ink);
-    color: #F7F5F0;
+    color: #FFFFFF;
     font: 600 13px/18px var(--ia-body);
     letter-spacing: .06em;
     text-transform: uppercase;

@@ -1,7 +1,7 @@
 :is(.site-bookings, .account-page:has(:is(.account-profile, .account-settings)), .favourites-page) {
     --booking-ink: #0E1F38;
-    --booking-ivory: #F7F5F0;
-    --booking-stone: #F6F4EF;
+    --booking-ivory: #FFFFFF;
+    --booking-stone: #FFFFFF;
     --booking-brass: #9B414B;
     --booking-border: #C5C7C9;
     --booking-muted: #556070;
@@ -23,12 +23,12 @@
 .convene-site .site-main:has(> :is(.account-page:has(:is(.account-profile, .account-settings)), .favourites-page)),
 .account-page:has(:is(.account-profile, .account-settings)),
 .favourites-page {
-    background: var(--booking-ivory, #F7F5F0);
+    background: var(--booking-ivory, #FFFFFF);
 }
 
 .convene-site .site-main:has(> .site-bookings) {
     flex-grow: 0;
-    background: #F7F5F0;
+    background: #FFFFFF;
 }
 
 .site-bookings .site-bookings-heading,
@@ -74,7 +74,7 @@
 .site-bookings :is(.site-booking-card, .site-bookings-empty) {
     border-color: var(--booking-border);
     border-radius: 6px;
-    background: #F7F5F0;
+    background: #FFFFFF;
     padding: 24px;
 }
 
@@ -122,7 +122,7 @@
 .site-booking-payment { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .site-booking-payment small { color: var(--booking-muted); }
 .site-bookings .site-review-form { margin: 0; padding: 12px; max-width: 100%; background: transparent; }
-.site-bookings .site-review-form :is(select, textarea) { border-color: var(--booking-border); border-radius: 4px; background: #F7F5F0; }
+.site-bookings .site-review-form :is(select, textarea) { border-color: var(--booking-border); border-radius: 4px; background: #FFFFFF; }
 .site-bookings .site-review-form [aria-invalid="true"] { border-color: #902A36; }
 
 .site-bookings .site-button {
@@ -183,14 +183,14 @@
 }
 
 .account-content.account-profile form:has(input[name="_method"][value="DELETE"]) button {
-    background: #F7F5F0;
+    background: #FFFFFF;
     color: var(--booking-ink);
 }
 
 .account-content.account-settings .settings-card button[type="submit"] {
     border-color: #8C222F;
     background: #8C222F;
-    color: #F7F5F0;
+    color: #FFFFFF;
 }
 
 .account-settings .settings-card p { color: var(--booking-muted); }

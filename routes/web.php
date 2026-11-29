@@ -155,3 +155,7 @@ require __DIR__ . '/zaid.php';
 require __DIR__ . '/omar.php';
 require __DIR__ . '/yousef.php';
 require __DIR__.'/shatha_routes.php';
+
+Route::post('/locale/{locale}', \App\Http\Controllers\LocaleController::class)
+    ->whereIn('locale', ['en', 'ar'])
+    ->name('locale.update');

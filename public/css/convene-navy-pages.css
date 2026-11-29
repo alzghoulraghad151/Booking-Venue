@@ -31,13 +31,6 @@
         #0E1F38;
     color: #F7F5F0;
 }
-.nvp-band::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 7px;
-    background: var(--nv-sh) center / 220px repeat;
-}
 .nvp-eyebrow {
     display: inline-flex;
     align-items: center;
@@ -272,7 +265,6 @@
     background: #0E1F38; color: #F7F5F0 !important;
     font: 500 24px/1.2 var(--nv-serif) !important;
 }
-.nvp-space .space-booking-options__heading::after { content: ""; position: absolute; inset: auto 0 0; height: 5px; background: var(--nv-sh) center / 200px repeat; }
 .nvp-space .space-booking-options > :is(section, p) { margin: 0; padding: 14px 24px 4px; }
 .nvp-space .space-booking-options section h2 {
     margin: 0 0 8px; color: #8A1F2C;
@@ -340,7 +332,6 @@
 }
 .convene-site dialog[open] { animation: nvp-pop .35s var(--nv-ease, ease) both; }
 @keyframes nvp-pop { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-.convene-site dialog::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: var(--nv-sh) center / 200px repeat; }
 .convene-site dialog::backdrop { background: rgba(14, 31, 56, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .convene-site dialog :is(h2, h3) { margin: 0 0 10px; font: 500 26px/1.2 var(--nv-serif) !important; }
 .convene-site dialog h4 { margin: 18px 0 8px; color: #8A1F2C; font: 600 12px var(--nv-body); letter-spacing: .1em; text-transform: uppercase; }
@@ -357,21 +348,12 @@
 
 
 /* ---------- My bookings + account: navy band behind the heading ---------- */
-.convene-site .site-main:has(> :is(.site-bookings, .account-page, .favourites-page)) { background: #EBEAE7 !important; }
-.convene-site :is(.site-bookings, .account-page, .favourites-page) { position: relative; isolation: isolate; }
-.convene-site :is(.site-bookings, .account-page, .favourites-page)::before {
-    content: ""; position: absolute; z-index: -1;
-    top: 0; left: 50%; width: 100vw; height: 230px; transform: translateX(-50%);
-    background:
-        radial-gradient(40% 90% at 0% 100%, rgba(138, 31, 44, 0.28), transparent 70%) top / 100% calc(100% - 7px) no-repeat,
-        linear-gradient(#0E1F38, #0E1F38) top / 100% calc(100% - 7px) no-repeat,
-        var(--nv-sh) center / 220px repeat;
-}
+.convene-site .site-main:has(> .account-page) { background: linear-gradient(#0E1F38 230px, #EBEAE7 230px); }
 .convene-site .site-bookings { padding-top: 46px !important; }
-.convene-site .site-bookings-heading { margin-bottom: 40px !important; color: #F7F5F0; }
-.convene-site .site-bookings-heading h1 { color: #F7F5F0 !important; font: 500 clamp(32px, 4vw, 52px)/1.1 var(--nv-serif) !important; }
-.convene-site .site-bookings-heading p { color: rgba(247, 245, 240, 0.75) !important; }
-.convene-site .site-bookings-eyebrow { color: rgba(247, 245, 240, 0.7) !important; letter-spacing: .14em !important; }
+.convene-site .site-bookings-heading { margin-bottom: 24px !important; color: #0E1F38; }
+.convene-site .site-bookings-heading h1 { color: #0E1F38 !important; font: 500 clamp(32px, 4vw, 52px)/1.1 var(--nv-serif) !important; }
+.convene-site .site-bookings-heading p { color: #4A5663 !important; }
+.convene-site .site-bookings-eyebrow { color: #4A5663 !important; letter-spacing: .14em !important; }
 .convene-site .site-booking-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 18px !important; }
 .convene-site .site-booking-card { align-content: start; border: 0 !important; border-radius: 22px !important; background: #F7F5F0 !important; padding: 22px 24px !important; box-shadow: 0 10px 30px rgba(14, 31, 56, 0.08) !important; }
 .convene-site .site-booking-card h2 { font: 500 24px/1.2 var(--nv-serif) !important; }

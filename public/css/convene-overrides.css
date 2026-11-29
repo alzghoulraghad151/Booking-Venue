@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Convene · overrides (loaded last by layouts/users and layouts/admin)
+   1. No decorative shemagh lines or bands anywhere (the logo mark stays).
+   2. White page backgrounds instead of ivory; navy stays for bars, bands and buttons.
+   These rules live here, rather than in the stylesheets below, because those files
+   have someone else's uncommitted edits: convene-navy.css, convene-navy-home.css,
+   convene-navy-pages.css, convene-bookings-ledger.css, convene-profile-navy.css,
+   convene-dar-chrome.css, favourites.css, personal-details.css.
+   ========================================================================== */
+
+/* ---------- 2. Palette: ivory is no longer a background colour ---------- */
+:root {
+    --nv-cream: #FFFFFF;
+    --nv-ground: #FFFFFF;
+    --color-white: #FFFFFF;
+    --color-cream: #FFFFFF;
+    --dar-brass-ivory: #FFFFFF;
+    --dar-brass-surface: #FFFFFF;
+    --places-cream: #FFFFFF;
+    --places-white: #FFFFFF;
+    --home-paper: #FFFFFF;
+    --bc-bg: #FFFFFF;
+    --ia-bg: #FFFFFF;
+    --nv-tint: rgba(14, 31, 56, 0.05);   /* hover / section tint on white */
+}
+.convene-site :is(.site-header--dar, .site-footer--dar) { --dar-ivory: #FFFFFF; }
+.convene-site.convene-site :is(.site-bookings, .account-page, .favourites-page) { --booking-ivory: #FFFFFF; }
+.convene-admin.convene-admin, .convene-admin.convene-dar-management { --convene-white: #FFFFFF; --dar-ivory: #FFFFFF; }
+#admin-content :is(.admin-bookings, .owner-bookings) { --ob-ivory: #FFFFFF; }
+.convene-site .nbl { --ivory: #FFFFFF; }
+.convene-site .npf { --ivory: #FFFFFF; }
+.convene-site .nvp { --nvp-ivory: #FFFFFF; --nvp-ground: #FFFFFF; }
+
+/* Page backgrounds */
+body.convene-site, body.convene-admin,
+.convene-site > .site-main,
+.convene-site .site-main:has(> :is(.nbl, .npf, .site-bookings, .favourites-page)),
+.convene-site .site-main:has(> .account-page),
+.places-page, .space-details-page, .auth-page, .favourites-page,
+#admin-content, .convene-site .bc-wrap,
+.nvh, .nvh-cities, .nvh-types, .nvp, .nbl, .npf, .npf-right { background: #FFFFFF !important; }
+
+/* Panels and rows that were ivory on ivory: white with a hairline so they still separate */
+.convene-site :is(.nvp-panel, .nvp-card, .nvp-voice, .nvp-empty, .nvp-note, .site-booking-card, .site-bookings-empty,
+    .places-empty, .place-card, .bc-panel, .account-nav,
+    .account-content > :is(section, form):not(.profile-heading), .account-profile > :is(section, form)) {
+    background: #FFFFFF !important;
+    box-shadow: 0 0 0 1px rgba(14, 31, 56, 0.08), 0 8px 24px rgba(14, 31, 56, 0.06) !important;
+}
+.convene-site :is(.site-booking-facts, .site-booking-notice) { background: #FFFFFF !important; }
+.convene-site .nvp .nvb-form, .convene-site .nvp-space .space-booking-options { background: #FFFFFF; }
+.convene-site .package-option { background: #FFFFFF !important; }
+.convene-site .nvp-space .nvb-tile .layout-option__card { background: #FFFFFF; }
+
+/* Hover tints that used ivory now use a faint navy tint */
+.nvp-pill:hover, .nvh-pill:hover, .nvh-card__more:hover,
+.places-pagination a:hover, .site-header--dar .site-account-link:hover { background: var(--nv-tint) !important; color: #0E1F38 !important; }
+.convene-site .account-nav a:not([aria-current="page"]):hover { background: var(--nv-tint) !important; }
+.nvh-ic, .nvh-mic:hover { background: var(--nv-tint) !important; }
+
+/* Dialogs and side panels get white bodies */
+.convene-site dialog, .convene-site .nbl-dlg, .convene-site dialog.nbr-panel, .management-dialog { background: #FFFFFF !important; }
+.convene-site .nbl-dlg__close { background: #FFFFFF !important; }
+.nbr-foot { background: #FFFFFF !important; }
+.convene-site dialog li { background: var(--nv-tint) !important; }
+
+/* Home: section backgrounds */
+.nvh-types { background: #FFFFFF !important; }
+.nvh-recs { background: #FFFFFF; }
+
+/* ---------- 1. No decorative shemagh lines, bands or edges ---------- */
+.nvh-band, .nvh-mq { display: none !important; }
+:is(.nvp-band, .nbl-band, .npf-id, .nbr-head, .nvb-head, .site-footer--dar, .auth-visual,
+    .convene-dar-management .admin-sidebar, .nvp-space .space-booking-options__heading)::after,
+:is(.site-footer--dar, .nbl-dlg, .convene-site dialog)::before {
+    background-image: none !important;
+    content: none !important;
+}
+.convene-site dialog::before { display: none !important; }
+.convene-site :is(.site-bookings, .account-page, .favourites-page)::before { background: #0E1F38 !important; }
+.nvp-eyebrow::before { display: none !important; }
+.nvp-voice__mark { background: #8A1F2C !important; box-shadow: none !important; }
+/* Home: mic button, city rings and the Nashmi avatar ring use solid colours instead of the texture */
+.nvh-mic i { background: #8A1F2C !important; box-shadow: none !important; }
+.nvh-ph { background: #0E1F38 !important; }
+.nvh .nvh-face { background: #8A1F2C !important; }
+.nvh-brandmk i { background: #8A1F2C !important; }

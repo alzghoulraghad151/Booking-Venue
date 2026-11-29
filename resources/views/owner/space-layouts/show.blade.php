@@ -14,6 +14,6 @@
     <p>Event Types: {{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</p>
     </section>
 
-    <a class="admin-button admin-button--navy" href="{{ route('owner.space-layouts.index') }}">Back to Space Layouts</a>
+    <a class="admin-button admin-button--navy" href="{{ route('owner.space-layouts.index') }}">{{ __('Back to Space Layouts') }}</a>
     </div>
 @endsection
