@@ -8,7 +8,7 @@
 }
 
 #admin-content h1:has(+ .admin-description) { margin-bottom: 0; }
-#admin-content h1 + .admin-description { margin-top: var(--admin-title-description-gap); }
+#admin-content :is(h1, .admin-title-row) + .admin-description { margin-top: var(--admin-title-description-gap); }
 #admin-content .admin-description--page { margin-bottom: 16px; }
 #admin-content .admin-record > .admin-description,
 #admin-content .dashboard-quick-actions > .admin-description,

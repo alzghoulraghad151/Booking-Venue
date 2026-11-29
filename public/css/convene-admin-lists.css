@@ -213,11 +213,6 @@
 }
 
 .admin-list-heading {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 16px;
     margin-bottom: 16px;
 }
 

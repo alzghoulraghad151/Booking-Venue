@@ -4,7 +4,9 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <h1>{{ __('Add Package') }}</h1>
+    <x-admin.title-row>
+        <h1>{{ __('Add Package') }}</h1>
+    </x-admin.title-row>
 
     <form class="admin-edit-form owner-editor management-create-grid package-editor" method="POST" action="{{ route('owner.packages.store') }}">
         @csrf

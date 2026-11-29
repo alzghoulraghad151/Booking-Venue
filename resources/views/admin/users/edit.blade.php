@@ -5,7 +5,9 @@
 
 @section('content')
     <div class="admin-record">
-        <h1>{{ __('Edit user') }}</h1>
+        <x-admin.title-row>
+            <h1>{{ __('Edit user') }}</h1>
+        </x-admin.title-row>
         @include('admin.users._form', ['user' => $user, 'editing' => true])
     </div>
 @endsection

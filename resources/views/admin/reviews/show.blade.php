@@ -7,7 +7,9 @@
     <div class="admin-record admin-review-detail cv-detail-page">
         <header class="admin-record-header">
             <div>
-                <h1>{{ __('Review for booking :id', ['id' => $review->booking_id]) }}</h1>
+                <x-admin.title-row>
+                    <h1>{{ __('Review for booking :id', ['id' => $review->booking_id]) }}</h1>
+                </x-admin.title-row>
                 <p class="admin-description">{{ __('Read the organizer’s feedback and review the linked booking.') }}</p>
             </div>
             <a class="admin-button admin-button--outline" href="{{ route('admin.reviews.index') }}">{{ __('Back to reviews') }}</a>

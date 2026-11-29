@@ -18,10 +18,14 @@
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
                     {{ __('Back to bookings') }}
                 </a>
-                <h1>@yield('title')</h1>
+                <x-admin.title-row>
+                    <h1>@yield('title')</h1>
+                    <x-slot:actions>
+                        <span class="status-badge status-badge--{{ $booking->status }} ob-status-lg">{{ __(ucfirst($booking->status)) }}</span>
+                    </x-slot:actions>
+                </x-admin.title-row>
                 <p class="ob-subtitle">@yield('subtitle')</p>
             </div>
-            <span class="status-badge status-badge--{{ $booking->status }} ob-status-lg">{{ __(ucfirst($booking->status)) }}</span>
         </div>
 
         @if (session('success'))
