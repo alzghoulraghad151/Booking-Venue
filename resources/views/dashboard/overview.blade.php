@@ -20,7 +20,7 @@
         <header class="convene-dashboard-header">
             <div>
                 <h2 id="dashboard-insights-title">{{ __('Dashboard Insights') }}</h2>
-                <p>{{ __($isOwner ? 'Profit after platform commission' : 'Commission by booking start') }} · <span data-revenue-scope>{{ __('All governorates') }}</span> · <span data-current-dates>{{ $range['currentDates'] }}</span> {{ __('· Jordan time') }}</p>
+                <p>{{ __($isOwner ? 'Paid amounts after platform commission' : 'Commission by booking start') }} · <span data-revenue-scope>{{ __('All governorates') }}</span> · <span data-current-dates>{{ $range['currentDates'] }}</span> {{ __('· Jordan time') }}</p>
             </div>
             <div class="convene-revenue-filter">
                 <label for="revenue-date-range">{{ __('Date range') }}</label>
@@ -62,7 +62,7 @@
             <span data-current-dates>{{ $range['currentDates'] }}</span>
             <span data-previous-dates>{{ $range['previousDates'] }}</span>
         </div>
-        <p class="convene-revenue-note"><span data-revenue-grouping hidden>{{ __('Bars group up to five days.') }} </span>{{ __($isOwner ? 'Confirmed and completed bookings by start date in Jordan time.' : 'Based on booking start, Jordan time.') }} {{ __('Includes today so far.') }}</p>
+        <p class="convene-revenue-note"><span data-revenue-grouping hidden>{{ __('Bars group up to five days.') }} </span>{{ __($isOwner ? 'Based on customer payment date, Jordan time.' : 'Based on booking start, Jordan time.') }} {{ __('Includes today so far.') }}</p>
         <div class="convene-revenue-plot">
             <ul class="convene-revenue-axis" aria-label="{{ __($financialLabel) }} axis in JOD">
                 @foreach ($totals['axisTicks'] as $tick)
@@ -150,11 +150,11 @@
                 <button type="button" class="convene-bookings-reset" data-booking-sort-reset hidden>{{ __('Reset sorting') }}</button>
             </div>
         </header>
-        <div class="convene-dashboard-table{{ $isOwner ? ' dashboard-table-wrap cv-owner-dashboard-table' : '' }}" tabindex="0" role="region" aria-labelledby="recent-bookings-title">
-            <table data-recent-bookings-table data-first-column="{{ $isOwner ? 'text' : 'number' }}">
+        <div class="convene-dashboard-table" tabindex="0" role="region" aria-labelledby="recent-bookings-title">
+            <table data-recent-bookings-table>
                 <thead>
                     <tr>
-                        @foreach ([$isOwner ? 'Organizer' : 'Booking ID', 'Venue', 'Requested on', 'Status'] as $column => $label)
+                        @foreach (['Booking ID', 'Venue', 'Requested on', 'Status'] as $column => $label)
                             <th scope="col" @if ($column === 2) aria-sort="descending" @endif>
                                 <button type="button" class="convene-booking-sort" data-booking-sort="{{ $column }}" @disabled($recentBookings->isEmpty())>
                                     <span>{{ __($label) }}</span>
@@ -167,7 +167,7 @@
                 <tbody>
                     @forelse ($recentBookings as $booking)
                         <tr data-booking-row data-requested-at="{{ $booking->created_at?->getTimestamp() }}">
-                            <td><a href="{{ route($routePrefix.'bookings.show', $booking) }}">{{ $isOwner ? ($booking->customer?->name ?? 'Organizer unavailable') : $booking->id }}</a></td>
+                            <td><a href="{{ route($routePrefix.'bookings.show', $booking) }}">{{ $booking->id }}</a></td>
                             <td><span class="convene-booking-venue-name" title="{{ $booking->venue?->name }}">{{ $booking->venue?->name ?? '—' }}</span></td>
                             <td>{{ $booking->created_at?->setTimezone('Asia/Amman')->locale(app()->getLocale())->translatedFormat('d M Y') ?? '—' }}</td>
                             <td><span class="convene-dashboard-badge" data-status="{{ $booking->status }}">{{ __(ucfirst($booking->status)) }}</span></td>
@@ -205,6 +205,9 @@
                 @endforeach
             </dl>
             <p class="convene-revenue-note">{{ __('Paid payments use the payment date. Other statuses use the date the payment record was created.') }}</p>
+            @if ($isOwner)
+                <p class="convene-revenue-note">{{ __('Profit is paid customer amounts minus platform commission. Owner payouts are tracked separately.') }}</p>
+            @endif
         </section>
 
         <section class="convene-dashboard-card convene-dashboard-review" aria-labelledby="venues-review-title">

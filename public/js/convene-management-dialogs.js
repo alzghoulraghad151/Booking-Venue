@@ -46,6 +46,7 @@
 
     function renderEdit(page) {
         editTitle.textContent = page.dataset.title;
+        page.querySelectorAll('form:has(.admin-locale-switch)').forEach((form) => form.remove());
         editBody.replaceChildren(page);
         editBody.scrollTop = 0;
         editBody.setAttribute('aria-busy', 'false');

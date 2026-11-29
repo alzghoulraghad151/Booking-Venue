@@ -51,13 +51,8 @@
 
         @include('owner.packages._eligible-spaces', ['checkedSpaces' => (array) old('space_ids', [])])
 
-        <div>
-            <label for="event_type_ids">{{ __('Event Types') }}</label>
-            <select id="event_type_ids" name="event_type_ids[]" multiple>
-                @foreach ($eventTypes as $eventType)
-                    <option value="{{ $eventType->id }}">{{ __($eventType->name) }}</option>
-                @endforeach
-            </select>
+        <div class="management-form-wide">
+            @include('owner.packages._event-types', ['checkedEventTypes' => (array) old('event_type_ids', [])])
         </div>
 
 
