@@ -11,7 +11,9 @@
 <div class="admin-record admin-venue-record">
         <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">{{ __('Back to Manage Venues') }}</a>
 
-        <h1>{{ $venue->name }}</h1>
+        <x-admin.title-row>
+            <h1>{{ $venue->name }}</h1>
+        </x-admin.title-row>
         <p class="admin-description">{{ __('Check the listing details and decide whether it should be available for bookings.') }}</p>
 
         <dl>

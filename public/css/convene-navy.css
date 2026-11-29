@@ -384,7 +384,7 @@ body:is(.convene-site, .convene-admin) :is(h1, h2, h3) :is(a, span, strong, smal
 }
 .convene-dar-management .admin-sidebar a[aria-current="page"] { border-radius: 12px; }
 #admin-content { background: var(--nv-cream); }
-#admin-content > h1 { font-weight: 500; }
+#admin-content > .admin-title-row h1 { font-weight: 500; }
 #admin-content :is(table) { border-radius: 16px; }
 #admin-content :is(.admin-panel, .admin-card, .admin-stat, .dar-owner-dashboard-grid > *) { border-radius: 18px; }
 

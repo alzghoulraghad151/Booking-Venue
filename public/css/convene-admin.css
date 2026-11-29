@@ -46,7 +46,7 @@ a.admin-nav-item:hover, .admin-nav-item[aria-current="page"] { background: var(-
 .admin-nav-item--unavailable { color: #D2D3D3; }
 .admin-nav-item small { font-size: 10px; white-space: nowrap; }
 .admin-content { min-width: 0; padding: 20px 20px 20px 16px; }
-.admin-content > h1 { margin: 0 0 12px; font-size: 30px; line-height: 1.15; }
+.admin-content > .admin-title-row h1 { font-size: 30px; line-height: 1.15; }
 @media (max-width: 600px) {
     .convene-admin { --admin-sidebar-width: clamp(112px, 32vw, 176px); }
     .admin-sidebar { padding: 12px 6px; }
@@ -56,7 +56,7 @@ a.admin-nav-item:hover, .admin-nav-item[aria-current="page"] { background: var(-
     .admin-nav-group h2 { margin-inline: 6px; font-size: 9px; }
     .admin-nav-item { padding-inline: 6px; flex-wrap: wrap; gap: 0 4px; font-size: 13px; }
     .admin-content { padding: 20px 12px; }
-    .admin-content > h1 { font-size: 24px; }
+    .admin-content > .admin-title-row h1 { font-size: 24px; }
 }
 
 .dashboard-stats, .dashboard-summary-grid {

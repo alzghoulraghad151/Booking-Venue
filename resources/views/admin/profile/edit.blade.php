@@ -7,7 +7,9 @@
     <div class="admin-record dar-admin-profile">
         <header class="dar-admin-profile-heading">
             <p>{{ __('Administrator account') }}</p>
-            <h1>{{ __('My profile') }}</h1>
+            <x-admin.title-row>
+                <h1>{{ __('My profile') }}</h1>
+            </x-admin.title-row>
         </header>
 
         @if (session('success'))

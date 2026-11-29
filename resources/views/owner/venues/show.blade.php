@@ -12,7 +12,9 @@
         <a class="admin-button admin-button--navy" href="{{ route('owner.venues.index') }}">{{ __('Back to My Venues') }}</a>
 
         <header class="venue-detail-heading">
-            <h1>{{ $venue->name }}</h1>
+            <x-admin.title-row>
+                <h1>{{ $venue->name }}</h1>
+            </x-admin.title-row>
             <div class="venue-detail-actions">
         <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">{{ __('Edit Venue') }}</a>
 <form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"

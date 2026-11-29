@@ -19,7 +19,9 @@
 
         <header class="admin-record-header">
             <div>
-                <h1>{{ $user->name }}</h1>
+                <x-admin.title-row>
+                    <h1>{{ $user->name }}</h1>
+                </x-admin.title-row>
                 <p class="admin-description">{{ __('Review the account’s contact details, access role, and current status.') }}</p>
             </div>
 

@@ -75,7 +75,7 @@
 .convene-admin-ui .admin-content:where(:not(.admin-content--unstyled)) table :is(td, th):last-child { min-width: 96px; }
 .convene-admin-ui .admin-content:where(:not(.admin-content--unstyled)) table :is(a, button, summary):focus-visible { outline-offset: 1px; }
 
-.convene-admin-ui .admin-content :is(button:not(.admin-nav-toggle), .admin-record-header a, .admin-record > a, .event-types-form .event-types-actions a) {
+.convene-admin-ui .admin-content :is(button:not(.admin-nav-toggle, .admin-locale-switch), .admin-record-header a, .admin-record > a, .event-types-form .event-types-actions a) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -98,7 +98,7 @@
     border-color: transparent;
 }
 
-.convene-admin-ui .admin-content :is(button:not(.admin-nav-toggle), .admin-record-header a, .admin-record > a, .event-types-form .event-types-actions a):not(:disabled):hover {
+.convene-admin-ui .admin-content :is(button:not(.admin-nav-toggle, .admin-locale-switch), .admin-record-header a, .admin-record > a, .event-types-form .event-types-actions a):not(:disabled):hover {
     background: var(--convene-cream);
     border-color: var(--convene-sage);
 }
@@ -191,6 +191,36 @@
 .convene-admin-ui .admin-content:where(:not(.admin-content--unstyled)) .admin-pagination-links :is(a:hover, [aria-current="page"]) { background: var(--convene-cream); }
 .convene-admin-ui .admin-content:where(:not(.admin-content--unstyled)) .admin-pagination-links [aria-disabled="true"] { color: var(--convene-sage); }
 
+.admin-title-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+}
+
+.admin-title-row:has(> :nth-child(3)) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.admin-title-row > form { margin: 0; }
+.convene-admin-ui #admin-content .admin-title-row > h1 { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+
+.convene-admin-ui .admin-title-row .admin-locale-switch {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--admin-ui-border);
+    border-radius: 50%;
+    background: var(--convene-white);
+    color: var(--convene-navy);
+    font: 700 14px/1 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.convene-admin-ui .admin-title-row .admin-locale-switch:hover { background: var(--convene-cream); }
+.convene-admin-ui .admin-title-row .admin-locale-switch:focus-visible { outline: 2px solid var(--convene-navy); outline-offset: 2px; }
+
 .convene-admin-ui .admin-content > .admin-nav-toggle {
     display: none;
     align-items: center;
@@ -241,6 +271,7 @@
     .convene-admin-ui > .admin-sidebar { position: relative; min-height: 0; max-height: none; }
     .convene-admin-ui.admin-nav-enhanced > .admin-sidebar { display: none; }
     .convene-admin-ui .admin-content > .admin-nav-toggle:not([hidden]) { display: inline-flex; min-height: 44px; margin-bottom: 12px; }
+    .convene-admin-ui .admin-title-row .admin-locale-switch { width: 44px; height: 44px; }
     .convene-admin-ui .admin-content:where(:not(.admin-content--unstyled)) h1 { font-size: 28px; }
 }
 
@@ -425,7 +456,7 @@
     .convene-admin-ui .admin-content .admin-filter-reset { min-height: 44px; }
 }
 
-.admin-warm-actions #admin-content > h1:has(+ .admin-bookings-page > .page-subtitle) {
+.admin-warm-actions #admin-content > .admin-title-row:has(+ .admin-bookings-page > .page-subtitle) {
     margin-bottom: var(--admin-title-description-gap);
 }
 

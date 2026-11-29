@@ -24,8 +24,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', __('Administration')) | Convene</title>
     @include('partials.site.client-translations')
-    <link rel="stylesheet" href="{{ asset('css/convene-admin.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/convene-admin-lists.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-admin.css') }}?v={{ filemtime(public_path('css/convene-admin.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-admin-lists.css') }}?v={{ filemtime(public_path('css/convene-admin-lists.css')) }}">
     @if (request()->routeIs('owner.*') && ! request()->routeIs('owner.dashboard'))
         <link rel="stylesheet" href="{{ asset('css/convene-owner.css') }}?v={{ @filemtime(public_path('css/convene-owner.css')) }}">
     @endif
@@ -35,7 +35,7 @@
     <link rel="stylesheet" href="{{ asset('css/convene-management-dialogs.css') }}?v={{ filemtime(public_path('css/convene-management-dialogs.css')) }}">
     <script src="{{ asset('js/convene-management-dialogs.js') }}?v={{ filemtime(public_path('js/convene-management-dialogs.js')) }}" defer></script>
     @if ($adminActions)
-        <link rel="stylesheet" href="{{ asset('css/convene-admin-actions.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/convene-admin-actions.css') }}?v={{ filemtime(public_path('css/convene-admin-actions.css')) }}">
         <script src="{{ asset('js/convene-admin-actions.js') }}" defer></script>
     @endif
     <link rel="stylesheet" href="{{ asset('css/convene-toasts.css') }}">
@@ -69,11 +69,13 @@
             <section data-edit-page @if (request()->routeIs('*.create')) data-create-form @endif data-title="@yield('title')" data-return-url="{{ route($editReturnRoute) }}">
         @endif
         @sectionMissing('hide-layout-heading')
-            @hasSection('heading')
-                <h1>@yield('heading')</h1>
-            @else
-                <h1>@yield('title', __('Administration'))</h1>
-            @endif
+            <x-admin.title-row>
+                @hasSection('heading')
+                    <h1>@yield('heading')</h1>
+                @else
+                    <h1>@yield('title', __('Administration'))</h1>
+                @endif
+            </x-admin.title-row>
             @hasSection('subtitle')
                 <p class="{{ $adminActions ? 'admin-description admin-description--page' : 'admin-page-subtitle' }}">@yield('subtitle')</p>
             @endif

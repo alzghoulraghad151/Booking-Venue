@@ -6,7 +6,9 @@
 @section('content')
     <div class="admin-record owner-record cv-detail-page">
         <header class="admin-record-header">
-            <h1>{{ $package->name }}</h1>
+            <x-admin.title-row>
+                <h1>{{ $package->name }}</h1>
+            </x-admin.title-row>
             <a class="admin-button admin-button--outline" href="{{ route('owner.packages.index') }}">{{ __('Back to Packages') }}</a>
         </header>
 
