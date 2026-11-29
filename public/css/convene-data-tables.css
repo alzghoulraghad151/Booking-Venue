@@ -612,17 +612,10 @@
 }
 
 .convene-admin #admin-content .admin-list-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
     margin-bottom: 24px;
 }
-.convene-admin #admin-content .admin-list-heading > div { flex: 1 1 240px; min-width: 0; }
 .convene-admin.convene-admin-ui #admin-content .admin-list-heading .admin-list-create {
     display: inline-flex;
-    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     gap: 8px;
