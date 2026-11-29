@@ -41,7 +41,7 @@
 
 @section('content')
 <div class="nex" data-explore data-total="{{ $spaces->total() }}">
-    {{-- ================= Navy header with the search bar ================= --}}
+    {{-- Search header --}}
     <section class="nex-band" aria-labelledby="nex-title">
         <div class="nex-wrap">
             <h1 id="nex-title">{{ __('Find a space for your event') }}</h1>
