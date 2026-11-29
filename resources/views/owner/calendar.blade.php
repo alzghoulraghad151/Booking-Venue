@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Booking Calendar')
+@section('title', __('Booking Calendar'))
 @section('subtitle', 'Check scheduled bookings across your spaces.')
 
 @section('content')
@@ -19,9 +19,9 @@
             <label>Date <input type="date" name="date" value="{{ $anchor->toDateString() }}"></label>
             <label>View
                 <select name="view">
-                    <option value="day" @selected($mode === 'day')>Day</option>
-                    <option value="week" @selected($mode === 'week')>Week</option>
-                    <option value="month" @selected($mode === 'month')>Month</option>
+                    <option value="day" @selected($mode === 'day')>{{ __('Day') }}</option>
+                    <option value="week" @selected($mode === 'week')>{{ __('Week') }}</option>
+                    <option value="month" @selected($mode === 'month')>{{ __('Month') }}</option>
                 </select>
             </label>
             <label>Space
@@ -34,7 +34,7 @@
                     @endforeach
                 </select>
             </label>
-            <button class="admin-filter-submit" type="submit">Apply filters</button>
+            <button class="admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
         </form>
     </section>
 
@@ -50,12 +50,12 @@
                         {{ $start->format('j M Y') }} – {{ $end->subDay()->format('j M Y') }}
                     @endif
                 </h2>
-                <p class="dashboard-note">All times in Asia/Amman.</p>
+                <p class="dashboard-note">{{ __('All times in Asia/Amman.') }}</p>
             </div>
             <nav class="calendar-navigation" aria-label="Calendar dates">
-                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $previous->toDateString(), 'space_id' => $spaceId]) }}">Previous</a>
-                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $today->toDateString(), 'space_id' => $spaceId]) }}">Today</a>
-                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $end->toDateString(), 'space_id' => $spaceId]) }}">Next</a>
+                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $previous->toDateString(), 'space_id' => $spaceId]) }}">{{ __('Previous') }}</a>
+                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $today->toDateString(), 'space_id' => $spaceId]) }}">{{ __('Today') }}</a>
+                <a href="{{ route('owner.calendar.index', ['view' => $mode, 'date' => $end->toDateString(), 'space_id' => $spaceId]) }}">{{ __('Next') }}</a>
             </nav>
         </header>
 
@@ -97,7 +97,7 @@
                         @forelse ($bookingsUrl ? array_slice($day['events'], 0, 2) : $day['events'] as $event)
                             @include('owner.partials.calendar-event', ['event' => $event])
                         @empty
-                            <p class="dashboard-note">No bookings.</p>
+                            <p class="dashboard-note">{{ __('No bookings.') }}</p>
                         @endforelse
                         @if ($bookingsUrl)
                             <p><a href="{{ $bookingsUrl }}">View all {{ $bookingCount }} bookings</a></p>

@@ -1,0 +1,77 @@
+/* Convene · Sign in / Sign up B — centred, minimal, white page (resources/views/auth/navy/*) */
+.convene-site .site-main:has(> .nau) { background: #FFFFFF !important; }
+.nau {
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 82vh; padding: 48px 20px 64px; background: #FFFFFF; color: #0E1F38;
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+}
+.nau *, .nau *::before, .nau *::after { box-sizing: border-box; }
+.nau [data-lucide], .nau svg.lucide { width: 18px; height: 18px; flex: none; }
+.nau-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.nau :focus-visible { outline: 2px solid #8A1F2C; outline-offset: 2px; }
+.nau-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 40px; color: #0E1F38; text-decoration: none; font: 300 20px 'Unbounded', sans-serif; letter-spacing: .06em; }
+.nau-brand b { font-weight: 500; }
+.nau-col { width: min(400px, 100%); }
+.convene-site .nau-title { margin: 0; color: #0E1F38 !important; font: 500 34px/1.15 'Playfair Display', 'Amiri', Georgia, serif !important; text-align: center; }
+.nau-sub { margin: 10px 0 28px; color: rgba(14, 31, 56, 0.65); font-size: 15px; line-height: 1.6; text-align: center; }
+.nau-status { display: flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 12px 14px; border-radius: 12px; background: rgba(14, 31, 56, 0.06); font-size: 14px; }
+
+.nau-progress { height: 3px; margin: 0 0 10px; border-radius: 3px; background: rgba(14, 31, 56, 0.1); overflow: hidden; }
+.nau-progress span { display: block; height: 100%; background: #8A1F2C; transition: width .35s cubic-bezier(.22, .8, .2, 1); }
+.nau-stepname { margin: 0 0 18px; color: #8A1F2C; font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+
+.nau-form { display: grid; gap: 0; margin: 0; }
+.nau-step { display: grid; gap: 0; margin: 0; padding: 0; border: 0; min-width: 0; }
+.nau-step[hidden] { display: none; }
+.nau-field { display: grid; gap: 6px; margin-bottom: 16px; }
+.nau-field label { font-size: 13.5px; font-weight: 600; }
+.nau-label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.nau-input { position: relative; display: flex; align-items: center; }
+.nau-input > svg:first-child { position: absolute; inset-inline-start: 14px; color: rgba(14, 31, 56, 0.55); pointer-events: none; }
+.convene-site #site-content .nau-input input {
+    width: 100%; min-height: 50px; padding: 0 46px 0 44px;
+    border: 1px solid rgba(14, 31, 56, 0.2) !important; border-radius: 14px !important;
+    background: #FFFFFF !important; color: #0E1F38; font: 500 15px 'IBM Plex Sans Arabic', sans-serif; box-shadow: none !important;
+    transition: border-color .2s, box-shadow .2s;
+}
+html[dir="rtl"] .convene-site #site-content .nau-input input { padding: 0 44px 0 46px; }
+.convene-site #site-content .nau-input input:focus { border-color: #0E1F38 !important; box-shadow: 0 0 0 4px rgba(14, 31, 56, 0.1) !important; outline: none; }
+.convene-site #site-content .nau-field.has-error .nau-input input { border-color: #8A1F2C !important; }
+.nau-eye {
+    position: absolute; inset-inline-end: 4px; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+    border: 0; border-radius: 12px; background: transparent; color: rgba(14, 31, 56, 0.6); cursor: pointer;
+}
+.nau-eye:hover { color: #0E1F38; }
+.nau-error { margin: 0; color: #8A1F2C; font-size: 13px; line-height: 1.5; }
+.nau-error[hidden] { display: none; }
+.nau-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; margin: 4px 0 0; padding: 0; list-style: none; color: rgba(14, 31, 56, 0.6); font-size: 12.5px; }
+.nau-rules li { display: flex; align-items: center; gap: 6px; }
+.nau-rules li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1.5px solid rgba(14, 31, 56, 0.35); flex: none; }
+.nau-rules li.is-met { color: #0E1F38; }
+.nau-rules li.is-met::before { background: #0E1F38; border-color: #0E1F38; }
+
+.nau-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+    min-height: 52px; margin-top: 6px; border: 0; border-radius: 999px;
+    background: #0E1F38; color: #FFFFFF; font: 600 16px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; transition: background .2s;
+}
+.nau-btn:hover { background: #8A1F2C; }
+.nau-btn:disabled { opacity: .6; cursor: progress; }
+.nau-back {
+    justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: -6px 0 6px; padding: 0;
+    border: 0; background: transparent; color: rgba(14, 31, 56, 0.7); font: 600 14px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+}
+.nau-back:hover { color: #0E1F38; }
+.nau-link, .nau-switch a { color: #8A1F2C; font-weight: 600; text-decoration: none; }
+.nau-link:hover, .nau-switch a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.nau-link { font-size: 13px; display: inline-flex; align-items: center; min-height: 32px; }
+.nau-switch { margin: 26px 0 0; color: rgba(14, 31, 56, 0.65); font-size: 14.5px; text-align: center; }
+.nau-switch a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 480px) {
+    .nau { padding: 32px 18px 48px; min-height: 0; }
+    .nau-brand { margin-bottom: 28px; }
+    .convene-site .nau-title { font-size: 28px; }
+    .nau-rules { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .nau-progress span { transition: none; } }

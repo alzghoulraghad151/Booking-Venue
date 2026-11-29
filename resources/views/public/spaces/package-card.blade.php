@@ -22,16 +22,16 @@
         <span class="package-option__sr-only">{{ $package->name }}</span>
     </label>
 
-    <button type="button" class="package-option__details" data-package-open aria-haspopup="dialog">View details</button>
+    <button type="button" class="package-option__details" data-package-open aria-haspopup="dialog">{{ __('View details') }}</button>
 
     <dialog class="package-details-dialog" aria-labelledby="package-title-{{ $package->id }}">
-        <button type="button" class="space-details__more" data-package-close autofocus>Close</button>
+        <button type="button" class="space-details__more" data-package-close autofocus>{{ __('Close') }}</button>
         <h3 id="package-title-{{ $package->id }}">{{ $package->name }}</h3>
         @if (filled($package->description))
             <p class="package-details-dialog__description">{{ $package->description }}</p>
         @endif
         <p>{{ number_format((float) $package->price, 2) }} JOD · {{ $package->min_guests }}–{{ $package->max_guests }} guests</p>
-        <h4>Included Services</h4>
+        <h4>{{ __('Included Services') }}</h4>
         <ul>
             @forelse ($package->items->whereNull('space_id') as $service)
                 <li>

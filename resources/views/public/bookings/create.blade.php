@@ -1,6 +1,6 @@
 @extends('layouts.users')
 
-@section('title', 'Booking details')
+@section('title', __('Booking details'))
 
 @push('styles')
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,16 +18,16 @@
 <div class="bc-page">
     <header class="bc-header">
         <nav class="bc-breadcrumb" aria-label="Breadcrumb">
-            <a href="{{ $homeUrl }}">Home</a>
+            <a href="{{ $homeUrl }}">{{ __('Home') }}</a>
             <span aria-hidden="true">/</span>
-            <a href="{{ route('spaces.search') }}">Explore Spaces</a>
+            <a href="{{ route('spaces.search') }}">{{ __('Explore Spaces') }}</a>
             <span aria-hidden="true">/</span>
             <a href="{{ $backUrl }}">{{ $space->name }}</a>
             <span aria-hidden="true">/</span>
-            <span class="bc-breadcrumb__current">Booking details</span>
+            <span class="bc-breadcrumb__current">{{ __('Booking details') }}</span>
         </nav>
-        <span class="bc-eyebrow">Confirm reservation request</span>
-        <h1 class="bc-title">Booking details</h1>
+        <span class="bc-eyebrow">{{ __('Confirm reservation request') }}</span>
+        <h1 class="bc-title">{{ __('Booking details') }}</h1>
         <p class="bc-subtitle">Check your selection, choose the date and time, then confirm your request.</p>
     </header>
 
@@ -67,25 +67,25 @@
         <div class="bc-col bc-col--main">
             <section class="bc-panel bc-when" aria-labelledby="bc-when-heading">
                 <div class="bc-panel-head">
-                    <h2 id="bc-when-heading">Date and time</h2>
-                    <p class="bc-muted">Times are in Amman time (GMT+3). The event must start and end on the same day.</p>
+                    <h2 id="bc-when-heading">{{ __('Date and time') }}</h2>
+                    <p class="bc-muted">{{ __('Times are in Amman time (GMT+3). The event must start and end on the same day.') }}</p>
                 </div>
 
                 <div class="bc-fields">
                     <div class="bc-field bc-field--date">
-                        <label for="date">Date</label>
+                        <label for="date">{{ __('Date') }}</label>
                         <input id="date" name="date" type="date" min="{{ $minDate }}" value="{{ old('date', $bookingPrefill['date'] ?? '') }}" required>
                         @error('date') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="bc-field">
-                        <label for="start_time">Start time</label>
+                        <label for="start_time">{{ __('Start time') }}</label>
                         <input id="start_time" name="start_time" type="time" step="60" value="{{ old('start_time', $bookingPrefill['start_time'] ?? '') }}" required>
                         @error('start_time') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="bc-field">
-                        <label for="end_time">End time</label>
+                        <label for="end_time">{{ __('End time') }}</label>
                         <input id="end_time" name="end_time" type="time" step="60" value="{{ old('end_time', $bookingPrefill['end_time'] ?? '') }}" required>
                         @error('end_time') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
                     </div>
@@ -93,8 +93,8 @@
             </section>
 
             <div class="bc-actions">
-                <button class="bc-button bc-button--primary" type="submit">Confirm booking</button>
-                <a class="bc-button bc-button--quiet" href="{{ $backUrl }}">Back to space</a>
+                <button class="bc-button bc-button--primary" type="submit">{{ __('Confirm booking') }}</button>
+                <a class="bc-button bc-button--quiet" href="{{ $backUrl }}">{{ __('Back to space') }}</a>
             </div>
         </div>
 
@@ -105,26 +105,26 @@
                     <img class="bc-venue__image" src="{{ $imageUrl }}" alt="{{ $space->name }}" referrerpolicy="no-referrer"
                          onerror="this.hidden=true;this.nextElementSibling.hidden=false;">
                 @endif
-                <div class="bc-venue__image bc-venue__image--empty" @if ($imageUrl) hidden @endif>No photo available</div>
+                <div class="bc-venue__image bc-venue__image--empty" @if ($imageUrl) hidden @endif>{{ __('No photo available') }}</div>
 
                 <div class="bc-selection__body">
                     <div class="bc-venue">
-                        <span class="bc-eyebrow">Selected space</span>
+                        <span class="bc-eyebrow">{{ __('Selected space') }}</span>
                         <h2 id="bc-selection-heading">{{ $space->name }}</h2>
                         <p class="bc-muted">{{ $venue->name }} &middot; {{ $venue->address }}</p>
                     </div>
 
                     <dl class="bc-info-list">
                         <div class="bc-info-item">
-                            <dt>Event type</dt>
+                            <dt>{{ __('Event type') }}</dt>
                             <dd>{{ $eventType->name }}</dd>
                         </div>
                         <div class="bc-info-item">
-                            <dt>Space layout</dt>
+                            <dt>{{ __('Space layout') }}</dt>
                             <dd>{{ $layout->name }} <span class="bc-muted">(up to {{ number_format($layout->capacity) }} guests)</span></dd>
                         </div>
                         <div class="bc-info-item">
-                            <dt>Package</dt>
+                            <dt>{{ __('Package') }}</dt>
                             <dd>
                                 @if ($package)
                                     {{ $package->name }} <span class="bc-muted">({{ number_format((float) $package->price, 2) }} JOD)</span>
@@ -144,7 +144,7 @@
 
                 <dl class="bc-price">
                     <div class="bc-price__row">
-                        <dt>Duration</dt>
+                        <dt>{{ __('Duration') }}</dt>
                         <dd><span id="bc-hours">&mdash;</span> h</dd>
                     </div>
                     @if ($package)
@@ -154,17 +154,17 @@
                         </div>
                         <div class="bc-price__row">
                             <dt>Extra hours ({{ number_format((float) $space->hourly_rate, 2) }} JOD / h) &times; <span id="bc-extra-hours">&mdash;</span></dt>
-                            <dd><span id="bc-space-price">&mdash;</span> JOD</dd>
+                            <dd><span id="bc-space-price">&mdash;</span> {{ __('JOD') }}</dd>
                         </div>
                     @else
                         <div class="bc-price__row">
                             <dt>Space ({{ number_format((float) $space->hourly_rate, 2) }} JOD / h)</dt>
-                            <dd><span id="bc-space-price">&mdash;</span> JOD</dd>
+                            <dd><span id="bc-space-price">&mdash;</span> {{ __('JOD') }}</dd>
                         </div>
                     @endif
                     <div class="bc-price__row bc-price__row--total">
                         <dt>Total</dt>
-                        <dd><span id="bc-total">&mdash;</span> JOD</dd>
+                        <dd><span id="bc-total">&mdash;</span> {{ __('JOD') }}</dd>
                     </div>
                 </dl>
 

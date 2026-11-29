@@ -32,18 +32,27 @@
             <label for="admin-venues-index-search">Search</label>
             <input type="search" placeholder="Venue or owner name" id="admin-venues-index-search" name="search"
            value="{{ $search }}" maxlength="100">
-        </div>
-        <div class="cv-field">
-            <label for="admin-venues-index-status">Status</label>
-            <select id="admin-venues-index-status" name="status">
-        <option value="">All statuses</option>
-        <option value="pending" @selected($status === 'pending')>Pending</option>
-        <option value="approved" @selected($status === 'approved')>Approved</option>
-        <option value="rejected" @selected($status === 'rejected')>Rejected</option>
-        <option value="inactive" @selected($status === 'inactive')>Inactive</option>
+    @error('search')
+        <p>{{ $message }}</p>
+    @enderror
+
+    <label for="status">{{ __('Status') }}</label>
+    <select id="status" name="status">
+        <option value="">{{ __('All statuses') }}</option>
+        <option value="pending" @selected($status === 'pending')>{{ __('Pending') }}</option>
+        <option value="approved" @selected($status === 'approved')>{{ __('Approved') }}</option>
+        <option value="rejected" @selected($status === 'rejected')>{{ __('Rejected') }}</option>
+        <option value="inactive" @selected($status === 'inactive')>{{ __('Inactive') }}</option>
     </select>
-        </div>
-    </x-admin.table-filters>
+    @error('status')
+        <p>{{ $message }}</p>
+    @enderror
+
+    <div class="admin-venue-filter-actions">
+        <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
+        <a class="admin-filter-reset" href="{{ route('admin.venues.index') }}">{{ __('Reset') }}</a>
+    </div>
+</form>
 
 
     <div class="admin-list-panel">
@@ -52,12 +61,12 @@
             <colgroup><col style="width: 27%"><col style="width: 20%"><col style="width: 18%"><col style="width: 15%"><col style="width: 10%"><col style="width: 10%"></colgroup>
             <thead>
                 <tr>
-                    <th scope="col">Venue</th>
-                    <th scope="col">Owner</th>
-                    <th scope="col">Address</th>
+                    <th scope="col">{{ __('Venue') }}</th>
+                    <th scope="col">{{ __('Owner') }}</th>
+                    <th scope="col">{{ __('Address') }}</th>
                     <th scope="col">Registered on</th>
-                    <th scope="col">Status</th>
-                    <th scope="col" class="admin-table-actions">Actions</th>
+                    <th scope="col">{{ __('Status') }}</th>
+                    <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -80,7 +89,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6">No venues found.</td>
+                        <td colspan="6">{{ __('No venues found.') }}</td>
                     </tr>
                 @endforelse
             </tbody>

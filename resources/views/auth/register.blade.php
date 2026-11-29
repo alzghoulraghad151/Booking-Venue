@@ -3,13 +3,13 @@
 @section('title', "Create an account")
 
 @section('auth-form')
-        <h1>Create an account</h1>
+        <h1>{{ __('Create an account') }}</h1>
 
         <form method="POST" action="{{ route('register.store') }}">
             @csrf
 
             <div>
-                <label for="name">Name</label>
+                <label for="name">{{ __('Name') }}</label>
                 <input id="name" name="name" type="text"
                        value="{{ old('name') }}" autocomplete="name" required>
 
@@ -19,7 +19,7 @@
             </div>
 
             <div>
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email"
                        value="{{ old('email') }}" autocomplete="email" required>
 
@@ -29,7 +29,7 @@
             </div>
 
             <div>
-    <label for="phone">Phone number</label>
+    <label for="phone">{{ __('Phone number') }}</label>
     <input id="phone" name="phone" type="tel"
            value="{{ old('phone') }}" autocomplete="tel"
            maxlength="20" required>
@@ -40,15 +40,15 @@
 </div>
 
 <div>
-    <label for="password">Password</label>
+    <label for="password">{{ __('Password') }}</label>
     <input id="password" name="password" type="password"
            autocomplete="new-password" minlength="8" maxlength="64"
            aria-describedby="password-rules" required>
 
     <ul id="password-rules" class="password-rules grid-cols-2">
-        <li data-rule="length">At least 8 characters</li>
-        <li data-rule="uppercase">At least one uppercase letter</li>
-        <li data-rule="lowercase">At least one lowercase letter</li>
+        <li data-rule="length">{{ __('At least 8 characters') }}</li>
+        <li data-rule="uppercase">{{ __('At least one uppercase letter') }}</li>
+        <li data-rule="lowercase">{{ __('At least one lowercase letter') }}</li>
         <li data-rule="symbol">At least one symbol, such as !, @, or #</li>
     </ul>
 
@@ -58,7 +58,7 @@
 </div>
 
             <div>
-                <label for="password_confirmation">Confirm password</label>
+                <label for="password_confirmation">{{ __('Confirm password') }}</label>
                 <input id="password_confirmation" name="password_confirmation"
                        type="password" autocomplete="new-password" required>
 
@@ -72,7 +72,7 @@
 </button>
         </form>
 
-        <a href="{{ route('login') }}">Back to sign in</a>
+        <a href="{{ route('login') }}">{{ __('Back to sign in') }}</a>
 @endsection
 
 @push('scripts')

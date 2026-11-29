@@ -40,7 +40,7 @@
                     <p class="nvp-eyebrow">{{ $venue->name }}@if (filled($venue->address)) · {{ $venue->address }}@endif</p>
                     <h1>{{ $space->name }}</h1>
                     <ul class="nvp-facts">
-                        <li><b>{{ $space->capacity }}</b> guests</li>
+                        <li><b>{{ $space->capacity }}</b> {{ __('guests') }}</li>
                         @if ($space->hourly_rate !== null)
                             <li><b>{{ number_format((float) $space->hourly_rate, 2) }}</b> JOD / hour</li>
                         @endif
@@ -49,23 +49,23 @@
                         @endif
                     </ul>
                 </div>
-                <a class="nvp-pill nvp-pill--light space-details__book-link" href="#space-booking-form">Book this space</a>
+                <a class="nvp-pill nvp-pill--light space-details__book-link" href="#space-booking-form">{{ __('Book this space') }}</a>
             </div>
         </header>
 
         <div class="nvp-wrap nvp-space__grid">
             <div class="nvp-space__main">
                 <section class="nvp-panel" aria-labelledby="overview-heading">
-                    <h2 id="overview-heading">Overview</h2>
+                    <h2 id="overview-heading">{{ __('Overview') }}</h2>
                     <p>{{ $space->description ?: 'No description available.' }}</p>
                     <dl class="nvp-dl">
-                        <div><dt>Capacity</dt><dd>{{ $space->capacity }} guests</dd></div>
+                        <div><dt>{{ __('Capacity') }}</dt><dd>{{ $space->capacity }} guests</dd></div>
                         @if ($space->hourly_rate !== null)
-                            <div><dt>Hourly rate</dt><dd>{{ number_format((float) $space->hourly_rate, 2) }} JOD</dd></div>
+                            <div><dt>{{ __('Hourly rate') }}</dt><dd>{{ number_format((float) $space->hourly_rate, 2) }} JOD</dd></div>
                         @endif
-                        <div><dt>Venue</dt><dd>{{ $venue->name }}</dd></div>
+                        <div><dt>{{ __('Venue') }}</dt><dd>{{ $venue->name }}</dd></div>
                         @if (filled($venue->address))
-                            <div><dt>City</dt><dd>{{ $venue->address }}</dd></div>
+                            <div><dt>{{ __('City') }}</dt><dd>{{ $venue->address }}</dd></div>
                         @endif
                     </dl>
                 </section>
@@ -82,7 +82,7 @@
                 @endif
 
                 <section class="nvp-panel space-overview" aria-labelledby="reviews-heading">
-                    <h2 id="reviews-heading">Reviews</h2>
+                    <h2 id="reviews-heading">{{ __('Reviews') }}</h2>
 
                     @forelse ($reviews->take(5) as $review)
                         <article>
@@ -100,7 +100,7 @@
                             @endif
                         </article>
                     @empty
-                        <p>No reviews yet for this space.</p>
+                        <p>{{ __('No reviews yet for this space.') }}</p>
                     @endforelse
 
                     @if ($reviews->count() > 5)
@@ -112,7 +112,7 @@
                             <header>
                                 <h2 id="all-reviews-heading">All reviews</h2>
                                 <form method="dialog">
-                                    <button type="submit" class="space-details__more" autofocus>Close</button>
+                                    <button type="submit" class="space-details__more" autofocus>{{ __('Close') }}</button>
                                 </form>
                             </header>
                             @foreach ($reviews as $review)
@@ -139,7 +139,7 @@
                 <form id="space-booking-form" class="space-booking-options"
                       method="GET"
                       action="{{ route('bookings.create', ['space' => $space]) }}">
-                    <h2 class="space-booking-options__heading">Configure Your Booking</h2>
+                    <h2 class="space-booking-options__heading">{{ __('Configure Your Booking') }}</h2>
                     @if (is_string(request()->query('guest_count')))
                         
 
@@ -154,11 +154,11 @@
                         <p role="alert">{{ $message }}</p>
                     @enderror
                     <section aria-labelledby="event-type-heading">
-                        <h2 id="event-type-heading">Event Type</h2>
+                        <h2 id="event-type-heading">{{ __('Event Type') }}</h2>
 
-                        <label for="event_type_id">Choose an event type (required)</label>
+                        <label for="event_type_id">{{ __('Choose an event type (required)') }}</label>
                         <select id="event_type_id" name="event_type_id" required>
-                            <option value="">Select an event type</option>
+                            <option value="">{{ __('Select an event type') }}</option>
 
                             @foreach ($eventTypes as $eventType)
                                 <option value="{{ $eventType->id }}"
@@ -174,14 +174,14 @@
                     </section>
 
                     <section aria-labelledby="layouts-heading">
-                        <h2 id="layouts-heading">Space Layouts</h2>
+                        <h2 id="layouts-heading">{{ __('Space Layouts') }}</h2>
 
                         @if ($layouts->isEmpty())
-                            <p>No layouts are available for this space.</p>
+                            <p>{{ __('No layouts are available for this space.') }}</p>
                         @else
                             <p data-layout-status role="status">Choose an event type to see matching layouts.</p>
                             <fieldset class="layout-options" data-layout-options hidden>
-                                <legend>Choose one layout (required)</legend>
+                                <legend>{{ __('Choose one layout (required)') }}</legend>
 
                                 <div class="layout-options__grid">
                                     @foreach ($layouts as $layout)
@@ -211,7 +211,7 @@
                     </section>
 
                     <section aria-labelledby="packages-heading">
-                        <h2 id="packages-heading">Related Packages</h2>
+                        <h2 id="packages-heading">{{ __('Related Packages') }}</h2>
 
                         <p data-package-status role="status">
                             Choose an event type to see matching packages.
@@ -219,7 +219,7 @@
 
                         @if ($packages->isNotEmpty())
                             <fieldset class="layout-options">
-                                <legend>Choose a package (optional)</legend>
+                                <legend>{{ __('Choose a package (optional)') }}</legend>
 
                                 <label class="no-package-option">
                                     <input type="radio"

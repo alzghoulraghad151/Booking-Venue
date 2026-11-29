@@ -26,28 +26,28 @@
         </ul>
     </section>
 
-    <section class="dashboard-panel" aria-label="Included Services">
-        <h2>Included Services</h2>
+    <section class="dashboard-panel" aria-label="{{ __('Included Services') }}">
+        <h2>{{ __('Included Services') }}</h2>
         <ul>
         @forelse ($package->items->whereNull('space_id') as $service)
             <li>{{ $service->name }}</li>
         @empty
-            <li>No services included.</li>
+            <li>{{ __('No services included.') }}</li>
         @endforelse
         </ul>
     </section>
 
-    <section class="dashboard-panel" aria-label="Event Types">
-        <h2>Event Types</h2>
+    <section class="dashboard-panel" aria-label="{{ __('Event Types') }}">
+        <h2>{{ __('Event Types') }}</h2>
         <ul>
         @forelse ($package->eventTypes as $eventType)
             <li>{{ $eventType->name }}</li>
         @empty
-            <li>No event types selected.</li>
+            <li>{{ __('No event types selected.') }}</li>
         @endforelse
         </ul>
     </section>
 
-    <a class="admin-button admin-button--navy" href="{{ route('owner.packages.index') }}">Back to Packages</a>
+    <a class="admin-button admin-button--navy" href="{{ route('owner.packages.index') }}">{{ __('Back to Packages') }}</a>
     </div>
 @endsection

@@ -11,7 +11,7 @@
     <div class="site-booking-disclosures">
         @if ($booking->details->isNotEmpty())
             <details class="site-booking-details">
-                <summary>Booking details</summary>
+                <summary>{{ __('Booking details') }}</summary>
                 @foreach ($booking->details as $detail)
                     <dl class="site-booking-facts">
                         <div>
@@ -19,29 +19,29 @@
                             <dd>{{ $detail->space?->name ?? 'Unavailable' }}</dd>
                         </div>
                         <div>
-                            <dt>Starts</dt>
+                            <dt>{{ __('Starts') }}</dt>
                             <dd>{{ $detail->start_at?->format('d M Y, H:i') ?? '—' }}</dd>
                         </div>
                         <div>
-                            <dt>Ends</dt>
+                            <dt>{{ __('Ends') }}</dt>
                             <dd>{{ $detail->end_at?->format('d M Y, H:i') ?? '—' }}</dd>
                         </div>
                         <div>
-                            <dt>Layout</dt>
+                            <dt>{{ __('Layout') }}</dt>
                             <dd>{{ $detail->spaceLayout?->name ?? '—' }}</dd>
                         </div>
                         @if ($detail->package)
                             <div>
-                                <dt>Package</dt>
+                                <dt>{{ __('Package') }}</dt>
                                 <dd>{{ $detail->package->name }}</dd>
                             </div>
                         @endif
                         <div>
-                            <dt>Guests</dt>
+                            <dt>{{ __('Guests') }}</dt>
                             <dd>{{ $detail->guest_count }}</dd>
                         </div>
                         <div>
-                            <dt>Price</dt>
+                            <dt>{{ __('Price') }}</dt>
                             <dd>{{ number_format((float) $detail->total_price, 2) }} JOD</dd>
                         </div>
                     </dl>
@@ -49,20 +49,18 @@
             </details>
         @endif
 
-        @if ($canReview)
-            @php($editingReview = $booking->review !== null)
+        {{-- Reviews cannot be edited: only bookings without a review get the form. --}}
+        @if ($canReview && ! $booking->review)
+            @php($editingReview = false)
             @php($showReviewErrors = (string) old('review_booking') === (string) $booking->id)
             <details class="site-booking-review" @if ($showReviewErrors && $errors->any()) open @endif>
                 <summary class="site-booking-review-toggle">{{ $editingReview ? 'Edit review' : 'Write a review' }}</summary>
-                <form class="site-review-form" action="{{ route($editingReview ? 'my-bookings.reviews.update' : 'my-bookings.reviews.store', $booking) }}" method="POST">
+                <form class="site-review-form" action="{{ route('my-bookings.reviews.store', $booking) }}" method="POST">
                     @csrf
-                    @if ($editingReview)
-                        @method('PATCH')
-                    @endif
                     <input type="hidden" name="review_booking" value="{{ $booking->id }}">
                     <input type="hidden" name="page" value="{{ $page }}">
 
-                    <label for="rating-{{ $booking->id }}">Rating</label>
+                    <label for="rating-{{ $booking->id }}">{{ __('Rating') }}</label>
                     <select id="rating-{{ $booking->id }}" name="rating" required
                             @if ($showReviewErrors && $errors->has('rating')) aria-invalid="true" aria-describedby="rating-error-{{ $booking->id }}" @endif>
                         <option value="">Select a rating</option>

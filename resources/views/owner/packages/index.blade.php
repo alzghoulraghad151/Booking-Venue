@@ -1,10 +1,10 @@
 @extends('layouts.owner')
 
-@section('title', 'Packages')
+@section('title', __('Packages'))
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Packages" description="Manage prices, services, and availability for your packages."
+    <x-admin.list-heading title="{{ __('Packages') }}" description="Manage prices, services, and availability for your packages."
         :action-url="route('owner.packages.create')" action-label="Add package" />
     <div class="cv-data-list">
 
@@ -35,12 +35,12 @@
             <colgroup><col style="width: 23%"><col style="width: 10%"><col style="width: 10%"><col style="width: 20%"><col style="width: 13%"><col style="width: 24%"></colgroup>
         <thead>
             <tr>
-                <th scope="col">Package Name</th>
-                <th scope="col">Price</th>
-                <th scope="col">Duration</th>
-                <th scope="col">Event Types</th>
-                <th scope="col">Status</th>
-                <th scope="col" class="admin-table-actions">Actions</th>
+                <th scope="col">{{ __('Package Name') }}</th>
+                <th scope="col">{{ __('Price') }}</th>
+                <th scope="col">{{ __('Duration') }}</th>
+                <th scope="col">{{ __('Event Types') }}</th>
+                <th scope="col">{{ __('Status') }}</th>
+                <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
         </thead>
 
@@ -55,7 +55,7 @@
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a class="admin-table-icon" href="{{ route('owner.packages.show', ['id' => $package->id]) }}" aria-label="View" title="View"><x-admin.table-action-icon name="view" /></a>
-                        <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.packages.edit', ['id' => $package->id]) }}" aria-label="Edit" title="Edit"><x-admin.table-action-icon name="edit" /></a>
+                        <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.packages.edit', ['id' => $package->id]) }}" aria-label="{{ __('Edit') }}" title="{{ __('Edit') }}"><x-admin.table-action-icon name="edit" /></a>
 
                         <form method="POST"
                               action="{{ route('owner.packages.status.update', ['id' => $package->id]) }}">
@@ -67,11 +67,11 @@
 
                         <form data-delete-message="Delete this package?" data-delete-action="Delete" method="POST"
                               action="{{ route('owner.packages.destroy', ['id' => $package->id]) }}"
-                              onsubmit="return confirm('Delete this package?')">
+                              data-confirm-title="Delete this package?" data-confirm="Organizers will no longer be able to choose it. This can't be undone." data-confirm-button="Delete package">
                             @csrf
                             @method('DELETE')
 
-                            <button class="admin-button admin-table-icon admin-table-icon--danger" type="submit" aria-label="Delete" title="Delete"><x-admin.table-action-icon name="delete" /></button>
+                            <button class="admin-button admin-table-icon admin-table-icon--danger" type="submit" aria-label="{{ __('Delete') }}" title="{{ __('Delete') }}"><x-admin.table-action-icon name="delete" /></button>
                         </form>
                         </div>
                     </td>
