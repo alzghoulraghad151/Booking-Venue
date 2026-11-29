@@ -14,18 +14,18 @@
 @section('account-content')
     <header class="profile-intro">
         <h1>{{ __('My profile') }}</h1>
-        <p>Manage your photo and contact details.</p>
+        <p>{{ __('Manage your photo and contact details.') }}</p>
     </header>
 
     @if (session('status'))
-        <p class="profile-status" role="status">{{ session('status') }}</p>
+        <p class="profile-status" role="status">{{ __(session('status')) }}</p>
     @endif
 
     <section class="profile-panel profile-photo" aria-labelledby="profile-photo-heading">
 
         @if ($user->profile_photo_url)
             <img src="{{ $user->profile_photo_url }}"
-                 alt="Profile photo" width="96" height="96">
+                 alt="{{ __('Profile photo') }}" width="96" height="96">
         @else
             <span class="profile-avatar-placeholder" aria-hidden="true">
                 {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($user->name, 0, 1)) }}
@@ -34,7 +34,7 @@
 
         <div class="profile-photo-copy">
             <h2 id="profile-photo-heading">{{ __('Profile photo') }}</h2>
-            <p>Use a JPG, PNG, or WebP image.</p>
+            <p>{{ __('Use a JPG, PNG, or WebP image.') }}</p>
             <div class="profile-photo-actions">
                 <form method="POST"
                       action="{{ route('account.profile-photo.update') }}"
@@ -101,7 +101,7 @@
                 <input id="display-email" type="email"
                        value="{{ $user->email }}" readonly>
 
-                <button type="button" id="edit-email" aria-label="Edit email address">
+                <button type="button" id="edit-email" aria-label="{{ __('Edit email address') }}">
                     {{ __('Edit') }}
                 </button>
             </div>

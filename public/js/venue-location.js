@@ -64,15 +64,15 @@
         const zoom = hasPin ? 16 : (street.value.trim() ? 14 : 11);
 
         if (!hasPin && (lat.value || lng.value)) {
-            status.textContent = 'Enter both latitude and longitude to place the pin.';
+            status.textContent = window.conveneTranslate('Enter both latitude and longitude to place the pin.');
         } else if (hasPin && (la < JORDAN.minLat || la > JORDAN.maxLat || ln < JORDAN.minLng || ln > JORDAN.maxLng)) {
-            status.textContent = 'This pin is outside Jordan. Check that latitude and longitude are not swapped.';
+            status.textContent = window.conveneTranslate('This pin is outside Jordan. Check that latitude and longitude are not swapped.');
         } else if (hasPin) {
-            status.textContent = `Guests will see a pin at ${la.toFixed(5)}, ${ln.toFixed(5)}.`;
+            status.textContent = window.conveneTranslate('Guests will see a pin at :latitude, :longitude.', { latitude: la.toFixed(5), longitude: ln.toFixed(5) });
         } else {
             status.textContent = city?.value
-                ? 'No pin yet. Guests will see an approximate area around this address.'
-                : 'Choose the city or set a pin to preview the map.';
+                ? window.conveneTranslate('No pin yet. Guests will see an approximate area around this address.')
+                : window.conveneTranslate('Choose the city or set a pin to preview the map.');
         }
         box.classList.toggle('has-pin', hasPin);
 
@@ -89,12 +89,12 @@
     box.querySelector('[data-location-apply]').addEventListener('click', () => {
         const text = paste.value.trim();
         if (/^https?:\/\/(maps\.app\.goo\.gl|goo\.gl)\//i.test(text)) {
-            status.textContent = 'Short share links can\'t be read. Open the link, then copy the full address bar link or the coordinates.';
+            status.textContent = window.conveneTranslate('Short share links can\'t be read. Open the link, then copy the full address bar link or the coordinates.');
             return;
         }
         const pair = readPair(text);
         if (!pair) {
-            status.textContent = 'No coordinates found. Paste a Google Maps link or numbers like 31.9686, 35.9010.';
+            status.textContent = window.conveneTranslate('No coordinates found. Paste a Google Maps link or numbers like 31.9686, 35.9010.');
             paste.focus();
             return;
         }
@@ -112,7 +112,7 @@
     const here = box.querySelector('[data-location-here]');
     if (!('geolocation' in navigator)) here.hidden = true;
     here.addEventListener('click', () => {
-        status.textContent = 'Finding your location…';
+        status.textContent = window.conveneTranslate('Finding your location…');
         here.disabled = true;
         navigator.geolocation.getCurrentPosition((position) => {
             here.disabled = false;
@@ -120,7 +120,7 @@
             render();
         }, () => {
             here.disabled = false;
-            status.textContent = 'Your location is not available. Allow location access or paste the coordinates.';
+            status.textContent = window.conveneTranslate('Your location is not available. Allow location access or paste the coordinates.');
         }, { enableHighAccuracy: true, timeout: 10000 });
     });
 

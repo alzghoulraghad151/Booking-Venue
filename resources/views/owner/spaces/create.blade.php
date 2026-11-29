@@ -7,7 +7,7 @@
 <div>
         <h1>{{ __('Add a space') }}</h1>
         @if ($venues->isEmpty())
-            <p>You need an existing venue before adding a space.</p>
+            <p>{{ __('You need an existing venue before adding a space.') }}</p>
         @else
             @include('owner.spaces._form', ['space' => null, 'editing' => false])
         @endif

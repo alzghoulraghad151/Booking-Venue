@@ -26,14 +26,15 @@ class PublicSpaceSearchController extends Controller
         ]);
 
         $search = trim($filters['search'] ?? '');
-        $address = trim($filters['address'] ?? '');
+        $addressFilter = trim($filters['address'] ?? '');
+        $address = Venue::canonicalCity($addressFilter);
         $venueId = $filters['venue_id'] ?? null;
         $capacity = $filters['capacity'] ?? null;
         $eventTypeId = $filters['event_type_id'] ?? null;
         $minRate = $filters['min_rate'] ?? null;
         $maxRate = $filters['max_rate'] ?? null;
         $sort = $filters['sort'] ?? 'newest';
-        $isEnglish = ($filters['lang'] ?? 'en') === 'en';
+        $isEnglish = ($filters['lang'] ?? app()->getLocale()) === 'en';
         $searched = $search !== '' || $address !== '' || $venueId !== null || $capacity !== null
             || $eventTypeId !== null || $minRate !== null || $maxRate !== null;
 
@@ -59,11 +60,11 @@ class PublicSpaceSearchController extends Controller
                 'spaceLayouts.eventTypes',
             ])
             ->where('spaces.status', 'active')
-            ->whereHas('venue', function ($query) use ($address): void {
+            ->whereHas('venue', function ($query) use ($address, $addressFilter): void {
                 $query->where('status', 'approved')
                     ->where('is_active_by_owner', true)
                     ->when($address !== '', fn ($venueQuery) => $venueQuery
-                        ->where('address', $address));
+                        ->whereIn('address', array_unique([$address, $addressFilter])));
             })
             ->when($search !== '', fn ($query) => $query->where(function ($matches) use ($search): void {
                 $matches->where('spaces.name', 'like', '%'.$search.'%')

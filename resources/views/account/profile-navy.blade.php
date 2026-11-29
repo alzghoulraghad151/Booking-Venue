@@ -20,7 +20,7 @@
 @section('content')
 <div class="npf" data-profile>
     {{-- ================= LEFT: navy overview ================= --}}
-    <aside class="npf-left" aria-label="Account overview">
+    <aside class="npf-left" aria-label="{{ __('Account overview') }}">
         <div class="npf-id">
             <p class="npf-eyebrow">{{ __('My profile') }}</p>
             <h1 class="npf-name" data-display-name>{{ $user->name }}</h1>
@@ -34,7 +34,7 @@
             <div><dd>{{ $money($stats['spent']) }}</dd><dt>{{ __('JOD spent') }}</dt></div>
         </dl>
 
-        <nav class="npf-links" aria-label="Quick links">
+        <nav class="npf-links" aria-label="{{ __('Quick links') }}">
             @if (Route::has('my-bookings.index'))
                 <a href="{{ route('my-bookings.index') }}"><i data-lucide="calendar-check"></i><span>{{ __('My bookings') }}</span><i data-lucide="chevron-right"></i></a>
             @endif
@@ -50,7 +50,7 @@
     {{-- ================= RIGHT: ivory details ================= --}}
     <section class="npf-right" aria-label="{{ __('Your details') }}">
         @if (session('status'))
-            <p class="npf-sr" role="status" data-toast-source>{{ session('status') }}</p>
+            <p class="npf-sr" role="status" data-toast-source>{{ __(session('status')) }}</p>
         @endif
 
         <h2 class="npf-label">{{ __('Your details') }}</h2>
@@ -66,8 +66,8 @@
                 <input id="npf-name" name="name" type="text" value="{{ old('name', $user->name) }}" maxlength="255" required autocomplete="name">
             </span>
             <input type="hidden" name="phone" value="{{ $user->phone }}" data-keep>
-            <button type="button" class="npf-icon" data-edit aria-label="Edit full name" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
-            <button type="submit" class="npf-icon npf-icon--save" data-save hidden aria-label="Save full name" title="{{ __('Save') }}"><i data-lucide="check"></i></button>
+            <button type="button" class="npf-icon" data-edit aria-label="{{ __('Edit full name') }}" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
+            <button type="submit" class="npf-icon npf-icon--save" data-save hidden aria-label="{{ __('Save full name') }}" title="{{ __('Save') }}"><i data-lucide="check"></i></button>
             <p class="npf-error" role="alert" data-error @error('name') @else hidden @enderror>@error('name'){{ $message }}@enderror</p>
         </form>
 
@@ -81,9 +81,9 @@
                 <label class="npf-sr" for="npf-email">{{ __('Email') }}</label>
                 <input id="npf-email" name="email" type="email" value="{{ old('email', $user->email) }}" maxlength="255" required autocomplete="email">
                 <label class="npf-sr" for="npf-email-password">{{ __('Current password') }}</label>
-                <input id="npf-email-password" name="current_password" type="password" placeholder="Current password to confirm" required autocomplete="current-password">
+                <input id="npf-email-password" name="current_password" type="password" placeholder="{{ __('Current password to confirm') }}" required autocomplete="current-password">
             </span>
-            <button type="button" class="npf-icon" data-edit aria-label="Edit email" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
+            <button type="button" class="npf-icon" data-edit aria-label="{{ __('Edit email') }}" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
             <button type="submit" class="npf-icon npf-icon--save" data-save hidden aria-label="{{ __('Save email') }}" title="{{ __('Save') }}"><i data-lucide="check"></i></button>
             <p class="npf-error" role="alert" data-error hidden></p>
         </form>
@@ -93,14 +93,14 @@
             @csrf
             @method('PATCH')
             <span class="npf-row__label"><i data-lucide="phone"></i> {{ __('Phone') }}</span>
-            <span class="npf-row__value" data-value data-empty="Not added">{{ $user->phone ?: 'Not added' }}</span>
+            <span class="npf-row__value" data-value data-empty="{{ __('Not added') }}">{{ $user->phone ?: 'Not added' }}</span>
             <span class="npf-row__field" hidden data-field>
                 <label class="npf-sr" for="npf-phone">{{ __('Phone') }}</label>
                 <input id="npf-phone" name="phone" type="tel" value="{{ old('phone', $user->phone) }}" maxlength="20" autocomplete="tel" inputmode="tel">
             </span>
             <input type="hidden" name="name" value="{{ $user->name }}" data-keep>
-            <button type="button" class="npf-icon" data-edit aria-label="Edit phone" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
-            <button type="submit" class="npf-icon npf-icon--save" data-save hidden aria-label="Save phone" title="{{ __('Save') }}"><i data-lucide="check"></i></button>
+            <button type="button" class="npf-icon" data-edit aria-label="{{ __('Edit phone') }}" title="{{ __('Edit') }}"><i data-lucide="pen"></i></button>
+            <button type="submit" class="npf-icon npf-icon--save" data-save hidden aria-label="{{ __('Save phone') }}" title="{{ __('Save') }}"><i data-lucide="check"></i></button>
             <p class="npf-error" role="alert" data-error @error('phone') @else hidden @enderror>@error('phone'){{ $message }}@enderror</p>
         </form>
 
@@ -113,7 +113,7 @@
 
         <div class="npf-row npf-row--password" data-password-row>
             <span class="npf-row__label"><i data-lucide="lock"></i> {{ __('Password') }}</span>
-            <span class="npf-row__value" aria-label="Hidden">••••••••</span>
+            <span class="npf-row__value" aria-label="{{ __('Hidden') }}">••••••••</span>
             <button type="button" class="npf-pill" data-password-toggle aria-expanded="false" aria-controls="npf-password-form">{{ __('Change') }}</button>
 
             <form id="npf-password-form" class="npf-subform" method="POST" action="{{ route('account.password.update') }}" data-password-form
@@ -126,11 +126,11 @@
                     <input name="password" type="password" autocomplete="new-password" required></label>
                 <label><span>{{ __('Confirm new password') }}</span>
                     <input name="password_confirmation" type="password" autocomplete="new-password" required></label>
-                <p class="npf-hint">At least 8 characters, with upper and lower case letters and a symbol.</p>
+                <p class="npf-hint">{{ __('At least 8 characters, with upper and lower case letters and a symbol.') }}</p>
                 <p class="npf-error" role="alert" data-error @unless ($errors->hasAny(['current_password', 'password'])) hidden @endunless>{{ $errors->first('current_password') ?: $errors->first('password') }}</p>
                 <div class="npf-subform__actions">
                     <button type="button" class="npf-pill" data-password-toggle>{{ __('Cancel') }}</button>
-                    <button type="submit" class="npf-pill npf-pill--dark"><i data-lucide="check"></i> Change password</button>
+                    <button type="submit" class="npf-pill npf-pill--dark"><i data-lucide="check"></i> {{ __('Change password') }}</button>
                 </div>
             </form>
         </div>
@@ -138,11 +138,11 @@
         @if ($isOrganizer && Route::has('account.destroy'))
             <div class="npf-row npf-row--danger" data-delete-row>
                 <span class="npf-row__label"><i data-lucide="trash-2"></i> {{ __('Delete account') }}</span>
-                <span class="npf-row__value">Permanently close your account. You will be signed out right away.</span>
+                <span class="npf-row__value">{{ __('Permanently close your account. You will be signed out right away.') }}</span>
                 <button type="button" class="npf-pill npf-pill--red" data-delete-toggle aria-expanded="false" aria-controls="npf-delete-form">{{ __('Delete') }}</button>
 
                 <form id="npf-delete-form" class="npf-subform" method="POST" action="{{ route('account.destroy') }}"
-                      data-confirm-title="Delete your account?" data-confirm="Your account will be closed and you will be signed out. This can't be undone." data-confirm-button="Delete account"
+                      data-confirm-title="Delete your account?" data-confirm="{{ __('Your account will be closed and you will be signed out. This can\'t be undone.') }}" data-confirm-button="Delete account"
                       @unless ($errors->deleteAccount->any()) hidden @endunless>
                     @csrf
                     @method('DELETE')

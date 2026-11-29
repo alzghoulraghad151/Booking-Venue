@@ -5,7 +5,7 @@
 
 @section('content')
 <div>
-        <h1>Edit {{ $space->name }}</h1>
+        <h1>{{ __('Edit') }} {{ $space->name }}</h1>
         <p>Venue: {{ $space->venue->name }}</p>
         @include('owner.spaces._form', ['editing' => true])
     </div>

@@ -9,7 +9,8 @@
 .nau [data-lucide], .nau svg.lucide { width: 18px; height: 18px; flex: none; }
 .nau-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .nau :focus-visible { outline: 2px solid #8A1F2C; outline-offset: 2px; }
-.nau-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 40px; color: #0E1F38; text-decoration: none; font: 300 20px 'Unbounded', sans-serif; letter-spacing: .06em; }
+.nau-header { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 24px; margin-bottom: 40px; }
+.nau-brand { display: inline-flex; align-items: center; gap: 10px; color: #0E1F38; text-decoration: none; font: 300 20px 'Unbounded', sans-serif; letter-spacing: .06em; }
 .nau-brand b { font-weight: 500; }
 .nau-col { width: min(400px, 100%); }
 .convene-site .nau-title { margin: 0; color: #0E1F38 !important; font: 500 34px/1.15 'Playfair Display', 'Amiri', Georgia, serif !important; text-align: center; }

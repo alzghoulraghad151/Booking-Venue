@@ -9,7 +9,7 @@
         <figure class="venue-photo--primary">
             <img src="{{ $primary->image_url }}" alt="{{ $venue->name }} — featured photo" loading="lazy">
             @if ($primary->is_primary)
-                <figcaption>Primary photo</figcaption>
+                <figcaption>{{ __('Primary photo') }}</figcaption>
             @endif
         </figure>
 
@@ -20,5 +20,5 @@
         @endforeach
     </div>
 @else
-    <p>No photos have been uploaded for this venue.</p>
+    <p>{{ __('No photos have been uploaded for this venue.') }}</p>
 @endif

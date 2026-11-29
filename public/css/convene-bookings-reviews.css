@@ -16,6 +16,7 @@
     font: inherit; text-align: start; cursor: pointer;
 }
 .nbr-bar__icon { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--nbr-red); }
+.nbr-bar__text > span:not(.nbr-bar__icon) { min-width: 0; }
 .nbr-bar__icon svg { width: 17px; height: 17px; fill: currentColor; }
 .nbr-bar__text b { display: block; font-size: 14.5px; font-weight: 600; }
 .nbr-bar__text small { display: block; margin-top: 2px; overflow: hidden; color: rgba(247, 245, 240, 0.68); font-size: 12.5px; text-overflow: ellipsis; white-space: nowrap; }

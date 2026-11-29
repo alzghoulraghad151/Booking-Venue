@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Manage Venues')
+@section('title', __('Manage Venues'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
@@ -21,7 +21,7 @@
 @endpush
 
 @section('content')
-<x-admin.list-heading title="Manage Venues" description="Find venues and review pending listings before approving or rejecting them." />
+<x-admin.list-heading title="{{ __('Manage Venues') }}" description="{{ __('Find venues and review pending listings before approving or rejecting them.') }}" />
     <div class="cv-data-list">
 
     <div>
@@ -30,7 +30,7 @@
         <x-admin.table-filters :action="route('admin.venues.index')">
         <div class="cv-field cv-field--search">
             <label for="admin-venues-index-search">{{ __('Search') }}</label>
-            <input type="search" placeholder="Venue or owner name" id="admin-venues-index-search" name="search"
+            <input type="search" placeholder="{{ __('Venue or owner name') }}" id="admin-venues-index-search" name="search"
            value="{{ $search }}" maxlength="100">
         </div>
         <div class="cv-field">
@@ -47,14 +47,14 @@
 
 
     <div class="admin-list-panel">
-        <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Venues table">
+        <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="{{ __('Venues table') }}">
         <table class="dashboard-table cv-admin-list-table" data-table-kind="admin-venues-index">
             <colgroup><col style="width: 34%"><col><col><col><col class="cv-admin-actions-col"></colgroup>
             <thead>
                 <tr>
                     <th scope="col">{{ __('Venue') }}</th>
                     <th scope="col">{{ __('Owner') }}</th>
-                    <th scope="col">Registered on</th>
+                    <th scope="col">{{ __('Registered on') }}</th>
                     <th scope="col">{{ __('Status') }}</th>
                     <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                 </tr>
@@ -64,12 +64,12 @@
                     <tr>
                         <td data-label="{{ __('Venue') }}" data-wide><x-admin.table-identity :name="$venue->name" :subtitle="$venue->address" /></td>
                         <td data-label="{{ __('Owner') }}">{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
-                        <td data-label="Registered on">{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
+                        <td data-label="{{ __('Registered on') }}">{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
                         <td data-label="{{ __('Status') }}">
-                            <span class="venue-status venue-status--{{ $venue->status }}">{{ ucfirst($venue->status) }}</span>
+                            <span class="venue-status venue-status--{{ $venue->status }}">{{ __(ucfirst($venue->status)) }}</span>
                         </td>
                         <td class="admin-table-actions">
-                            <a class="admin-table-icon" href="{{ route('admin.venues.show', $venue) }}" aria-label="View {{ $venue->name }}" title="View">
+                            <a class="admin-table-icon" href="{{ route('admin.venues.show', $venue) }}" aria-label="View {{ $venue->name }}" title="{{ __('View') }}">
                                     <x-admin.table-action-icon name="view" />
                                 </a>
                         </td>

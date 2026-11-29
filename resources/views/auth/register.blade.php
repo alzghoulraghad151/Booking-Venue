@@ -1,6 +1,6 @@
 @extends('layouts.auth')
 
-@section('title', "Create an account")
+@section('title', __('Create an account'))
 
 @section('auth-form')
         <h1>{{ __('Create an account') }}</h1>
@@ -68,7 +68,7 @@
             </div>
 
            <button type="submit" class="auth-submit" data-pending-label="Creating account…">
-    Create account
+    {{ __('Create account') }}
 </button>
         </form>
 

@@ -4,7 +4,7 @@
         && filled(config('services.stripe.webhook_secret')))
         <form class="site-booking-payment" method="POST" action="{{ route('my-bookings.checkout', $booking) }}">
             @csrf
-            <button class="site-button" type="submit">Pay in USD · Sandbox</button>
+            <button class="site-button" type="submit">{{ __('Pay in USD · Sandbox') }}</button>
             <small>Demo rate: 1 JOD = {{ \App\Services\StripeBookingCheckout::DEMO_USD_PER_JOD }} USD.</small>
         </form>
     @endif
@@ -15,7 +15,7 @@
                 @foreach ($booking->details as $detail)
                     <dl class="site-booking-facts">
                         <div>
-                            <dt>Space</dt>
+                            <dt>{{ __('Space') }}</dt>
                             <dd>{{ $detail->space?->name ?? 'Unavailable' }}</dd>
                         </div>
                         <div>
@@ -42,7 +42,7 @@
                         </div>
                         <div>
                             <dt>{{ __('Price') }}</dt>
-                            <dd>{{ number_format((float) $detail->total_price, 2) }} JOD</dd>
+                            <dd>{{ number_format((float) $detail->total_price, 2) }} {{ __('JOD') }}</dd>
                         </div>
                     </dl>
                 @endforeach
@@ -63,7 +63,7 @@
                     <label for="rating-{{ $booking->id }}">{{ __('Rating') }}</label>
                     <select id="rating-{{ $booking->id }}" name="rating" required
                             @if ($showReviewErrors && $errors->has('rating')) aria-invalid="true" aria-describedby="rating-error-{{ $booking->id }}" @endif>
-                        <option value="">Select a rating</option>
+                        <option value="">{{ __('Select a rating') }}</option>
                         @foreach (range(1, 5) as $rating)
                             <option value="{{ $rating }}" @selected((string) ($showReviewErrors ? old('rating') : $booking->review?->rating) === (string) $rating)>{{ $rating }} / 5</option>
                         @endforeach
@@ -74,7 +74,7 @@
                         @enderror
                     @endif
 
-                    <label for="comment-{{ $booking->id }}">Comment <small>(optional)</small></label>
+                    <label for="comment-{{ $booking->id }}">{{ __('Comment') }} <small>{{ __('(optional)') }}</small></label>
                     <textarea id="comment-{{ $booking->id }}" name="comment" rows="3" maxlength="2000"
                               @if ($showReviewErrors && $errors->has('comment')) aria-invalid="true" aria-describedby="comment-error-{{ $booking->id }}" @endif>{{ $showReviewErrors ? old('comment') : $booking->review?->comment }}</textarea>
                     @if ($showReviewErrors)

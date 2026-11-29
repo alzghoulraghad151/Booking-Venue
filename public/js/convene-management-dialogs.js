@@ -27,7 +27,7 @@
         const dropdown = target.closest('[data-selection-dropdown]');
         if (!dropdown || !target.matches('input[type="checkbox"]')) return;
         const selected = Array.from(dropdown.querySelectorAll('input:checked'), input => input.labels[0].textContent.trim());
-        dropdown.querySelector('[data-selection-summary]').textContent = selected.join(', ') || 'Select event types';
+        dropdown.querySelector('[data-selection-summary]').textContent = selected.join(', ') || window.conveneTranslate('Select event types');
     });
 
     content.addEventListener('keydown', (event) => {
@@ -75,11 +75,11 @@
 
         const request = new AbortController();
         editRequest = request;
-        editTitle.textContent = 'Edit';
+        editTitle.textContent = window.conveneTranslate('Edit');
         editBody.setAttribute('aria-busy', 'true');
         const status = document.createElement('p');
         status.setAttribute('role', 'status');
-        status.textContent = 'Loading…';
+        status.textContent = window.conveneTranslate('Loading…');
         editBody.replaceChildren(status);
         edit.showModal();
 

@@ -2,7 +2,7 @@
     <div class="admin-brand">
         <a href="{{ route(Route::has('admin.dashboard') ? 'admin.dashboard' : 'admin.users.index') }}">
             <span class="dar-sidebar-wordmark">@include('partials.site.logo-mark')<span class="nv-word">CON<b>VENE</b></span></span>
-            <span class="dar-sidebar-role">Administration</span>
+            <span class="dar-sidebar-role">{{ __('Administration') }}</span>
         </a>
     </div>
 

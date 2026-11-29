@@ -52,7 +52,7 @@
             if (!fits && radio.checked) radio.checked = false;
             if (warn) {
                 warn.hidden = fits;
-                warn.textContent = fits ? '' : `Not available for ${eventName()}`;
+                warn.textContent = fits ? '' : window.conveneTranslate('Not available for :event', { event: eventName() });
             }
 
             const chip = chips.find((c) => c.dataset.layoutPick === radio.value);
@@ -68,11 +68,11 @@
 
         if (layoutEmpty) {
             layoutEmpty.hidden = enabled.length > 0;
-            layoutEmpty.textContent = `No layout of this space is available for ${eventName()}.`;
+            layoutEmpty.textContent = window.conveneTranslate('No layout of this space is available for :event.', { event: eventName() });
         }
         if (layoutFilterNote) {
             layoutFilterNote.hidden = type === '';
-            layoutFilterNote.textContent = type ? `${enabled.length} of ${layoutOptions.length} layouts available for ${eventName()}.` : '';
+            layoutFilterNote.textContent = type ? window.conveneTranslate(':available of :total layouts available for :event.', { available: enabled.length, total: layoutOptions.length, event: eventName() }) : '';
         }
     }
 
@@ -88,7 +88,7 @@
         }
         if (layoutSummary) {
             layoutSummary.textContent = current
-                ? `${current.dataset.layoutLabel} · up to ${current.dataset.layoutCapacity} guests`
+                ? window.conveneTranslate(':layout · up to :count guests', { layout: current.dataset.layoutLabel, count: current.dataset.layoutCapacity })
                 : 'Choose a layout';
             layoutSummary.classList.toggle('is-empty', !current);
         }
@@ -144,7 +144,7 @@
         const min = Number(card.dataset.minGuests);
         const max = Number(card.dataset.maxGuests);
         return guests < min || guests > max
-            ? `${card.dataset.packageName} is for ${min}–${max} guests, and the ${layout.dataset.layoutLabel} layout holds ${guests}. Choose another layout or book the space only.`
+            ? window.conveneTranslate(':package is for :min–:max guests, and the :layout layout holds :guests. Choose another layout or book the space only.', { package: card.dataset.packageName, min, max, layout: layout.dataset.layoutLabel, guests })
             : '';
     }
 
@@ -162,17 +162,17 @@
             if (!offered && radio.checked) clearPackage();
             if (warn) {
                 warn.hidden = offered;
-                warn.textContent = offered ? '' : `Not available for ${eventName()}`;
+                warn.textContent = offered ? '' : window.conveneTranslate('Not available for :event', { event: eventName() });
             }
             if (offered) available++;
         }
         if (packageEmpty) {
             packageEmpty.hidden = type === '' || available > 0;
-            packageEmpty.textContent = `No packages are offered for ${eventName()}. You can book the space only.`;
+            packageEmpty.textContent = window.conveneTranslate('No packages are offered for :event. You can book the space only.', { event: eventName() });
         }
         if (packageFilterNote) {
             packageFilterNote.hidden = type === '' || available === 0;
-            packageFilterNote.textContent = type ? `${available} of ${packages.length} packages available for ${eventName()}.` : '';
+            packageFilterNote.textContent = type ? window.conveneTranslate(':available of :total packages available for :event.', { available, total: packages.length, event: eventName() }) : '';
         }
         syncPackageUi();
     }
@@ -203,7 +203,7 @@
             row.classList.toggle('is-selected', packageRadio(row).checked);
         });
         if (packageSummary) {
-            packageSummary.textContent = chosen ? chosen.dataset.packageName : 'Space only (no package)';
+            packageSummary.textContent = chosen ? chosen.dataset.packageName : window.conveneTranslate('Space only (no package)');
             packageSummary.classList.toggle('is-empty', !chosen);
         }
         if (removePackage) removePackage.hidden = !chosen;
@@ -226,11 +226,11 @@
 
         if (status) {
             status.textContent = !hasType
-                ? 'Select an event type to continue.'
+                ? window.conveneTranslate('Select an event type to continue.')
                 : !hasLayout
                     ? (layoutOptions.some((o) => !radioOf(o).disabled)
-                        ? 'Choose a layout in the Capacity section.'
-                        : `No layout of this space is offered for ${eventName()}.`)
+                        ? window.conveneTranslate('Choose a layout in the Capacity section.')
+                        : window.conveneTranslate('No layout of this space is offered for :event.', { event: eventName() }))
                     : mismatch;
             status.hidden = status.textContent === '';
         }
@@ -248,7 +248,7 @@
         const chosen = chosenPackage();
         if (chosen && eventType.value !== '' && !offersType(chosen, eventType.value)) {
             clearPackage();
-            showPackageNote(`${chosen.dataset.packageName} was removed: it isn't offered for ${eventName()}.`);
+            showPackageNote(window.conveneTranslate(':package was removed: it isn\'t offered for :event.', { package: chosen.dataset.packageName, event: eventName() }));
         } else {
             showPackageNote('');
         }

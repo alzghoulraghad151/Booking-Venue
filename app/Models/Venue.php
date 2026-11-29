@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Venue extends Model
 {
@@ -17,6 +18,24 @@ class Venue extends Model
     {
         return static::withTrashed()->where('address', '<>', '')
             ->distinct()->orderBy('address')->pluck('address')->all();
+    }
+
+    public static function canonicalCity(string $city): string
+    {
+        $city = trim($city);
+        $normalize = fn (string $name): string => strtr(
+            preg_replace('/\p{Mn}/u', '', $name) ?? $name,
+            ['أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا']
+        );
+
+        $normalizedCity = $normalize($city);
+        foreach (trans('catalog.cityAr', [], 'ar') as $english => $arabic) {
+            if ($normalizedCity === $normalize($arabic)) {
+                return Str::title($english);
+            }
+        }
+
+        return $city;
     }
 
     protected $fillable = ['name', 'description', 'address', 'street_address', 'latitude', 'longitude'];

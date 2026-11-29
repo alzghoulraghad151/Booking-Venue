@@ -20,7 +20,7 @@
     $chips = collect([
         filled($search) ? ['key' => 'search', 'label' => '“'.$search.'”'] : null,
         filled($address) ? ['key' => 'address', 'label' => __($address)] : null,
-        $selectedType ? ['key' => 'event_type_id', 'label' => $selectedType->name] : null,
+        $selectedType ? ['key' => 'event_type_id', 'label' => __($selectedType->name)] : null,
         $capacity !== null ? ['key' => 'capacity', 'label' => __(':n+ guests', ['n' => $capacity])] : null,
         $selectedVenue ? ['key' => 'venue_id', 'label' => $selectedVenue->name] : null,
         $minRate !== null ? ['key' => 'min_rate', 'label' => __('From :n JOD/hr', ['n' => rtrim(rtrim(number_format((float) $minRate, 2), '0'), '.')])] : null,
@@ -41,7 +41,7 @@
 
 @section('content')
 <div class="nex" data-explore data-total="{{ $spaces->total() }}">
-    {{-- ================= Navy header with the search bar ================= --}}
+    {{-- Search header --}}
     <section class="nex-band" aria-labelledby="nex-title">
         <div class="nex-wrap">
             <h1 id="nex-title">{{ __('Find a space for your event') }}</h1>
@@ -67,7 +67,7 @@
                         <select name="event_type_id">
                             <option value="">{{ __('Any type') }}</option>
                             @foreach ($eventTypes as $eventType)
-                                <option value="{{ $eventType->id }}" @selected((string) $eventTypeId === (string) $eventType->id)>{{ $eventType->name }}</option>
+                                <option value="{{ $eventType->id }}" @selected((string) $eventTypeId === (string) $eventType->id)>{{ __($eventType->name) }}</option>
                             @endforeach
                         </select></span>
                 </label>
@@ -126,7 +126,7 @@
 
     <div class="nex-wrap nex-body">
         @if (session('favourite_status'))
-            <p class="nex-note" role="status">{{ session('favourite_status') }}</p>
+            <p class="nex-note" role="status">{{ __(session('favourite_status')) }}</p>
         @endif
 
         @if ($voiceSummary)

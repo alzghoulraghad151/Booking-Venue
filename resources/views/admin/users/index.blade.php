@@ -1,32 +1,32 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin - Manage Users')
+@section('title', __('Admin - Manage Users'))
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="{{ __('Manage Users') }}" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="{{ __('Create user') }}" />
+    <x-admin.list-heading title="{{ __('Manage Users') }}" description="{{ __('Find accounts by name, email, or phone and manage their roles and status.') }}" :action-url="route('admin.users.create')" action-label="{{ __('Create user') }}" />
     <div class="cv-data-list">
 
 
     @if (session('success'))
-        <p role="status">{{ session('success') }}</p>
+        <p role="status">{{ __(session('success')) }}</p>
     @endif
 
     <div class="admin-users-toolbar">
         <x-admin.table-filters :action="route('admin.users.index')">
         <div class="cv-field cv-field--search">
             <label for="admin-users-index-search">{{ __('Search') }}</label>
-            <input type="search" placeholder="Name, email, or phone" id="admin-users-index-search" name="search" aria-label="Search users" value="{{ $filters['search'] }}">
+            <input type="search" placeholder="{{ __('Name, email, or phone') }}" id="admin-users-index-search" name="search" aria-label="{{ __('Search users') }}" value="{{ $filters['search'] }}">
         </div>
         <div class="cv-field">
             <label for="admin-users-index-role">{{ __('Role') }}</label>
             <select id="admin-users-index-role" name="role" aria-label="{{ __('Role') }}">
                 <option value="">{{ __('All Roles') }}</option>
                 <option value="organizer" @selected($filters['role'] === 'organizer')>
-                    Organizer
+                    {{ __('Organizer') }}
                 </option>
                 <option value="venue_owner" @selected($filters['role'] === 'venue_owner')>
-                    Venue Owner
+                    {{ __('Venue Owner') }}
                 </option>
                 <option value="admin" @selected($filters['role'] === 'admin')>
                     Admin
@@ -36,12 +36,12 @@
         <div class="cv-field">
             <label for="admin-users-index-status">{{ __('Status') }}</label>
             <select id="admin-users-index-status" name="status" aria-label="{{ __('Status') }}">
-                <option value="">All Statuses</option>
+                <option value="">{{ __('All Statuses') }}</option>
                 <option value="active" @selected($filters['status'] === 'active')>
-                    Active
+                    {{ __('Active') }}
                 </option>
                 <option value="suspended" @selected($filters['status'] === 'suspended')>
-                    Suspended
+                    {{ __('Suspended') }}
                 </option>
             </select>
         </div>
@@ -50,16 +50,16 @@
 
 
     <div class="admin-list-panel">
-    <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Users table">
+    <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="{{ __('Users table') }}">
     <table class="dashboard-table cv-admin-list-table" data-table-kind="admin-users-index">
             <colgroup><col style="width: 35%"><col><col><col><col class="cv-admin-actions-col cv-admin-actions-col--three"></colgroup>
 
         <thead>
             <tr>
-                <th scope="col">User</th>
+                <th scope="col">{{ __('User') }}</th>
                 <th scope="col">{{ __('Role') }}</th>
                 <th scope="col">{{ __('Status') }}</th>
-                <th scope="col">Registered on</th>
+                <th scope="col">{{ __('Registered on') }}</th>
                 <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
         </thead>
@@ -67,13 +67,13 @@
         <tbody>
             @forelse ($users as $user)
                 <tr>
-                    <td data-label="User" data-wide><x-admin.table-identity :name="$user->name" :subtitle="$user->email" :detail="$user->phone" /></td>
-                    <td data-label="{{ __('Role') }}"><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
+                    <td data-label="{{ __('User') }}" data-wide><x-admin.table-identity :name="$user->name" :subtitle="$user->email" :detail="$user->phone" /></td>
+                    <td data-label="{{ __('Role') }}"><span class="cv-role">{{ __(ucwords(str_replace('_', ' ', $user->role))) }}</span></td>
                     <td data-label="{{ __('Status') }}"><x-admin.table-status :status="$user->status" /></td>
-                    <td data-label="Registered on">{{ $user->created_at->format('d M Y') }}</td>
+                    <td data-label="{{ __('Registered on') }}">{{ $user->created_at->format('d M Y') }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
-                            <a class="admin-table-icon" href="{{ route('admin.users.show', $user) }}" aria-label="View {{ $user->name }}" title="View">
+                            <a class="admin-table-icon" href="{{ route('admin.users.show', $user) }}" aria-label="View {{ $user->name }}" title="{{ __('View') }}">
                                         <x-admin.table-action-icon name="view" />
                                     </a>
                             <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="{{ __('Edit') }}">

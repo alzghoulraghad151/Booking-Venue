@@ -108,17 +108,17 @@ class PublicBookingDetailsRequest extends FormRequest
             ->find($this->integer('space_layout_id'));
 
         if (! $layout) {
-            $errors->add('space_layout_id', 'The selected layout does not belong to this space.');
+            $errors->add('space_layout_id', __('The selected layout does not belong to this space.'));
         } else {
             if (! $layout->eventTypes()->whereKey($eventTypeId)->exists()) {
-                $errors->add('space_layout_id', 'The selected layout does not support this event type.');
+                $errors->add('space_layout_id', __('The selected layout does not support this event type.'));
             }
 
             // The guest count of the booking = the capacity of the selected layout.
             $guests = (int) $layout->capacity;
 
             if ($guests > $space->capacity) {
-                $errors->add('space_layout_id', "The capacity of the selected layout ({$guests}) exceeds the capacity of this space ({$space->capacity}).");
+                $errors->add('space_layout_id', __('The capacity of the selected layout (:guests) exceeds the capacity of this space (:capacity).', ['guests' => $guests, 'capacity' => $space->capacity]));
             }
         }
 
@@ -132,12 +132,12 @@ class PublicBookingDetailsRequest extends FormRequest
                 || ! $package->is_active
                 || ! $package->items()->where('space_id', $space->getKey())->exists()
                 || (int) $package->owner_id !== (int) $space->venue->owner_id) {
-                $errors->add('package_id', 'The selected package is not available for this space.');
+                $errors->add('package_id', __('The selected package is not available for this space.'));
                 $package = null;
             } elseif (! $package->eventTypes()->whereKey($eventTypeId)->exists()) {
-                $errors->add('package_id', "The package '{$package->name}' does not support this event type.");
+                $errors->add('package_id', __("The package ':package' does not support this event type.", ['package' => $package->name]));
             } elseif ($layout && ($guests < $package->min_guests || $guests > $package->max_guests)) {
-                $errors->add('package_id', "The package '{$package->name}' accepts {$package->min_guests} to {$package->max_guests} guests, but the selected layout holds {$guests}.");
+                $errors->add('package_id', __("The package ':package' accepts :min to :max guests, but the selected layout holds :guests.", ['package' => $package->name, 'min' => $package->min_guests, 'max' => $package->max_guests, 'guests' => $guests]));
             }
         }
 
@@ -162,17 +162,17 @@ class PublicBookingDetailsRequest extends FormRequest
             }
 
             if ($start === false || $end === false) {
-                $errors->add('date', 'The booking date or time is invalid.');
+                $errors->add('date', __('The booking date or time is invalid.'));
             } else {
                 if ($start->lessThanOrEqualTo(CarbonImmutable::now(self::TIMEZONE))) {
-                    $errors->add('start_time', 'The booking must start in the future.');
+                    $errors->add('start_time', __('The booking must start in the future.'));
                 }
 
                 if ($end->lessThanOrEqualTo($start)) {
-                    $errors->add('end_time', 'The end time must be after the start time.');
+                    $errors->add('end_time', __('The end time must be after the start time.'));
                 } elseif ($end->getTimestamp() - $start->getTimestamp() < 3600) {
                     // Minimum booking is 1 hour (a package already includes 1 hour of the space).
-                    $errors->add('end_time', 'The minimum booking duration is 1 hour.');
+                    $errors->add('end_time', __('The minimum booking duration is 1 hour.'));
                 }
             }
         }

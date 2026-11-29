@@ -19,7 +19,7 @@
             </header>
 
             @if (session('favourite_status'))
-                <p class="favourites-status" role="status">{{ session('favourite_status') }}</p>
+                <p class="favourites-status" role="status">{{ __(session('favourite_status')) }}</p>
             @endif
 
             @if ($spaces->isNotEmpty())
@@ -44,9 +44,9 @@
                             </div>
                             <div class="favourite-card__body">
                                 <h2>{{ $space->name }}</h2>
-                                <p class="favourite-card__venue">{{ $space->venue->name }} · {{ $space->venue->address }}</p>
+                                <p class="favourite-card__venue">{{ $space->venue->name }} · {{ __($space->venue->address) }}</p>
                                 <div class="favourite-card__meta">
-                                    <span>Up to {{ $space->capacity }} {{ $space->capacity == 1 ? 'guest' : 'guests' }}</span>
+                                    <span>{{ __('Up to') }} {{ $space->capacity }} {{ __($space->capacity == 1 ? 'guest' : 'guests') }}</span>
                                     @if ($space->hourly_rate !== null)
                                         <strong>{{ number_format((float) $space->hourly_rate, 2) }} JOD / hour</strong>
                                     @endif

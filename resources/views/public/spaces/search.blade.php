@@ -1,6 +1,6 @@
 @extends('layouts.users')
 
-@section('title', "Find places")
+@section('title', __('Find places'))
 
 @php
     $cl = fn (?string $url, int $w) => $url && str_contains($url, 'res.cloudinary.com/') && ! preg_match('#/upload/[a-z]_#', $url)
@@ -20,13 +20,13 @@
         <div class="nvp-wrap">
             <p class="nvp-eyebrow">{{ __('Explore spaces') }}</p>
             <h1 id="places-title">{{ __('Find the right space for your event') }}</h1>
-            <p class="nvp-lead">Bookable rooms across our partner venues in Jordan. Filter by city, event type, guests and hourly rate.</p>
+            <p class="nvp-lead">{{ __('Bookable rooms across our partner venues in Jordan. Filter by city, event type, guests and hourly rate.') }}</p>
 
             <form class="nvp-filters" action="{{ route('spaces.search') }}" method="GET">
                 <div class="nvp-filters__main">
                     <label class="nvp-field nvp-field--wide">
                         <span>{{ __('Search') }}</span>
-                        <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Name, venue, event type or details" autocomplete="off">
+                        <input id="search" name="search" type="search" value="{{ $search }}" placeholder="{{ __('Name, venue, event type or details') }}" autocomplete="off">
                     </label>
                     <label class="nvp-field">
                         <span>{{ __('City') }}</span>
@@ -48,7 +48,7 @@
                     </label>
                     <label class="nvp-field nvp-field--narrow">
                         <span>{{ __('Guests') }}</span>
-                        <input id="capacity" name="capacity" type="number" min="1" value="{{ $capacity }}" placeholder="Any size">
+                        <input id="capacity" name="capacity" type="number" min="1" value="{{ $capacity }}" placeholder="{{ __('Any size') }}">
                     </label>
                     <button class="nvp-go" type="submit" aria-label="{{ __('Apply filters') }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -68,20 +68,20 @@
                     </label>
                     <label class="nvp-chipfield">
                         <span>{{ __('From (JOD/hr)') }}</span>
-                        <input id="filter-min-rate" name="min_rate" type="number" min="0" step="0.01" value="{{ $minRate }}" placeholder="Min">
+                        <input id="filter-min-rate" name="min_rate" type="number" min="0" step="0.01" value="{{ $minRate }}" placeholder="{{ __('Min') }}">
                     </label>
                     <label class="nvp-chipfield">
                         <span>{{ __('To (JOD/hr)') }}</span>
-                        <input name="max_rate" type="number" min="0" step="0.01" value="{{ $maxRate }}" placeholder="Max" aria-label="Maximum hourly rate">
+                        <input name="max_rate" type="number" min="0" step="0.01" value="{{ $maxRate }}" placeholder="{{ __('Max') }}" aria-label="{{ __('Maximum hourly rate') }}">
                     </label>
                     <label class="nvp-chipfield">
                         <span>{{ __('Sort') }}</span>
                         <select id="filter-sort" name="sort">
-                            <option value="newest" @selected($sort === 'newest')>Recently added</option>
+                            <option value="newest" @selected($sort === 'newest')>{{ __('Recently added') }}</option>
                             <option value="price_low" @selected($sort === 'price_low')>{{ __('Price: low to high') }}</option>
                             <option value="price_high" @selected($sort === 'price_high')>{{ __('Price: high to low') }}</option>
                             <option value="capacity" @selected($sort === 'capacity')>{{ __('Guest capacity') }}</option>
-                            <option value="rating" @selected($sort === 'rating')>Top rated</option>
+                            <option value="rating" @selected($sort === 'rating')>{{ __('Top rated') }}</option>
                             <option value="name" @selected($sort === 'name')>{{ __('Name') }}</option>
                         </select>
                     </label>
@@ -95,7 +95,7 @@
 
     <div class="nvp-wrap nvp-body">
         @if (session('favourite_status'))
-            <p class="nvp-note" role="status">{{ session('favourite_status') }}</p>
+            <p class="nvp-note" role="status">{{ __(session('favourite_status')) }}</p>
         @endif
 
         @if ($voiceSummary)
@@ -113,11 +113,11 @@
         @endif
 
         <div class="nvp-results-head">
-            <h2>{{ number_format($spaces->total()) }} {{ \Illuminate\Support\Str::plural('space', $spaces->total()) }} <em>available</em></h2>
-            <p>Showing {{ number_format($spaces->count()) }} on this page</p>
+            <h2>{{ number_format($spaces->total()) }} {{ \Illuminate\Support\Str::plural('space', $spaces->total()) }} <em>{{ __('available') }}</em></h2>
+            <p>{{ __('Showing') }} {{ number_format($spaces->count()) }} on this page</p>
         </div>
 
-        <section class="nvp-grid" aria-label="Available places">
+        <section class="nvp-grid" aria-label="{{ __('Available places') }}">
             @forelse ($spaces as $space)
                 @php($image = $space->images->first())
                 @php($imageUrls = $space->images->pluck('image_url')->map(fn ($u) => $cl($u, 900))->values())
@@ -133,12 +133,12 @@
                         </a>
 
                         @if ($space->hourly_rate !== null)
-                            <span class="nvp-chip">From {{ rtrim(rtrim(number_format((float) $space->hourly_rate, 2), '0'), '.') }} JOD<small> / hr</small></span>
+                            <span class="nvp-chip">{{ __('From') }} {{ rtrim(rtrim(number_format((float) $space->hourly_rate, 2), '0'), '.') }} {{ __('JOD') }}<small> {{ __('/ hr') }}</small></span>
                         @endif
 
                         @if ($space->images->count() > 1)
-                            <button class="nvp-arrow place-card__image-arrow place-card__image-arrow--previous" type="button" aria-label="Previous image"><span aria-hidden="true">‹</span></button>
-                            <button class="nvp-arrow place-card__image-arrow place-card__image-arrow--next" type="button" aria-label="Next image"><span aria-hidden="true">›</span></button>
+                            <button class="nvp-arrow place-card__image-arrow place-card__image-arrow--previous" type="button" aria-label="{{ __('Previous image') }}"><span aria-hidden="true">‹</span></button>
+                            <button class="nvp-arrow place-card__image-arrow place-card__image-arrow--next" type="button" aria-label="{{ __('Next image') }}"><span aria-hidden="true">›</span></button>
                         @endif
 
                         @if (auth()->check() && auth()->user()->role === 'organizer')
@@ -147,7 +147,7 @@
                                 <button class="nvp-heart place-card__favorite @if ($isFavorite) is-active @endif" type="submit" aria-label="{{ $isFavorite ? 'Remove from favorites' : 'Add to favorites' }}" aria-pressed="{{ $isFavorite ? 'true' : 'false' }}">{!! $heart !!}</button>
                             </form>
                         @else
-                            <a class="nvp-heart" href="{{ route('login') }}" aria-label="Sign in to add to favorites">{!! $heart !!}</a>
+                            <a class="nvp-heart" href="{{ route('login') }}" aria-label="{{ __('Sign in to add to favorites') }}">{!! $heart !!}</a>
                         @endif
 
                         <div class="nvp-card__meta">
@@ -161,18 +161,18 @@
                             <p class="nvp-card__desc">{{ \Illuminate\Support\Str::limit($space->description, 110) }}</p>
                         @endif
                         <div class="nvp-card__facts">
-                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> Up to {{ $space->capacity }} guests</span>
+                            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> {{ __('Up to') }} {{ $space->capacity }} {{ __('guests') }}</span>
                             @if ((int) $space->venue_review_count > 0)
                                 <span aria-label="Rated {{ number_format((float) $space->venue_average_rating, 1) }} out of 5 from {{ $space->venue_review_count }} reviews"><b aria-hidden="true">★</b> {{ number_format((float) $space->venue_average_rating, 1) }} <small>({{ $space->venue_review_count }})</small></span>
                             @endif
                         </div>
-                        <a class="nvp-card__cta" href="{{ route('spaces.show', $space) }}">View details <span aria-hidden="true">→</span></a>
+                        <a class="nvp-card__cta" href="{{ route('spaces.show', $space) }}">{{ __('View details') }} <span aria-hidden="true">→</span></a>
                     </div>
                 </article>
             @empty
                 <div class="nvp-empty">
                     <h3>{{ __('No places match these filters') }}</h3>
-                    <p>Try another city, number of guests, event type or price range.</p>
+                    <p>{{ __('Try another city, number of guests, event type or price range.') }}</p>
                     <a class="nvp-pill nvp-pill--dark" href="{{ route('spaces.search') }}">{{ __('See all places') }}</a>
                 </div>
             @endforelse

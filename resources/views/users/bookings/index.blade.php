@@ -12,12 +12,12 @@
             <div>
                 <p class="site-bookings-eyebrow">{{ __('Organizer dashboard') }}</p>
                 <h1>{{ __('My bookings') }}</h1>
-                <p>Track the status of your venue bookings.</p>
+                <p>{{ __('Track the status of your venue bookings.') }}</p>
             </div>
         </header>
 
         @if (session('success'))
-            <p class="site-booking-notice" role="status">{{ session('success') }}</p>
+            <p class="site-booking-notice" role="status">{{ __(session('success')) }}</p>
         @endif
 
         @error('review')
@@ -26,11 +26,11 @@
 
         @forelse ($bookings as $booking)
             @if ($loop->first)
-                <ul class="site-booking-list" aria-label="Your bookings">
+                <ul class="site-booking-list" aria-label="{{ __('Your bookings') }}">
             @endif
             <li class="site-booking-card">
                 <div>
-                    <p class="site-booking-reference">Booking #{{ $booking->id }}</p>
+                    <p class="site-booking-reference">{{ __('Booking #') }}{{ $booking->id }}</p>
                     <h2>{{ $booking->venue?->name ?? 'Venue unavailable' }}</h2>
                     @if ($booking->review)
                         <p class="site-booking-reference">Your rating: {{ $booking->review->rating }} / 5</p>
@@ -61,12 +61,12 @@
         @endforelse
 
         @if ($bookings->hasPages())
-            <nav class="site-booking-pagination" aria-label="Booking pages">
+            <nav class="site-booking-pagination" aria-label="{{ __('Booking pages') }}">
                 @if ($bookings->previousPageUrl())
                     <a class="site-link site-account-link" href="{{ $bookings->previousPageUrl() }}" rel="prev"><span aria-hidden="true">←</span> {{ __('Previous') }}</a>
                 @endif
                 @if ($bookings->nextPageUrl())
-                    <a class="site-link site-account-link" href="{{ $bookings->nextPageUrl() }}" rel="next">Next <span aria-hidden="true">→</span></a>
+                    <a class="site-link site-account-link" href="{{ $bookings->nextPageUrl() }}" rel="next">{{ __('Next') }} <span aria-hidden="true">→</span></a>
                 @endif
             </nav>
         @endif
