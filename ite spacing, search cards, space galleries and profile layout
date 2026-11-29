@@ -1,0 +1,16 @@
+ public/css/account.css                            |  2 [32m+[m[31m-[m
+ public/css/booking-invite.css                     | 14 [32m+++++[m[31m-----[m
+ public/css/convene-booking-confirm.css            |  6 [32m++[m[31m--[m
+ public/css/convene-bookings-ledger.css            |  6 [32m++[m[31m--[m
+ public/css/convene-explore-navy.css               | 25 [32m+++++++++[m[31m--------[m
+ public/css/convene-footer-navy.css                |  4 [32m+[m[31m--[m
+ public/css/convene-my-bookings-dar.css            |  2 [32m+[m[31m-[m
+ public/css/convene-navy-home.css                  | 21 [32m++++++[m[31m--------[m
+ public/css/convene-navy-pages.css                 |  4 [32m+[m[31m--[m
+ public/css/convene-profile-navy.css               |  6 [32m++[m[31m--[m
+ public/css/favourites.css                         |  2 [32m+[m[31m-[m
+ public/css/space-details-navy.css                 | 34 [32m+++++++++++[m[31m------------[m
+ public/js/space-details-page.js                   | 15 [32m++++++++++[m
+ resources/views/public/home-navy.blade.php        |  1 [32m+[m
+ resources/views/public/spaces/show-navy.blade.php | 17 [32m++++++++++[m[31m--[m
+ 15 files changed, 93 insertions(+), 66 deletions(-)
