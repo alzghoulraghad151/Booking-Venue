@@ -21,7 +21,7 @@
     $favoriteIds = auth()->check() && method_exists(auth()->user(), 'favoriteSpaces')
         ? auth()->user()->favoriteSpaces()->whereIn('spaces.id', $cards->pluck('id'))->pluck('spaces.id')->all()
         : [];
-    $totalSpaces = $locations->sum('space_count');
+    $totalSpaces = $locations->sum('bookable_space_count');
 
     // Event types often share one venue photo; give each tile a distinct real photo when that happens.
     $usedImages = [];
@@ -157,7 +157,9 @@
                         <a class="nvh-card__link" href="{{ route('spaces.show', $place) }}" aria-label="{{ $place->name }}">
                             <img src="{{ $img($place->images->first()?->image_url, 700) }}" alt="" loading="lazy">
                         </a>
-                        @if ($place->hourly_rate !== null)
+                        @if ($place->catalog_preview)
+                            <span class="nvh-chip">{{ __('Viewing only') }}</span>
+                        @elseif ($place->hourly_rate !== null)
                             <span class="nvh-chip" dir="auto"><span >{{ __('From') }}</span> {{ rtrim(rtrim(number_format((float) $place->hourly_rate, 2), '0'), '.') }} <span >{{ __('JOD') }}</span><small> / <span >{{ __('hr') }}</span></small></span>
                         @endif
                         @auth
@@ -176,7 +178,9 @@
                             <h3>{{ $place->name }}</h3>
                             <p>
                                 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg> {{ $place->venue->name }} · <span >{{ app()->isLocale('ar') ? $ar($place->venue->address) : $place->venue->address }}</span></span>
-                                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> <span >{{ __('Up to') }}</span> {{ $place->capacity }} <span >{{ __('guests') }}</span></span>
+                                @if (! $place->catalog_preview || $place->capacity > 0)
+                                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/></svg> <span >{{ __('Up to') }}</span> {{ $place->capacity }} <span >{{ __('guests') }}</span></span>
+                                @endif
                             </p>
                             <a class="nvh-card__more" href="{{ route('spaces.show', $place) }}" >{{ __('View details') }}</a>
                         </div>
@@ -242,26 +246,39 @@
         <div class="nvh-wrap">
             <div class="nvh-sh nvh-rv">
                 <div>
-                    <h2 id="nvh-cities-title" >{!! __(':count cities, <em>one</em> platform', ['count' => $locations->count()]) !!}</h2>
-                    <p >{{ __('Pick a city to see every space you can book there.') }}</p>
+                    <h2 id="nvh-cities-title">{!! __(':count locations, <em>one</em> platform', ['count' => $locations->count()]) !!}</h2>
+                    <p>{{ __('Pick a location to explore its spaces.') }}</p>
                 </div>
+                <a class="nvh-city-credits" href="{{ asset('images/cities/location-photo-credits.txt') }}">{{ __('Photo credits') }}</a>
             </div>
-            <div class="nvh-crow">
-                @forelse ($locations as $i => $location)
-                    <a class="nvh-city nvh-rv" style="transition-delay:{{ $i * 80 }}ms" href="{{ route('spaces.search', ['address' => $location['address']]) }}">
-                        @php($cityKey = Str::slug($location['address']))
-                        @if (is_file(public_path('images/cities/'.$cityKey.'.jpg')))
-                            <span class="nvh-ph"><img src="{{ asset('images/cities/'.$cityKey.'.jpg') }}" alt="" loading="lazy"></span>
-                        @else
-                            <span class="nvh-ph nvh-ph--mono" aria-hidden="true"><span lang="ar">{{ $ar($location['address']) }}</span></span>
-                        @endif
-                        <b >{{ app()->isLocale('ar') ? $ar($location['address']) : $location['address'] }}</b>
-                        <small>{{ $location['space_count'] }} <span >{{ app()->isLocale('ar') ? __('Spaces unit') : Str::plural('space', $location['space_count']) }}</span></small>
-                    </a>
-                @empty
-                    <p class="nvh-empty" >{{ __('No venue addresses are available yet.') }}</p>
-                @endforelse
-            </div>
+            @if ($locations->isNotEmpty())
+                <div class="nvh-city-slider" data-city-slider>
+                    <button class="nvh-city-arrow" type="button" data-city-prev aria-label="{{ __('Show previous locations') }}" aria-controls="nvh-city-track" hidden>
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                    <div class="nvh-crow" id="nvh-city-track" data-city-track role="region" aria-labelledby="nvh-cities-title" tabindex="0">
+                        @foreach ($locations as $location)
+                            @php($cityImage = 'images/cities/'.Str::slug($location['address']).'.jpg')
+                            @php($photo = is_file(public_path($cityImage)) ? asset($cityImage) : $img($location['image_url'], 480))
+                            @php($locationName = app()->isLocale('ar') ? $ar($location['address']) : $location['address'])
+                            <a class="nvh-city" href="{{ route('spaces.search', ['address' => $location['address']]) }}">
+                                @if ($photo)
+                                    <span class="nvh-ph"><img src="{{ $photo }}" alt="" loading="lazy" decoding="async"></span>
+                                @else
+                                    <span class="nvh-ph nvh-ph--mono" aria-hidden="true"><span>{{ $locationName }}</span></span>
+                                @endif
+                                <b>{{ $locationName }}</b>
+                                <small>{{ $location['space_count'] }} {{ app()->isLocale('ar') ? __('Spaces unit') : Str::plural('space', $location['space_count']) }}</small>
+                            </a>
+                        @endforeach
+                    </div>
+                    <button class="nvh-city-arrow" type="button" data-city-next aria-label="{{ __('Show more locations') }}" aria-controls="nvh-city-track" hidden>
+                        <span aria-hidden="true">›</span>
+                    </button>
+                </div>
+            @else
+                <p class="nvh-empty">{{ __('No venue addresses are available yet.') }}</p>
+            @endif
         </div>
     </section>
 

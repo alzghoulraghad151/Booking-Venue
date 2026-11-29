@@ -142,6 +142,46 @@
         });
     }
 
+    /* ---------------- locations ---------------- */
+    const citySlider = $('[data-city-slider]', root);
+    if (citySlider) {
+        const track = $('[data-city-track]', citySlider);
+        const previous = $('[data-city-prev]', citySlider);
+        const next = $('[data-city-next]', citySlider);
+        const cards = $$('.nvh-city', track);
+        const rtl = html.dir === 'rtl';
+
+        function updateArrows() {
+            const overflow = track.scrollWidth - track.clientWidth;
+            const visible = overflow > 2;
+            const position = Math.abs(track.scrollLeft);
+            citySlider.toggleAttribute('data-overflow', visible);
+            previous.hidden = next.hidden = !visible;
+            previous.setAttribute('aria-disabled', String(position <= 2));
+            next.setAttribute('aria-disabled', String(position >= overflow - 2));
+        }
+
+        function moveCity(direction) {
+            const button = direction < 0 ? previous : next;
+            if (button.hidden || button.getAttribute('aria-disabled') === 'true') return;
+            const step = Math.abs(cards[1].offsetLeft - cards[0].offsetLeft);
+            track.scrollBy({ left: step * direction * (rtl ? -1 : 1), behavior: isCalm() ? 'instant' : 'smooth' });
+        }
+
+        previous.addEventListener('click', () => moveCity(-1));
+        next.addEventListener('click', () => moveCity(1));
+        track.addEventListener('scroll', updateArrows, { passive: true });
+        track.addEventListener('keydown', (event) => {
+            if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+            event.preventDefault();
+            event.stopPropagation();
+            moveCity((event.key === 'ArrowRight') !== rtl ? 1 : -1);
+        });
+        if ('ResizeObserver' in window) new ResizeObserver(updateArrows).observe(track);
+        else window.addEventListener('resize', updateArrows);
+        updateArrows();
+    }
+
     /* ---------------- Nashmi ---------------- */
     const bub = $('#nvh-bub');
     const tip = $('#nvh-tip');
@@ -149,7 +189,7 @@
         top: ['Tell me the city and the number of guests, and I will find the space.', 'احكِ لي المدينة وعدد الضيوف وأنا أدوّر لك على المكان.'],
         recs: ['These spaces were just added. Tap ♡ to save one.', 'هاي مساحات أضيفت حديثًا. اضغط ♡ لتحفظ اللي يعجبك.'],
         venues: ['Drag the photos left or right to move between venues.', 'اسحب الصور يمين أو يسار لتتنقّل بين الأماكن.'],
-        cities: ['Pick a city to see every space you can book there.', 'اختر مدينة لترى كل المساحات فيها.'],
+        cities: ['Pick a location to explore its spaces.', 'اختر وجهة لاستكشاف المساحات فيها.'],
         'event-types': ['Conference, workshop or dinner? Pick a type.', 'مؤتمر، ورشة، أو عشاء عمل؟ اختر النوع.'],
         cta: ['Ready? Tap me and say the city and the number of guests.', 'جاهز؟ اضغط عليّ وقل لي المدينة وعدد الضيوف.'],
     };

@@ -16,11 +16,12 @@ class PublicHomeController extends Controller
             ->where('is_active_by_owner', true)
             ->whereNotNull('address')
             ->where('address', '!=', '')
-            ->whereHas('spaces', fn ($query) => $query
-                ->where('status', 'active')
-                ->whereHas('images'))
-            ->whereHas('images')
-            ->withCount(['spaces as active_spaces_count' => fn ($query) => $query->where('status', 'active')])
+            ->whereHas('spaces', fn ($query) => $query->visibleInCatalog())
+            ->withCount([
+                'spaces as visible_spaces_count' => fn ($query) => $query->visibleInCatalog(),
+                'spaces as bookable_spaces_count' => fn ($query) => $query
+                    ->where('status', 'active')->where('catalog_preview', false),
+            ])
             ->with([
                 'images' => fn ($query) => $query->orderByDesc('is_primary')->orderBy('id'),
             ])
@@ -33,12 +34,12 @@ class PublicHomeController extends Controller
 
                 return [
                     'address' => $venue->address,
-                    'image_url' => $venue->images->first()->image_url,
+                    'image_url' => $venues->first(fn (Venue $item) => $item->images->isNotEmpty())?->images->first()->image_url,
                     'description' => $venue->description,
-                    'space_count' => $venues->sum('active_spaces_count'),
+                    'space_count' => $venues->sum('visible_spaces_count'),
+                    'bookable_space_count' => $venues->sum('bookable_spaces_count'),
                 ];
             })
-            ->take(6)
             ->values();
 
         $eventTypes = EventType::query()
@@ -97,7 +98,7 @@ class PublicHomeController extends Controller
             ->get();
 
         $latestPlaces = Space::query()
-            ->where('status', 'active')
+            ->visibleInCatalog()
             ->whereHas('venue', fn ($query) => $query
                 ->where('status', 'approved')
                 ->where('is_active_by_owner', true))
@@ -106,7 +107,7 @@ class PublicHomeController extends Controller
                 'venue',
                 'images' => fn ($query) => $query->orderByDesc('is_primary')->orderBy('id'),
             ])
-            ->latest()
+            ->latest()->orderByDesc('id')
             ->limit(6)
             ->get();
 

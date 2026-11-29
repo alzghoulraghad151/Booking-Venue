@@ -10,7 +10,9 @@
         ->whereHas('spaces', fn ($q) => $q->where('status', 'active'))
         ->distinct()->orderBy('address')->pluck('address')->take(8)->all());
     $contact = config('convene.contact', []);
-    $listVenueUrl = Route::has('register') ? route('register') : route('spaces.search');
+    $user = auth()->user();
+    $isOwner = $user?->role === 'venue_owner';
+    $listVenueUrl = $isOwner && Route::has('owner.venues.create') ? route('owner.venues.create') : null;
 @endphp
 <link rel="stylesheet" href="{{ asset('css/convene-footer-navy.css') }}?v={{ @filemtime(public_path('css/convene-footer-navy.css')) }}">
 <footer class="nft" aria-labelledby="nft-title">
@@ -19,7 +21,9 @@
             <h2 id="nft-title">{{ __('Ready to plan your next company event?') }}</h2>
             <div class="nft-cta__actions">
                 <a class="nft-btn nft-btn--red" href="{{ route('spaces.search') }}">{{ __('Explore spaces') }}</a>
-                <a class="nft-btn nft-btn--outline" href="{{ $listVenueUrl }}">{{ __('List your venue') }}</a>
+                @if ($listVenueUrl)
+                    <a class="nft-btn nft-btn--outline" href="{{ $listVenueUrl }}">{{ __('List your venue') }}</a>
+                @endif
             </div>
         </div>
 
@@ -39,18 +43,24 @@
                 </ul>
             </nav>
 
-            <nav class="nft-col" aria-labelledby="nft-venues">
-                <h3 id="nft-venues">{{ __('For venues') }}</h3>
-                <ul>
-                    <li><a href="{{ $listVenueUrl }}">{{ __('List your venue') }}</a></li>
-                    @if (Route::has('owner.dashboard'))
-                        <li><a href="{{ route('owner.dashboard') }}">{{ __('Owner dashboard') }}</a></li>
-                    @endif
-                    @if (Route::has('login'))
-                        <li><a href="{{ route('login') }}">{{ __('Sign in') }}</a></li>
-                    @endif
-                </ul>
-            </nav>
+            @if ($user === null || $isOwner)
+                <nav class="nft-col" aria-labelledby="nft-venues">
+                    <h3 id="nft-venues">{{ __('For venues') }}</h3>
+                    <ul>
+                        @if ($listVenueUrl)
+                            <li><a href="{{ $listVenueUrl }}">{{ __('List your venue') }}</a></li>
+                        @endif
+                        @if (Route::has('owner.dashboard'))
+                            <li><a href="{{ route('owner.dashboard') }}">{{ __('Owner dashboard') }}</a></li>
+                        @endif
+                        @guest
+                            @if (Route::has('login'))
+                                <li><a href="{{ route('login') }}">{{ __('Sign in') }}</a></li>
+                            @endif
+                        @endguest
+                    </ul>
+                </nav>
+            @endif
 
             <section class="nft-col" aria-labelledby="nft-contact">
                 <h3 id="nft-contact">{{ __('Contact') }}</h3>
