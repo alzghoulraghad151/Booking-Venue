@@ -7,8 +7,8 @@
     <div class="admin-record admin-review-detail cv-detail-page">
         <header class="admin-record-header">
             <div>
-                <h1>Review for booking {{ $review->booking_id }}</h1>
-                <p class="admin-description">Read the organizer’s feedback and review the linked booking.</p>
+                <h1>{{ __('Review for booking :id', ['id' => $review->booking_id]) }}</h1>
+                <p class="admin-description">{{ __('Read the organizer’s feedback and review the linked booking.') }}</p>
             </div>
             <a class="admin-button admin-button--outline" href="{{ route('admin.reviews.index') }}">{{ __('Back to reviews') }}</a>
             @if (Route::has('admin.bookings.show') && $review->booking)
@@ -28,14 +28,14 @@
                 </div>
                 <div>
                     <dt>{{ __('Rating') }}</dt>
-                    <dd>{{ $review->rating }} out of 5</dd>
+                    <dd>{{ $review->rating }} {{ __('out of 5') }}</dd>
                 </div>
                 <div>
-                    <dt>Reviewed on</dt>
+                    <dt>{{ __('Reviewed on') }}</dt>
                     <dd>{{ $review->created_at?->format('d M Y') ?? 'Unavailable' }}</dd>
                 </div>
             </dl>
-            <h2 id="review-comment">Organizer comment</h2>
+            <h2 id="review-comment">{{ __('Organizer comment') }}</h2>
             <p class="admin-review-comment">{{ filled($review->comment) ? $review->comment : 'No written comment was provided.' }}</p>
         </section>
 

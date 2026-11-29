@@ -18,7 +18,7 @@
     $gallery = $images->pluck('image_url')->values();
 
     // Short layout name ("Theatre"); the full stored name stays for screen readers.
-    $layoutLabel = fn ($layout): string => $layout->shortName($space->name);
+    $layoutLabel = fn ($layout): string => __($layout->shortName($space->name));
 
     $selectedLayoutId = (string) old('space_layout_id', request()->query('space_layout_id', $layouts->first()?->id));
     $selectedPackageId = (string) old('package_id', '');
@@ -29,7 +29,7 @@
     $reviewerName = function ($review): string {
         $parts = preg_split('/\s+/', trim((string) $review->booking?->customer?->name)) ?: [];
         if (($parts[0] ?? '') === '') {
-            return 'Convene guest';
+            return __('Convene guest');
         }
 
         return $parts[0].(isset($parts[1]) ? ' '.Str::upper(Str::substr($parts[1], 0, 1)).'.' : '');
@@ -39,16 +39,18 @@
         $hours = intdiv($minutes, 60);
         $rest = $minutes % 60;
 
-        return trim(($hours ? $hours.' '.Str::plural('hour', $hours) : '').($rest ? ' '.$rest.' min' : ''));
+        return trim(($hours ? $hours.' '.__(Str::plural('hour', $hours)) : '').($rest ? ' '.$rest.' '.__('min') : ''));
     };
 
     // Pin when the owner set one; otherwise the street + city (closer than the city alone).
     $hasMapPin = $venue->hasCoordinates();
-    $addressLine = collect([$venue->street_address, $venue->address, 'Jordan'])->filter()->implode(', ');
+    $mapAddress = collect([$venue->street_address, $venue->address, 'Jordan'])->filter()->implode(', ');
+    $addressLine = collect([$venue->street_address, $venue->address, 'Jordan'])->filter()->map(fn ($part) => __($part))
+        ->implode(app()->isLocale('ar') ? '، ' : ', ');
     $mapQuery = $hasMapPin
         ? $venue->latitude.','.$venue->longitude
-        : $venue->name.', '.$addressLine;
-    $mapEmbed = 'https://maps.google.com/maps?q='.rawurlencode($hasMapPin ? $mapQuery : $addressLine)
+        : $venue->name.', '.$mapAddress;
+    $mapEmbed = 'https://maps.google.com/maps?q='.rawurlencode($hasMapPin ? $mapQuery : $mapAddress)
         .'&z='.($hasMapPin ? 15 : ($venue->street_address ? 14 : 11)).'&output=embed';
     $mapOpen = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($mapQuery);
     $mapDirections = 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($mapQuery);
@@ -70,8 +72,8 @@
 @section('content')
 <div class="cv-detail sd" data-space-page>
     <div class="cv-wrap">
-        <nav class="sd-crumbs" aria-label="Breadcrumb">
-            <a href="{{ route('spaces.search') }}">Explore spaces</a>
+        <nav class="sd-crumbs" aria-label="{{ __('Breadcrumb') }}">
+            <a href="{{ route('spaces.search') }}">{{ __('Explore spaces') }}</a>
             <span aria-hidden="true">/</span>
             @if (Route::has('public.venues.show'))
                 <a href="{{ route('public.venues.show', $venue) }}">{{ $venue->name }}</a>
@@ -83,41 +85,41 @@
         </nav>
 
         {{-- ================= 1 · Gallery ================= --}}
-        <section class="sd-gallery sd-gallery--{{ min(5, max(1, $gallery->count())) }}" aria-label="Photos of {{ $space->name }}">
+        <section class="sd-gallery sd-gallery--{{ min(5, max(1, $gallery->count())) }}" aria-label="{{ __('Photos of :space', ['space' => $space->name]) }}">
             @forelse ($gallery->take(5) as $photo)
                 <button type="button" class="sd-gallery__photo" data-gallery-open="{{ $loop->index }}"
-                        aria-label="Open photo {{ $loop->iteration }} of {{ $gallery->count() }}">
+                        aria-label="{{ __('Open photo :number of :count', ['number' => $loop->iteration, 'count' => $gallery->count()]) }}">
                     <img src="{{ $cl($photo, $loop->first ? 2000 : 1000) }}"
-                         alt="{{ $space->name }} — photo {{ $loop->iteration }}"
+                         alt="{{ __(':space — photo :number', ['space' => $space->name, 'number' => $loop->iteration]) }}"
                          @if ($loop->first) fetchpriority="high" @else loading="lazy" @endif>
                 </button>
             @empty
                 <div class="sd-gallery__empty">
                     @include('public.spaces.partials.icon', ['name' => 'camera'])
-                    <p>No photos have been added for this space yet.</p>
+                    <p>{{ __('No photos have been added for this space yet.') }}</p>
                 </div>
             @endforelse
 
             @if ($gallery->isNotEmpty())
                 <button type="button" class="sd-gallery__all" data-gallery-open="0">
                     @include('public.spaces.partials.icon', ['name' => 'camera'])
-                    See all {{ $gallery->count() }} {{ Str::plural('photo', $gallery->count()) }}
+                    {{ __('See all') }} {{ $gallery->count() }} {{ __(Str::plural('photo', $gallery->count())) }}
                 </button>
             @endif
         </section>
 
         @if ($gallery->isNotEmpty())
-            <dialog class="sd-lightbox" data-gallery-dialog aria-label="All photos">
+            <dialog class="sd-lightbox" data-gallery-dialog aria-label="{{ __('All photos') }}">
                 <header class="sd-lightbox__bar">
-                    <p><strong>{{ $space->name }}</strong> · {{ $gallery->count() }} {{ Str::plural('photo', $gallery->count()) }}</p>
-                    <button type="button" class="sd-icon-btn" data-dialog-close aria-label="Close photos">
+                    <p><strong>{{ $space->name }}</strong> · {{ $gallery->count() }} {{ __(Str::plural('photo', $gallery->count())) }}</p>
+                    <button type="button" class="sd-icon-btn" data-dialog-close aria-label="{{ __('Close photos') }}">
                         @include('public.spaces.partials.icon', ['name' => 'close'])
                     </button>
                 </header>
                 <div class="sd-lightbox__grid">
                     @foreach ($gallery as $photo)
                         <figure id="sd-photo-{{ $loop->index }}">
-                            <img src="{{ $cl($photo, 1600) }}" alt="{{ $space->name }} — photo {{ $loop->iteration }}" loading="lazy">
+                            <img src="{{ $cl($photo, 1600) }}" alt="{{ __(':space — photo :number', ['space' => $space->name, 'number' => $loop->iteration]) }}" loading="lazy">
                         </figure>
                     @endforeach
                 </div>
@@ -131,11 +133,11 @@
                     <div class="sd-intro__info">
                         <p class="sd-kicker">
                             @include('public.spaces.partials.icon', ['name' => 'pin'])
-                            {{ $venue->address }}, Jordan
+                            {{ __(':city, :country', ['city' => __($venue->address), 'country' => __('Jordan')]) }}
                         </p>
                         <h1 id="space-title">{{ $space->name }}</h1>
                         <p class="sd-intro__venue">
-                            at
+                            {{ __('at') }}
                             @if (Route::has('public.venues.show'))
                                 <a href="{{ route('public.venues.show', $venue) }}">{{ $venue->name }}</a>
                             @else
@@ -144,22 +146,22 @@
                         </p>
                         <a class="sd-rating" href="#reviews">
                             @if ($avgRating !== null)
-                                <span class="sd-stars" role="img" aria-label="Rated {{ number_format($avgRating, 1) }} out of 5">
+                                <span class="sd-stars" role="img" aria-label="{{ __('Rated :r out of 5', ['r' => number_format($avgRating, 1)]) }}">
                                     @for ($star = 1; $star <= 5; $star++)
                                         <span aria-hidden="true" @class(['is-on' => $star <= round($avgRating)])>★</span>
                                     @endfor
                                 </span>
                                 <strong>{{ number_format($avgRating, 1) }}</strong>
-                                <span>· {{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}</span>
+                                <span>· {{ app()->isLocale('ar') ? __(':count reviews', ['count' => $reviewCount]) : $reviewCount.' '.Str::plural('review', $reviewCount) }}</span>
                             @else
                                 <span class="sd-stars" aria-hidden="true">@for ($star = 1; $star <= 5; $star++)<span>★</span>@endfor</span>
-                                <span>No reviews yet</span>
+                                <span>{{ __('No reviews yet') }}</span>
                             @endif
                         </a>
                     </div>
 
                     @if ($layouts->isNotEmpty())
-                        <div class="sd-intro__layouts" role="group" aria-label="Layouts for this space">
+                        <div class="sd-intro__layouts" role="group" aria-label="{{ __('Layouts for this space') }}">
                             @foreach ($layouts->take(2) as $layout)
                                 @php($label = $layoutLabel($layout))
                                 <button type="button" class="sd-chip" data-layout-pick="{{ $layout->id }}"
@@ -168,7 +170,7 @@
                                     @include('public.spaces.partials.icon', ['name' => $layout->iconName(), 'class' => 'sd-chip__icon'])
                                     <span class="sd-chip__text">
                                         <strong>{{ $label }}</strong>
-                                        <span>Up to {{ $layout->capacity }}</span>
+                                        <span>{{ __('Up to') }} {{ $layout->capacity }}</span>
                                     </span>
                                 </button>
                             @endforeach
@@ -180,9 +182,9 @@
                     <p class="sd-about">{{ $space->description }}</p>
                 @endif
 
-                <nav class="sd-tabs" aria-label="On this page">
+                <nav class="sd-tabs" aria-label="{{ __('On this page') }}">
                     @foreach ($sections as $id => $label)
-                        <a href="#{{ $id }}">{{ $label }}</a>
+                        <a href="#{{ $id }}">{{ __($label) }}</a>
                     @endforeach
                 </nav>
 
@@ -190,16 +192,16 @@
                 <section class="sd-section" id="capacity" aria-labelledby="capacity-heading">
                     <header class="sd-section__head">
                         <h2 id="capacity-heading">{{ __('Capacity') }}</h2>
-                        <p>Choose how the room is set up. Your choice carries into the booking.</p>
+                        <p>{{ __('Choose how the room is set up. Your choice carries into the booking.') }}</p>
                     </header>
 
                     @if ($layouts->isEmpty())
-                        <p class="sd-empty">The venue hasn't added layouts for this space yet.</p>
+                        <p class="sd-empty">{{ __('The venue hasn\'t added layouts for this space yet.') }}</p>
                     @else
                         <p class="sd-filter-note" data-layout-filter-note hidden></p>
                         <p class="sd-empty" data-layout-empty hidden></p>
                         <fieldset class="sd-capacity" data-layout-fieldset>
-                            <legend class="sd-sr">Choose one layout</legend>
+                            <legend class="sd-sr">{{ __('Choose one layout') }}</legend>
                             @foreach ($layouts as $layout)
                                 @php($label = $layoutLabel($layout))
                                 <label class="sd-capacity__option" id="layout-option-{{ $layout->id }}"
@@ -228,7 +230,7 @@
                                 </label>
                             @endforeach
                         </fieldset>
-                        <p class="sd-note">The space holds up to {{ $space->capacity }} guests. The guest count of a booking is the capacity of the chosen layout.</p>
+                        <p class="sd-note">{{ __('The space holds up to :capacity guests. The guest count of a booking is the capacity of the chosen layout.', ['capacity' => $space->capacity]) }}</p>
                     @endif
                     @error('space_layout_id') <p class="sd-alert" role="alert">{{ $message }}</p> @enderror
                 </section>
@@ -236,12 +238,12 @@
                 {{-- ================= 4 · Offers & packages ================= --}}
                 <section class="sd-section" id="packages" aria-labelledby="packages-heading">
                     <header class="sd-section__head">
-                        <h2 id="packages-heading">Offers &amp; packages</h2>
-                        <p>Packages are optional. Book the space on its own, or add a package from the venue.</p>
+                        <h2 id="packages-heading">{{ __('Offers & packages') }}</h2>
+                        <p>{{ __('Packages are optional. Book the space on its own, or add a package from the venue.') }}</p>
                     </header>
 
                     @if ($packages->isEmpty())
-                        <p class="sd-empty">The venue hasn't published packages for this space. You can book the space on its own.</p>
+                        <p class="sd-empty">{{ __('The venue hasn\'t published packages for this space. You can book the space on its own.') }}</p>
                     @else
                         {{-- Each option shows only what the owner publishes for a package:
                              name, price, duration, min–max guests, event types, description and
@@ -256,12 +258,12 @@
                                        @checked(! $packages->contains(fn ($package) => (string) $package->id === $selectedPackageId))>
                                 <span class="sd-offer__radio" aria-hidden="true"></span>
                                 <span class="sd-offer__body">
-                                    <strong class="sd-offer__name">Space only</strong>
-                                    <span class="sd-offer__desc">No package. You pay the hourly rate for the time you book.</span>
+                                    <strong class="sd-offer__name">{{ __('Space only') }}</strong>
+                                    <span class="sd-offer__desc">{{ __('No package. You pay the hourly rate for the time you book.') }}</span>
                                 </span>
                                 <span class="sd-offer__price">
-                                    <strong>{{ number_format((float) $space->hourly_rate, 2) }}</strong> JOD
-                                    <small>per hour</small>
+                                    <strong>{{ number_format((float) $space->hourly_rate, 2) }}</strong> {{ __('JOD') }}
+                                    <small>{{ __('per hour') }}</small>
                                 </span>
                             </label>
 
@@ -281,7 +283,7 @@
                                             @if ($package->eventTypes->isNotEmpty())
                                                 <span class="sd-offer__tags">
                                                     @foreach ($package->eventTypes as $packageEventType)
-                                                        <span>{{ $packageEventType->name }}</span>
+                                                        <span>{{ __($packageEventType->name) }}</span>
                                                     @endforeach
                                                 </span>
                                             @endif
@@ -291,7 +293,7 @@
                                             <span class="sd-offer__warn" data-package-warn hidden></span>
                                             <span class="sd-offer__facts">
                                                 <span>@include('public.spaces.partials.icon', ['name' => 'clock']) {{ $duration((int) $package->duration_minutes) }}</span>
-                                                <span>@include('public.spaces.partials.icon', ['name' => 'users']) {{ $package->min_guests }}–{{ $package->max_guests }} guests</span>
+                                                <span>@include('public.spaces.partials.icon', ['name' => 'users']) {{ $package->min_guests }}–{{ $package->max_guests }} {{ __('guests') }}</span>
                                             </span>
                                             @if ($services->isNotEmpty())
                                                 <span class="sd-offer__services">
@@ -305,11 +307,11 @@
                                             @endif
                                         </span>
                                         <span class="sd-offer__price">
-                                            <strong>{{ number_format((float) $package->price, 2) }}</strong> JOD
-                                            <small>package price</small>
+                                            <strong>{{ number_format((float) $package->price, 2) }}</strong> {{ __('JOD') }}
+                                            <small>{{ __('package price') }}</small>
                                         </span>
                                     </label>
-                                    <button type="button" class="sd-link-btn sd-offer__details" data-dialog-open="package-dialog-{{ $package->id }}">Details</button>
+                                    <button type="button" class="sd-link-btn sd-offer__details" data-dialog-open="package-dialog-{{ $package->id }}">{{ __('Details') }}</button>
 
                                     <dialog class="sd-dialog" id="package-dialog-{{ $package->id }}" aria-labelledby="package-dialog-{{ $package->id }}-title">
                                         <header class="sd-dialog__head">
@@ -319,12 +321,12 @@
                                             </button>
                                         </header>
                                         <dl class="sd-dialog__facts">
-                                            <div><dt>{{ __('Price') }}</dt><dd>{{ number_format((float) $package->price, 2) }} JOD</dd></div>
+                                            <div><dt>{{ __('Price') }}</dt><dd>{{ number_format((float) $package->price, 2) }} {{ __('JOD') }}</dd></div>
                                             <div><dt>{{ __('Duration') }}</dt><dd>{{ $duration((int) $package->duration_minutes) }}</dd></div>
                                             <div><dt>{{ __('Guests') }}</dt><dd>{{ $package->min_guests }}–{{ $package->max_guests }}</dd></div>
                                         </dl>
                                         @if ($package->eventTypes->isNotEmpty())
-                                            <h4>Event types</h4>
+                                            <h4>{{ __('Event types') }}</h4>
                                             <p>{{ $package->eventTypes->pluck('name')->implode(', ') }}</p>
                                         @endif
                                         @if (filled($package->description))
@@ -332,7 +334,7 @@
                                             <p>{{ $package->description }}</p>
                                         @endif
                                         @if ($services->isNotEmpty())
-                                            <h4>Included services</h4>
+                                            <h4>{{ __('Included services') }}</h4>
                                             <ul class="sd-dialog__list">
                                                 @foreach ($services as $service)
                                                     <li>@include('public.spaces.partials.icon', ['name' => 'check']) <span>{{ $service->name }}</span></li>
@@ -354,7 +356,7 @@
                     </header>
 
                     @if ($reviewCount === 0)
-                        <p class="sd-empty">No reviews yet. Reviews come from organizers who completed and paid for a booking here.</p>
+                        <p class="sd-empty">{{ __('No reviews yet. Reviews come from organizers who completed and paid for a booking here.') }}</p>
                     @else
                         <div class="sd-review-summary">
                             <div class="sd-review-summary__score">
@@ -364,9 +366,9 @@
                                         <span aria-hidden="true" @class(['is-on' => $star <= round($avgRating)])>★</span>
                                     @endfor
                                 </span>
-                                <span>{{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}</span>
+                                <span>{{ app()->isLocale('ar') ? __(':count reviews', ['count' => $reviewCount]) : $reviewCount.' '.Str::plural('review', $reviewCount) }}</span>
                             </div>
-                            <ul class="sd-review-summary__bars" aria-label="Rating breakdown">
+                            <ul class="sd-review-summary__bars" aria-label="{{ __('Rating breakdown') }}">
                                 @foreach ($ratingSpread as $star => $count)
                                     <li>
                                         <span>{{ $star }} ★</span>
@@ -397,7 +399,7 @@
                                     @if (filled($review->comment))
                                         <p>{{ $review->comment }}</p>
                                     @endif
-                                    <p class="sd-review__verified">@include('public.spaces.partials.icon', ['name' => 'shield']) Verified booking</p>
+                                    <p class="sd-review__verified">@include('public.spaces.partials.icon', ['name' => 'shield']) {{ __('Verified booking') }}</p>
                                 </article>
                             @endforeach
                         </div>
@@ -415,7 +417,7 @@
                 @if ($otherSpaces->isNotEmpty())
                     <section class="sd-section" id="other-spaces" aria-labelledby="other-heading">
                         <header class="sd-section__head">
-                            <h2 id="other-heading">Other spaces at {{ $venue->name }}</h2>
+                            <h2 id="other-heading">{{ __('Other spaces at :venue', ['venue' => $venue->name]) }}</h2>
                         </header>
                         <div class="sd-others">
                             @foreach ($otherSpaces as $other)
@@ -435,12 +437,12 @@
                                     <span class="sd-other__body">
                                         <strong>{{ $other->name }}</strong>
                                         <span class="sd-other__meta">
-                                            <span>@include('public.spaces.partials.icon', ['name' => 'users']) Up to {{ $other->capacity }} guests</span>
+                                            <span>@include('public.spaces.partials.icon', ['name' => 'users']) {{ __('Up to') }} {{ $other->capacity }} {{ __('guests') }}</span>
                                             @if ($other->spaceLayouts->isNotEmpty())
                                                 <span>{{ $other->spaceLayouts->count() }} {{ Str::plural('layout', $other->spaceLayouts->count()) }}</span>
                                             @endif
                                         </span>
-                                        <span class="sd-other__price">from <strong>{{ number_format((float) $other->hourly_rate, 0) }} JOD</strong> / hour</span>
+                                        <span class="sd-other__price">{{ __('from') }} <strong>{{ number_format((float) $other->hourly_rate, 0) }} {{ __('JOD') }}</strong> {{ __('/ hour') }}</span>
                                     </span>
                                 </a>
                             @endforeach
@@ -451,14 +453,14 @@
                 {{-- ================= 7 · Location ================= --}}
                 <section class="sd-section" id="location" aria-labelledby="location-heading">
                     <header class="sd-section__head">
-                        <h2 id="location-heading">Location</h2>
+                        <h2 id="location-heading">{{ __('Location') }}</h2>
                         <p class="sd-location__line">@include('public.spaces.partials.icon', ['name' => 'pin']) {{ $addressLine }}</p>
                     </header>
 
                     <div class="sd-location">
                         <iframe class="sd-location__map"
                                 src="{{ $mapEmbed }}"
-                                title="Map showing {{ $hasMapPin ? 'the location of '.$venue->name : 'the '.$venue->address.' area' }}"
+                                title="{{ $hasMapPin ? __('Map showing the location of :venue', ['venue' => $venue->name]) : __('Map showing the :city area', ['city' => __($venue->address)]) }}"
                                 loading="lazy"
                                 referrerpolicy="no-referrer-when-downgrade"
                                 allowfullscreen></iframe>
@@ -467,15 +469,15 @@
                             <p class="sd-location__venue">{{ $venue->name }}</p>
                             <p class="sd-location__address">{{ $addressLine }}</p>
                             @unless ($hasMapPin)
-                                <p class="sd-location__approx">Approximate area. The venue hasn't added its exact map position yet.</p>
+                                <p class="sd-location__approx">{{ __('Approximate area. The venue hasn\'t added its exact map position yet.') }}</p>
                             @endunless
                             <div class="sd-location__actions">
                                 <a class="sd-solid-btn" href="{{ $mapOpen }}" target="_blank" rel="noopener">
-                                    @include('public.spaces.partials.icon', ['name' => 'external']) Open in Google Maps
+                                    @include('public.spaces.partials.icon', ['name' => 'external']) {{ __('Open in Google Maps') }}
                                 </a>
                                 @if ($hasMapPin)
                                     <a class="sd-outline-btn" href="{{ $mapDirections }}" target="_blank" rel="noopener">
-                                        @include('public.spaces.partials.icon', ['name' => 'directions']) Directions
+                                        @include('public.spaces.partials.icon', ['name' => 'directions']) {{ __('Directions') }}
                                     </a>
                                 @endif
                             </div>
@@ -488,9 +490,9 @@
             <aside class="sd-aside" id="booking" aria-label="{{ __('Book this space') }}">
                 <form id="space-booking-form" class="sd-book" method="GET" action="{{ route('bookings.create', ['space' => $space]) }}" data-booking-form>
                     <div class="sd-book__head">
-                        <p class="sd-book__price"><small>from</small> <strong>{{ number_format((float) $space->hourly_rate, 2) }} JOD</strong> <small>/ hour</small></p>
+                        <p class="sd-book__price"><small>{{ __('from') }}</small> <strong>{{ number_format((float) $space->hourly_rate, 2) }} {{ __('JOD') }}</strong> <small>{{ __('/ hour') }}</small></p>
                         @if ($avgRating !== null)
-                            <a class="sd-book__rating" href="#reviews"><span aria-hidden="true">★</span> {{ number_format($avgRating, 1) }} · {{ $reviewCount }} {{ Str::plural('review', $reviewCount) }}</a>
+                            <a class="sd-book__rating" href="#reviews"><span aria-hidden="true">★</span> {{ number_format($avgRating, 1) }} · {{ app()->isLocale('ar') ? __(':count reviews', ['count' => $reviewCount]) : $reviewCount.' '.Str::plural('review', $reviewCount) }}</a>
                         @endif
                     </div>
 
@@ -510,7 +512,7 @@
                             <select id="event_type_id" name="event_type_id" required data-event-type>
                                 <option value="">{{ __('Select an event type') }}</option>
                                 @foreach ($eventTypes as $eventType)
-                                    <option value="{{ $eventType->id }}" @selected((string) old('event_type_id', request()->query('event_type_id')) === (string) $eventType->id)>{{ $eventType->name }}</option>
+                                    <option value="{{ $eventType->id }}" @selected((string) old('event_type_id', request()->query('event_type_id')) === (string) $eventType->id)>{{ __($eventType->name) }}</option>
                                 @endforeach
                             </select>
                             @error('event_type_id') <p class="sd-alert" role="alert">{{ $message }}</p> @enderror
@@ -518,18 +520,18 @@
 
                         <div class="sd-book__field">
                             <span class="sd-book__label">{{ __('Layout') }}</span>
-                            <p class="sd-book__summary" data-layout-summary>Choose a layout</p>
-                            <a class="sd-book__change" href="#capacity">Change layout</a>
+                            <p class="sd-book__summary" data-layout-summary>{{ __('Choose a layout') }}</p>
+                            <a class="sd-book__change" href="#capacity">{{ __('Change layout') }}</a>
                         </div>
 
                         @if ($packages->isNotEmpty())
                             <div class="sd-book__field">
                                 <span class="sd-book__label">{{ __('Package') }}</span>
-                                <p class="sd-book__summary" data-package-summary>No package</p>
+                                <p class="sd-book__summary" data-package-summary>{{ __('No package') }}</p>
                                 <p class="sd-book__note" data-package-note role="status" hidden></p>
                                 <span class="sd-book__links">
-                                    <a class="sd-book__change" href="#packages">Browse packages</a>
-                                    <button type="button" class="sd-book__change sd-book__remove" data-package-remove hidden>Remove package</button>
+                                    <a class="sd-book__change" href="#packages">{{ __('Browse packages') }}</a>
+                                    <button type="button" class="sd-book__change sd-book__remove" data-package-remove hidden>{{ __('Remove package') }}</button>
                                 </span>
                             </div>
                         @endif
@@ -537,10 +539,10 @@
                         <p class="sd-book__status" data-booking-status role="status"></p>
 
                         <button class="sd-book__submit" type="submit" data-booking-submit disabled>
-                            Continue to booking
+                            {{ __('Continue to booking') }}
                             @include('public.spaces.partials.icon', ['name' => 'arrow-right'])
                         </button>
-                        <p class="sd-book__fine">You pick the date and time next. Nothing is charged yet.</p>
+                        <p class="sd-book__fine">{{ __('You pick the date and time next. Nothing is charged yet.') }}</p>
                     </div>
                 </form>
             </aside>
@@ -548,8 +550,8 @@
     </div>
 
     <div class="sd-mobilebar">
-        <p><small>from</small> <strong>{{ number_format((float) $space->hourly_rate, 0) }} JOD</strong> <small>/ hour</small></p>
-        <a class="sd-solid-btn" href="#booking">Book this space</a>
+        <p><small>{{ __('from') }}</small> <strong>{{ number_format((float) $space->hourly_rate, 0) }} {{ __('JOD') }}</strong> <small>{{ __('/ hour') }}</small></p>
+        <a class="sd-solid-btn" href="#booking">{{ __('Book this space') }}</a>
     </div>
 </div>
 @endsection

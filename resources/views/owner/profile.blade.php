@@ -11,7 +11,7 @@
         </header>
 
         @if (session('success'))
-            <p role="status">{{ session('success') }}</p>
+            <p role="status">{{ __(session('success')) }}</p>
         @endif
 
         <form class="admin-edit-form" action="{{ route('owner.profile.update') }}" method="POST">
@@ -46,7 +46,7 @@
             </div>
 
             @if ($user->created_at)
-                <p class="dashboard-note">Member since {{ $user->created_at->format('M Y') }}</p>
+                <p class="dashboard-note">{{ __('Member since') }} {{ $user->created_at->format('M Y') }}</p>
             @endif
 
             <x-admin.edit-actions :back-url="route('owner.dashboard')" back-label="{{ __('Cancel') }}" save-label="{{ __('Save changes') }}" />

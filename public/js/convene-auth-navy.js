@@ -15,7 +15,7 @@
             const show = input.type === 'password';
             input.type = show ? 'text' : 'password';
             btn.setAttribute('aria-pressed', String(show));
-            btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            btn.setAttribute('aria-label', show ? window.conveneTranslate('Hide password') : window.conveneTranslate('Show password'));
             btn.innerHTML = `<i data-lucide="${show ? 'eye-off' : 'eye'}"></i>`;
             window.lucide?.createIcons({ attrs: { 'stroke-width': 1.8 } });
         });
@@ -45,11 +45,11 @@
     function validate(input) {
         const v = input.value.trim();
         let msg = '';
-        if (input.required && !v) msg = 'This field is required.';
-        else if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = 'Enter a valid email address.';
-        else if (input.pattern && v && !new RegExp(`^(?:${input.pattern})$`).test(v)) msg = input.dataset.patternMessage || 'Check this value.';
-        else if (input.id === 'password' && v && rules && !Object.values(checks).every((c) => c(input.value))) msg = 'Use at least 8 characters with an uppercase letter, a lowercase letter and a symbol.';
-        else if (input.id === 'password_confirmation' && v && pw && input.value !== pw.value) msg = 'The passwords do not match.';
+        if (input.required && !v) msg = window.conveneTranslate('This field is required.');
+        else if (input.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = window.conveneTranslate('Enter a valid email address.');
+        else if (input.pattern && v && !new RegExp(`^(?:${input.pattern})$`).test(v)) msg = input.dataset.patternMessage || window.conveneTranslate('Check this value.');
+        else if (input.id === 'password' && v && rules && !Object.values(checks).every((c) => c(input.value))) msg = window.conveneTranslate('Use at least 8 characters with an uppercase letter, a lowercase letter and a symbol.');
+        else if (input.id === 'password_confirmation' && v && pw && input.value !== pw.value) msg = window.conveneTranslate('The passwords do not match.');
         setError(input, msg);
         return !msg;
     }
@@ -61,7 +61,7 @@
         const steps = [...form.querySelectorAll('[data-step]')];
         const bar = root.querySelector('[data-progress]');
         const label = root.querySelector('[data-step-label]');
-        const names = { 1: 'Step 1 of 2 · Your details', 2: 'Step 2 of 2 · Account' };
+        const names = { 1: window.conveneTranslate('Step 1 of 2 · Your details'), 2: window.conveneTranslate('Step 2 of 2 · Account') };
         const show = (n, focus = true) => {
             steps.forEach((s) => { s.hidden = s.dataset.step !== String(n); });
             if (bar) bar.style.width = n === 2 ? '100%' : '50%';

@@ -8,12 +8,12 @@ document.querySelectorAll('[data-copy-reference]').forEach(button => {
         try {
             await navigator.clipboard.writeText(fallback.value);
             fallback.hidden = true;
-            status.textContent = 'Reference copied';
+            status.textContent = window.conveneTranslate('Reference copied');
         } catch {
             fallback.hidden = false;
             fallback.focus();
             fallback.select();
-            status.textContent = 'Select and copy the reference';
+            status.textContent = window.conveneTranslate('Select and copy the reference');
         }
     });
 });

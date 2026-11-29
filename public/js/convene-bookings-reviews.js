@@ -54,12 +54,12 @@
         ratingInput.value = n ? String(n) : '';
         paint(n, 'is-on');
         stars.forEach((s) => s.setAttribute('aria-checked', String(Number(s.dataset.rpStar) === n)));
-        word.textContent = n ? words[n] : 'Choose a rating';
+        word.textContent = n ? words[n] : window.conveneTranslate('Choose a rating');
         publish.disabled = !n;
     }
     stars.forEach((s) => {
         s.addEventListener('mouseenter', () => { paint(Number(s.dataset.rpStar), 'is-hover'); word.textContent = words[s.dataset.rpStar]; });
-        s.addEventListener('mouseleave', () => { paint(0, 'is-hover'); word.textContent = ratingInput.value ? words[ratingInput.value] : 'Choose a rating'; });
+        s.addEventListener('mouseleave', () => { paint(0, 'is-hover'); word.textContent = ratingInput.value ? words[ratingInput.value] : window.conveneTranslate('Choose a rating'); });
         s.addEventListener('click', () => setRating(Number(s.dataset.rpStar)));
     });
     // Arrow keys move the rating like a radio group.
@@ -106,7 +106,7 @@
         panel.querySelectorAll('[data-rp-read-star]').forEach((el) => {
             el.classList.toggle('is-on', Number(el.dataset.rpReadStar) <= r.rating);
         });
-        $('[data-rp-read-stars]').setAttribute('aria-label', `Rated ${r.rating} out of 5`);
+        $('[data-rp-read-stars]').setAttribute('aria-label', window.conveneTranslate('Rated :r out of 5', { r: r.rating }));
         $('[data-rp-read-word]').textContent = words[r.rating] || '';
         const quote = $('[data-rp-read-comment]');
         quote.textContent = r.comment || '';

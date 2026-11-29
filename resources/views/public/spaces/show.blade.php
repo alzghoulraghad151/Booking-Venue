@@ -26,7 +26,7 @@
                 </div>
             </header>
 
-            <section class="space-gallery" aria-label="Space photos">
+            <section class="space-gallery" aria-label="{{ __('Space photos') }}">
                 @forelse ($images as $image)
                     <div class="space-gallery__photo">
                         <img src="{{ $image->image_url }}"
@@ -34,7 +34,7 @@
                              @unless ($loop->first) loading="lazy" @endunless>
                     </div>
                 @empty
-                    <p class="space-gallery__empty">No photos are available for this space.</p>
+                    <p class="space-gallery__empty">{{ __('No photos are available for this space.') }}</p>
                 @endforelse
             </section>
 
@@ -46,12 +46,12 @@
                     <dl class="space-overview__facts">
                         <div>
                             <dt>{{ __('Capacity') }}</dt>
-                            <dd>{{ $space->capacity }} guests</dd>
+                            <dd>{{ $space->capacity }} {{ __('guests') }}</dd>
                         </div>
                         @if ($space->hourly_rate !== null)
                             <div>
                                 <dt>{{ __('Hourly rate') }}</dt>
-                                <dd>{{ number_format((float) $space->hourly_rate, 2) }} JOD</dd>
+                                <dd>{{ number_format((float) $space->hourly_rate, 2) }} {{ __('JOD') }}</dd>
                             </div>
                         @endif
                     </dl>
@@ -100,7 +100,7 @@
                         @if ($layouts->isEmpty())
                             <p>{{ __('No layouts are available for this space.') }}</p>
                         @else
-                            <p data-layout-status role="status">Choose an event type to see matching layouts.</p>
+                            <p data-layout-status role="status">{{ __('Choose an event type to see matching layouts.') }}</p>
                             <fieldset class="layout-options" data-layout-options hidden>
                                 <legend>{{ __('Choose one layout (required)') }}</legend>
 
@@ -118,7 +118,7 @@
 
                                             <span class="layout-option__card">
                                                 <strong>{{ $layout->name }}</strong>
-                                                <span>{{ $layout->capacity }} guests</span>
+                                                <span>{{ $layout->capacity }} {{ __('guests') }}</span>
                                             </span>
                                         </label>
                                     @endforeach
@@ -135,7 +135,7 @@
                         <h2 id="packages-heading">{{ __('Related Packages') }}</h2>
 
                         <p data-package-status role="status">
-                            Choose an event type to see matching packages.
+                            {{ __('Choose an event type to see matching packages.') }}
                         </p>
 
                         @if ($packages->isNotEmpty())
@@ -147,7 +147,7 @@
                                            name="package_choice"
                                            value=""
                                            @checked(! $packages->contains('id', old('package_id')))>
-                                    Continue without a package
+                                    {{ __('Continue without a package') }}
                                 </label>
 
                                 <div class="package-options__grid">
@@ -155,7 +155,7 @@
                                         @include('public.spaces.package-card', ['package' => $package])
                                     @endforeach
                                 </div>
-                                <nav class="package-pagination" aria-label="Package pages" data-package-pagination hidden></nav>
+                                <nav class="package-pagination" aria-label="{{ __('Package pages') }}" data-package-pagination hidden></nav>
                             </fieldset>
                         @endif
 
@@ -165,7 +165,7 @@
                     </section>
 
                     <button class="space-booking-options__submit" type="submit" form="space-booking-form" disabled>
-                        Continue to booking
+                        {{ __('Continue to booking') }}
                     </button>
                 </form>
 

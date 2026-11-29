@@ -1,6 +1,6 @@
 <section class="dashboard-panel dashboard-quick-actions" aria-labelledby="quick-actions-title">
     <h2 id="quick-actions-title">{{ __('Quick Actions') }}</h2>
-    <p class="admin-description">Jump straight to booking requests, pending venues, or platform accounts.</p>
+    <p class="admin-description">{{ __('Jump straight to booking requests, pending venues, or platform accounts.') }}</p>
     <ul>
         @if (Route::has('admin.bookings.index'))
             <li>
@@ -14,7 +14,7 @@
             <li>
                 <a href="{{ route('admin.venues.index', ['status' => 'pending']) }}">
                     <strong>{{ __('Review Venues') }}</strong>
-                    <span>Open venues awaiting approval</span>
+                    <span>{{ __('Open venues awaiting approval') }}</span>
                 </a>
             </li>
         @endif

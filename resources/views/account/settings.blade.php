@@ -17,27 +17,27 @@
     </header>
 
     @if (session('status'))
-        <p role="status">{{ session('status') }}</p>
+        <p role="status">{{ __(session('status')) }}</p>
     @endif
 
     <section class="settings-card" aria-labelledby="change-password-heading">
         <h2 id="change-password-heading">{{ __('Change Password') }}</h2>
 
         <button type="button" id="open-password-dialog" aria-haspopup="dialog">
-            Change password
+            {{ __('Change password') }}
         </button>
     </section>
 
     @if (auth()->user()->role === 'organizer')
         <section class="settings-card" aria-labelledby="delete-account-heading">
-            <h2 id="delete-account-heading">Delete Account</h2>
-            <p>Enter your current password to confirm. You’ll be signed out immediately.</p>
+            <h2 id="delete-account-heading">{{ __('Delete Account') }}</h2>
+            <p>{{ __('Enter your current password to confirm. You’ll be signed out immediately.') }}</p>
 
             @error('account', 'deleteAccount')
                 <p role="alert">{{ $message }}</p>
             @enderror
 
-            <form method="POST" action="{{ route('account.destroy') }}" data-confirm-title="Delete your account?" data-confirm="Your account will be closed and you will be signed out. This can't be undone." data-confirm-button="Delete account">
+            <form method="POST" action="{{ route('account.destroy') }}" data-confirm-title="Delete your account?" data-confirm="{{ __('Your account will be closed and you will be signed out. This can\'t be undone.') }}" data-confirm-button="Delete account">
                 @csrf
                 @method('DELETE')
 
@@ -100,7 +100,7 @@
 
             <div class="settings-dialog-actions">
                 <button type="button" id="close-password-dialog">{{ __('Cancel') }}</button>
-                <button type="submit">Change password</button>
+                <button type="submit">{{ __('Change password') }}</button>
             </div>
         </form>
     </dialog>

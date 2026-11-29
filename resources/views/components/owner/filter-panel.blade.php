@@ -1,6 +1,6 @@
 @props(['formId', 'action', 'description' => null])
 
-<section class="dashboard-panel owner-filter-panel" @if ($description) aria-labelledby="{{ $formId }}-title" @else aria-label="Filters" @endif>
+<section class="dashboard-panel owner-filter-panel" @if ($description) aria-labelledby="{{ $formId }}-title" @else aria-label="{{ __('Filters') }}" @endif>
     @if ($description)
         <header class="dashboard-panel-header owner-filter-header">
             <div>

@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', $eventType->exists ? 'Edit Event Type' : 'Add Event Type')
+@section('title', __($eventType->exists ? 'Edit Event Type' : 'Add Event Type'))
 
 @section('content')
     <form class="dashboard-panel event-types-form" method="POST"
@@ -20,9 +20,9 @@
 
         <div class="event-types-actions">
             @if ($eventType->exists)
-                <x-admin.edit-actions :back-url="route('admin.event-types.index')" back-label="{{ __('Cancel') }}" save-label="Save event type" />
+                <x-admin.edit-actions :back-url="route('admin.event-types.index')" back-label="{{ __('Cancel') }}" save-label="{{ __('Save event type') }}" />
             @else
-                <x-admin.edit-actions :back-url="route('admin.event-types.index')" save-label="Add event type" />
+                <x-admin.edit-actions :back-url="route('admin.event-types.index')" save-label="{{ __('Add event type') }}" />
             @endif
         </div>
     </form>

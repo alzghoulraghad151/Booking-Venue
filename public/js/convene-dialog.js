@@ -59,15 +59,15 @@
             const iconHolder = d.querySelector('.cv-dialog__icon');
             iconHolder.innerHTML = `<i data-lucide="${danger ? 'triangle-alert' : 'info'}"></i>`;
             d.classList.toggle('is-danger', !!danger);
-            d.querySelector('#cv-dialog-title').textContent = title || (alertOnly ? 'Notice' : 'Are you sure?');
+            d.querySelector('#cv-dialog-title').textContent = title || (alertOnly ? window.conveneTranslate('Notice') : window.conveneTranslate('Are you sure?'));
             const msg = d.querySelector('#cv-dialog-message');
             msg.textContent = message || '';
             msg.hidden = !message;
             const ok = d.querySelector('[data-cv-ok]');
             const cancel = d.querySelector('[data-cv-cancel]');
-            ok.textContent = confirmText || (alertOnly ? 'OK' : 'Confirm');
+            ok.textContent = confirmText || (alertOnly ? window.conveneTranslate('OK') : window.conveneTranslate('Confirm'));
             ok.className = 'cv-dialog__btn ' + (danger ? 'cv-dialog__btn--danger' : 'cv-dialog__btn--primary');
-            cancel.textContent = cancelText || 'Cancel';
+            cancel.textContent = cancelText || window.conveneTranslate('Cancel');
             cancel.hidden = !!alertOnly;
             withIcons(iconHolder);
 
@@ -137,10 +137,10 @@
         event.stopImmediatePropagation();
 
         const d = source.dataset;
-        const action = d.confirmButton || d.deleteAction || 'Confirm';
+        const action = d.confirmButton || d.deleteAction || window.conveneTranslate('Confirm');
         const danger = d.confirmDanger !== undefined ? truthy(d.confirmDanger, true) : d.deleteTone !== 'primary';
         const ok = await ns.confirm({
-            title: d.confirmTitle || (d.deleteAction ? `${d.deleteAction}?` : 'Are you sure?'),
+            title: d.confirmTitle || (d.deleteAction ? `${d.deleteAction}?` : window.conveneTranslate('Are you sure?')),
             message: d.confirm || d.deleteMessage || '',
             confirmText: action,
             cancelText: d.confirmCancel,

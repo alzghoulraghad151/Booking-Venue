@@ -29,12 +29,12 @@
         <label for="role">{{ __('Role') }}</label>
         <select id="role" name="role" required>
         @foreach (['organizer' => 'Organizer', 'venue_owner' => 'Venue owner', 'admin' => 'Admin'] as $value => $label)
-        <option value="{{ $value }}" @selected(old('role', $user?->role ?? 'organizer') === $value)>{{ $label }}</option>
+        <option value="{{ $value }}" @selected(old('role', $user?->role ?? 'organizer') === $value)>{{ __($label) }}</option>
         @endforeach
         </select>
         </div>
         <div>
-        <label for="password">{{ $editing ? 'New password (leave blank to keep current)' : 'Password' }}</label>
+        <label for="password">{{ __($editing ? 'New password (leave blank to keep current)' : 'Password') }}</label>
         <input id="password" type="password" name="password" autocomplete="new-password" @required(! $editing) minlength="8">
         </div>
         <div>
@@ -44,7 +44,7 @@
     </div>
 
     @if ($editing)
-        <x-admin.edit-actions :back-url="route('admin.users.show', $user)" back-label="Back to user details" save-label="{{ __('Save changes') }}" />
+        <x-admin.edit-actions :back-url="route('admin.users.show', $user)" back-label="{{ __('Back to user details') }}" save-label="{{ __('Save changes') }}" />
     @else
         <x-admin.edit-actions :back-url="route('admin.users.index')" save-label="{{ __('Create user') }}" />
     @endif

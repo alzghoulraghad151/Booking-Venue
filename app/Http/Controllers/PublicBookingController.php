@@ -89,10 +89,10 @@ class PublicBookingController extends Controller
 
        
         $redirect = redirect()->route('my-bookings.index')
-            ->with('success', 'Your booking request was sent. The venue owner will review it.');
+            ->with('success', __('Your booking request was sent. The venue owner will review it.'));
 
         if ($overlapsConfirmed) {
-            $redirect->with('warning', 'This time overlaps an already confirmed booking, so the owner may reject your request.');
+            $redirect->with('warning', __('This time overlaps an already confirmed booking, so the owner may reject your request.'));
         }
 
         return $redirect;

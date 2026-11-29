@@ -22,7 +22,7 @@
     font: inherit;
     font-size: 16px;
     font-variant-numeric: tabular-nums;
-    text-align: left;
+    text-align: start;
     cursor: pointer;
     transition: border-color .2s, box-shadow .2s;
 }
@@ -38,10 +38,10 @@
 .dp-pop {
     position: absolute;
     top: calc(100% + 8px);
-    left: 0;
+    inset-inline-start: 0;
     z-index: 30;
     width: min(348px, 100%);
-    min-width: 296px;
+    min-width: min(296px, 100%);
     padding: 16px 16px 14px;
     border: 1px solid var(--cv-line);
     border-radius: 16px;
@@ -50,6 +50,7 @@
     animation: dp-in .16s var(--cv-ease, ease) both;
 }
 .dp-pop[hidden] { display: none; }
+[dir="rtl"] .dp-nav svg { transform: scaleX(-1); }
 @keyframes dp-in { from { opacity: 0; transform: translateY(-4px); } }
 
 .dp-head { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 8px; margin-bottom: 10px; }

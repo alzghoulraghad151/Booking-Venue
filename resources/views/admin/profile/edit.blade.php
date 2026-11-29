@@ -11,7 +11,7 @@
         </header>
 
         @if (session('success'))
-            <p role="status">{{ session('success') }}</p>
+            <p role="status">{{ __(session('success')) }}</p>
         @endif
 
         <form class="admin-edit-form" action="{{ route('admin.profile.update') }}" method="POST">
@@ -37,7 +37,7 @@
             </div>
 
             <div class="dar-profile-field">
-                <label for="profile-phone">Phone number <small>(optional)</small></label>
+                <label for="profile-phone">{{ __('Phone number') }} <small>{{ __('(optional)') }}</small></label>
                 <input id="profile-phone" name="phone" type="tel" autocomplete="tel" value="{{ old('phone', $admin->phone) }}"
                        maxlength="20" @error('phone') aria-invalid="true" aria-describedby="profile-phone-error" @enderror>
                 @error('phone')

@@ -8,9 +8,9 @@
             <h1>{{ $venue->name }}</h1>
             <p>
                 @if (filled($venue->street_address))
-                    {{ $venue->street_address }},
+                    {{ __($venue->street_address) }}{{ app()->isLocale('ar') ? '،' : ',' }}
                 @endif
-                {{ $venue->address }}
+                {{ __($venue->address) }}
             </p>
             @if ($venue->hasCoordinates())
                 <p>
@@ -28,14 +28,14 @@
                 <h2 id="public-venue-gallery">{{ __('Venue Gallery') }}</h2>
                 <div class="nvp-venue-photos">
                     @foreach ($venue->images as $image)
-                        <img src="{{ $image->image_url }}" alt="{{ $venue->name }} · Photo {{ $loop->iteration }}" loading="lazy">
+                        <img src="{{ $image->image_url }}" alt="{{ $venue->name }} · {{ __('Photo :number', ['number' => $loop->iteration]) }}" loading="lazy">
                     @endforeach
                 </div>
             </section>
         @endif
 
         <section class="nvp-venue-spaces" aria-labelledby="public-venue-spaces">
-            <h2 id="public-venue-spaces">Spaces</h2>
+            <h2 id="public-venue-spaces">{{ __('Spaces') }}</h2>
             @forelse ($venue->spaces as $space)
                 <article class="nvp-panel nvp-venue-space">
                     <h3><a href="{{ route('spaces.show', $space) }}">{{ $space->name }}</a></h3>
@@ -55,12 +55,12 @@
                     <dl class="nvp-venue-facts">
                         <div>
                             <dt>{{ __('Capacity') }}</dt>
-                            <dd>{{ number_format($space->capacity) }} {{ Str::plural('guest', $space->capacity) }}</dd>
+                            <dd>{{ number_format($space->capacity) }} {{ __(Str::plural('guest', $space->capacity)) }}</dd>
                         </div>
                         @if ($space->hourly_rate !== null)
                             <div>
                                 <dt>{{ __('Hourly rate') }}</dt>
-                                <dd>{{ $space->hourly_rate }} JOD</dd>
+                                <dd>{{ $space->hourly_rate }} {{ __('JOD') }}</dd>
                             </div>
                         @endif
                     </dl>
@@ -70,18 +70,18 @@
                         @forelse ($space->spaceLayouts as $layout)
                             <li>
                                 <strong>{{ $layout->name }}</strong>
-                                <span>{{ number_format($layout->capacity) }} {{ Str::plural('guest', $layout->capacity) }}</span>
+                                <span>{{ number_format($layout->capacity) }} {{ __(Str::plural('guest', $layout->capacity)) }}</span>
                                 @if ($layout->eventTypes->isNotEmpty())
-                                    <span>{{ $layout->eventTypes->pluck('name')->join(', ') }}</span>
+                                    <span>{{ $layout->eventTypes->pluck('name')->map(fn ($name) => __($name))->join(app()->isLocale('ar') ? '، ' : ', ') }}</span>
                                 @endif
                             </li>
                         @empty
-                            <li>No layouts available for this space.</li>
+                            <li>{{ __('No layouts available for this space.') }}</li>
                         @endforelse
                     </ul>
                 </article>
             @empty
-                <p>No spaces are currently available at this venue.</p>
+                <p>{{ __('No spaces are currently available at this venue.') }}</p>
             @endforelse
         </section>
     </div>

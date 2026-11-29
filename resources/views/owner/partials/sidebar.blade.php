@@ -2,7 +2,7 @@
     <div class="admin-brand">
         <a href="{{ route('owner.dashboard') }}">
             <span class="dar-sidebar-wordmark">@include('partials.site.logo-mark')<span class="nv-word">CON<b>VENE</b></span></span>
-            <span class="dar-sidebar-role">Venue Partner</span>
+            <span class="dar-sidebar-role">{{ __('Venue Partner') }}</span>
         </a>
     </div>
 

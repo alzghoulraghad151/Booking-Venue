@@ -70,7 +70,7 @@
         </div>
 
         @if ($heroSlides->count() > 1)
-            <div class="nvh-circles" role="group" aria-label="Featured venues">
+            <div class="nvh-circles" role="group" aria-label="{{ __('Featured venues') }}">
                 @foreach ($heroSlides as $i => $venue)
                     <button type="button" class="{{ $i === 0 ? 'on' : '' }}" data-slide="{{ $i }}"
                             data-name="{{ $venue->name }}" data-city="{{ $venue->address }}" data-city-ar="{{ $ar($venue->address) }}"
@@ -86,7 +86,7 @@
         </div>
 
         <div class="nvh-searchbox">
-            <form id="landing-search" class="nvh-sbar" action="{{ route('spaces.search') }}" method="GET" aria-label="Search event spaces">
+            <form id="landing-search" class="nvh-sbar" action="{{ route('spaces.search') }}" method="GET" aria-label="{{ __('Search event spaces') }}">
                 <label class="nvh-field">
                     <span class="nvh-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
                     <span class="nvh-fl">
@@ -94,7 +94,7 @@
                         <input id="landing-address" name="address" type="text" list="landing-locations" placeholder="{{ __('All of Jordan') }}" autocomplete="off">
                         <datalist id="landing-locations">
                             @foreach ($locations as $location)
-                                <option value="{{ $location['address'] }}"></option>
+                                <option value="{{ app()->isLocale('ar') ? $ar($location['address']) : $location['address'] }}"></option>
                             @endforeach
                         </datalist>
                     </span>
@@ -120,7 +120,7 @@
                 </label>
                 <input type="hidden" name="lang" value="{{ app()->getLocale() }}" id="landing-lang">
                 <div class="nvh-row2">
-                    <button type="button" class="nvh-mic" data-nv-voice aria-label="Search by voice">
+                    <button type="button" class="nvh-mic" data-nv-voice aria-label="{{ __('Search by voice') }}">
                         <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i>
                         <span >{{ __('Tell us about your event') }}</span>
                     </button>
@@ -218,12 +218,12 @@
                     <span id="nvh-si" dir="ltr">01</span>
                     <div class="nvh-bar" aria-hidden="true"><i id="nvh-bar" style="width:{{ 100 / $featuredVenues->count() }}%"></i></div>
                     <span dir="ltr">{{ str_pad((string) $featuredVenues->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                    <button type="button" id="nvh-prev" aria-label="Previous venue"><svg class="nvh-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
-                    <button type="button" id="nvh-next" aria-label="Next venue"><svg class="nvh-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+                    <button type="button" id="nvh-prev" aria-label="{{ __('Previous venue') }}"><svg class="nvh-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 6l-6 6 6 6"/></svg></button>
+                    <button type="button" id="nvh-next" aria-label="{{ __('Next venue') }}"><svg class="nvh-flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
                 </div>
                 <div class="nvh-dcur" id="nvh-dcur" aria-hidden="true"><span><b>‹</b><em >{{ __('DRAG') }}</em><b>›</b></span></div>
             </div>
-            <div class="nvh-brandmk" aria-hidden="true">@include('partials.site.logo-mark', ['size' => 18])<span>Convene · Jordan</span></div>
+            <div class="nvh-brandmk" aria-hidden="true">@include('partials.site.logo-mark', ['size' => 18])<span>{{ __('Convene · Jordan') }}</span></div>
             <div class="nvh-thumbs">
                 @foreach ($featuredVenues as $i => $venue)
                     <button type="button" class="{{ $i === 0 ? 'on' : '' }}" data-i="{{ $i }}" data-url="{{ route('spaces.search', ['venue_id' => $venue->id]) }}" aria-label="{{ $venue->name }}"><img src="{{ $img($venue->images->first()?->image_url, 120) }}" alt="" loading="lazy"></button>
@@ -318,14 +318,14 @@
     {{-- ================= NASHMI (always on, wired to space-voice-search.js) ================= --}}
     <div class="nvh-nash" id="nvh-nash">
         <button type="button" id="voice-search" form="landing-search" class="nvh-face"
-                data-url="{{ route('spaces.search.voice') }}" data-csrf="{{ csrf_token() }}" aria-label="Talk to Nashmi, the voice search assistant">
+                data-url="{{ route('spaces.search.voice') }}" data-csrf="{{ csrf_token() }}" aria-label="{{ __('Talk to Nashmi, the voice search assistant') }}">
             <span class="nvh-face__img" aria-hidden="true"><span lang="ar">نشمي</span></span>
             <span class="nvh-face__m" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-            <span class="nvh-sr" data-voice-label>Talk to Nashmi</span>
+            <span class="nvh-sr" data-voice-label>{{ __('Talk to Nashmi') }}</span>
         </button>
         <div class="nvh-bub" id="nvh-bub">
             <b >{{ __('Nashmi · your event assistant') }}</b>
-            <span id="nvh-tip" dir="auto">Tell me the city and the number of guests, and I will find the space.</span>
+            <span id="nvh-tip" dir="auto">{{ __('Tell me the city and the number of guests, and I will find the space.') }}</span>
             <span id="voice-status" role="status" dir="auto"></span>
             <span id="voice-transcript" dir="auto"></span>
         </div>

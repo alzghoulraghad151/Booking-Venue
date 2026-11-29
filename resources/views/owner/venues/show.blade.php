@@ -16,7 +16,7 @@
             <div class="venue-detail-actions">
         <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">{{ __('Edit Venue') }}</a>
 <form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
-      data-confirm-title="Archive this venue?" data-confirm="It will be hidden from organizers. You can restore it later." data-confirm-button="Archive venue">
+      data-confirm-title="Archive this venue?" data-confirm="{{ __('It will be hidden from organizers. You can restore it later.') }}" data-confirm-button="Archive venue">
     @csrf
     @method('DELETE')
 
@@ -34,32 +34,32 @@
             <dt>{{ __('Address') }}</dt>
             <dd>{{ collect([$venue->street_address, $venue->address])->filter()->implode(', ') }}</dd>
 
-            <dt>Map pin</dt>
+            <dt>{{ __('Map pin') }}</dt>
             <dd>
                 @if ($venue->hasCoordinates())
                     {{ number_format($venue->latitude, 5) }}, {{ number_format($venue->longitude, 5) }}
-                    &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $venue->latitude }},{{ $venue->longitude }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                    &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $venue->latitude }},{{ $venue->longitude }}" target="_blank" rel="noopener">{{ __('Open in Google Maps') }}</a>
                 @else
-                    Not set. Guests see an approximate area. <a href="{{ route('owner.venues.edit', $venue) }}">Add the map pin</a>
+                    Not set. Guests see an approximate area. <a href="{{ route('owner.venues.edit', $venue) }}">{{ __('Add the map pin') }}</a>
                 @endif
             </dd>
 
             <dt>{{ __('Status') }}</dt>
-            <dd>{{ ucfirst($venue->status) }}</dd>
+            <dd>{{ __(ucfirst($venue->status)) }}</dd>
 
             <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
         </dl>
 
         @if ($venue->status === 'pending')
-            <p>Your venue is awaiting approval. Customers cannot see it yet.</p>
+            <p>{{ __('Your venue is awaiting approval. Customers cannot see it yet.') }}</p>
         @endif
 
 
 
 
         @if (session('success'))
-    <p role="status">{{ session('success') }}</p>
+    <p role="status">{{ __(session('success')) }}</p>
 @endif
 
 @error('is_active_by_owner')
@@ -67,7 +67,7 @@
 @enderror
 
 @if ($venue->status === 'approved')
-    <p>Availability: {{ $venue->is_active_by_owner ? 'Active' : 'Inactive' }}</p>
+    <p>{{ __('Availability: :status', ['status' => __($venue->is_active_by_owner ? 'Active' : 'Inactive')]) }}</p>
 
     <form method="POST" action="{{ route('owner.venues.availability.update', $venue) }}">
         @csrf
@@ -77,7 +77,7 @@
                value="{{ $venue->is_active_by_owner ? '0' : '1' }}">
 
         <button class="admin-button admin-button--outline" type="submit">
-            {{ $venue->is_active_by_owner ? 'Deactivate' : 'Activate' }}
+            {{ __($venue->is_active_by_owner ? 'Deactivate' : 'Activate') }}
         </button>
     </form>
 @endif
@@ -87,7 +87,7 @@
 @enderror
 
 
-        <h2>Spaces</h2>
+        <h2>{{ __('Spaces') }}</h2>
 
         <ul>
             @forelse ($venue->spaces as $space)
@@ -96,7 +96,7 @@
                     <span> · Capacity {{ $space->capacity }}</span>
                 </li>
             @empty
-                <li>No spaces have been added to this venue.</li>
+                <li>{{ __('No spaces have been added to this venue.') }}</li>
             @endforelse
         </ul>
     </div>
