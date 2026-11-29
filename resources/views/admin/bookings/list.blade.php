@@ -27,22 +27,22 @@
 
             <x-admin.table-filters :action="route('admin.bookings.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-bookings-index-organizer">Organizer</label>
+            <label for="admin-bookings-index-organizer">{{ __('Organizer') }}</label>
             <input type="search" placeholder="Name or email" id="admin-bookings-index-organizer" name="organizer" value="{{ $filters['organizer'] ?? '' }}">
         </div>
         <div class="cv-field">
-            <label for="admin-bookings-index-status">Status</label>
+            <label for="admin-bookings-index-status">{{ __('Status') }}</label>
             <select id="admin-bookings-index-status" name="status">
-                        <option value="">All statuses</option>
+                        <option value="">{{ __('All statuses') }}</option>
                         @foreach (['pending', 'confirmed', 'completed', 'cancelled', 'rejected'] as $status)
                             <option value="{{ $status }}" @selected(($filters['status'] ?? '') === $status)>{{ ucfirst($status) }}</option>
                         @endforeach
                     </select>
         </div>
         <div class="cv-field">
-            <label for="admin-bookings-index-venue_id">Venue</label>
+            <label for="admin-bookings-index-venue_id">{{ __('Venue') }}</label>
             <select id="admin-bookings-index-venue_id" name="venue_id">
-                        <option value="">All venues</option>
+                        <option value="">{{ __('All venues') }}</option>
                         @foreach ($venues as $venue)
                             <option value="{{ $venue->id }}" @selected((string) ($filters['venue_id'] ?? '') === (string) $venue->id)>
                                 {{ $venue->name }}
@@ -64,11 +64,11 @@
                     <colgroup><col style="width: 23%"><col style="width: 32%"><col><col><col class="cv-admin-actions-col"></colgroup>
                     <thead>
                         <tr>
-                            <th scope="col">Organizer</th>
+                            <th scope="col">{{ __('Organizer') }}</th>
                             <th scope="col">Venue and event</th>
                             <th scope="col">Total</th>
-                            <th scope="col">Status</th>
-                            <th scope="col" class="admin-table-actions">Actions</th>
+                            <th scope="col">{{ __('Status') }}</th>
+                            <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -78,7 +78,7 @@
                                 $total = $booking->details_sum_total_price ?? $booking->details->sum('total_price');
                             @endphp
                             <tr>
-                                <td data-label="Organizer" data-wide>
+                                <td data-label="{{ __('Organizer') }}" data-wide>
                                     <span class="cv-identity-name">{{ $booking->customer?->name ?? '—' }}</span>
                                 </td>
                                 <td data-label="Venue and event" data-wide>
@@ -89,7 +89,7 @@
                                     @endif
                                 </td>
                                 <td data-label="Total" class="amount">{{ number_format((float) $total, 2) }} JOD</td>
-                                <td data-label="Status"><span class="status-badge status-badge--{{ $booking->status }}">{{ ucfirst($booking->status) }}</span></td>
+                                <td data-label="{{ __('Status') }}"><span class="status-badge status-badge--{{ $booking->status }}">{{ ucfirst($booking->status) }}</span></td>
                                 <td class="admin-table-actions">
                                     <a class="admin-table-icon" href="{{ route('admin.bookings.show', $booking) }}" aria-label="View details for booking {{ $booking->id }}" title="View">
                                         <x-admin.table-action-icon name="view" />
@@ -101,7 +101,7 @@
                                 <td colspan="5">
                                     <div class="empty-state">
                                         <strong>No bookings found</strong>
-                                        <span>Try changing or resetting your filters.</span>
+                                        <span>{{ __('Try changing or resetting your filters.') }}</span>
                                     </div>
                                 </td>
                             </tr>

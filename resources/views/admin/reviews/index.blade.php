@@ -4,7 +4,7 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="Reviews" description="Find organizer feedback and review ratings across venues." />
+    <x-admin.list-heading title="{{ __('Reviews') }}" description="Find organizer feedback and review ratings across venues." />
     <div class="cv-data-list">
 
 
@@ -22,11 +22,11 @@
 
     <x-admin.table-filters :action="route('admin.reviews.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-reviews-index-search">Search</label>
+            <label for="admin-reviews-index-search">{{ __('Search') }}</label>
             <input type="search" placeholder="Organizer, venue, or comment" id="admin-reviews-index-search" name="search" value="{{ $search }}" maxlength="100">
         </div>
         <div class="cv-field">
-            <label for="admin-reviews-index-rating">Rating</label>
+            <label for="admin-reviews-index-rating">{{ __('Rating') }}</label>
             <select id="admin-reviews-index-rating" name="rating">
             <option value="">All ratings</option>
             @foreach (range(5, 1) as $value)
@@ -34,11 +34,19 @@
             @endforeach
         </select>
         </div>
+        <div class="cv-field">
+            <label for="review-sort">{{ __('Sort by') }}</label>
+        <select id="review-sort" name="sort">
+            @foreach (['newest' => 'Newest first', 'oldest' => 'Oldest first', 'highest' => 'Highest rating', 'lowest' => 'Lowest rating'] as $value => $label)
+                <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+            @endforeach
+        </select>
+        </div>
     </x-admin.table-filters>
 
     <section id="reviews" class="dashboard-panel" aria-labelledby="reviews-title">
         <header class="dashboard-panel-header">
-            <h2 id="reviews-title">Venue Reviews</h2>
+            <h2 id="reviews-title">{{ __('Venue Reviews') }}</h2>
             <p class="dashboard-badge">Overall average: {{ $averageRating === null ? 'No ratings yet' : number_format($averageRating, 1) }}</p>
         </header>
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-labelledby="reviews-title">
@@ -46,22 +54,22 @@
                 <colgroup><col style="width: 29%"><col style="width: 25%"><col style="width: 10%"><col><col class="cv-admin-actions-col cv-admin-actions-col--two"></colgroup>
                 <thead>
                     <tr>
-                        <th scope="col">Organizer</th>
-                        <th scope="col">Venue</th>
-                        <th scope="col">Rating</th>
+                        <th scope="col">{{ __('Organizer') }}</th>
+                        <th scope="col">{{ __('Venue') }}</th>
+                        <th scope="col">{{ __('Rating') }}</th>
                         <th scope="col">Reviewed on</th>
-                        <th scope="col" class="admin-table-actions">Actions</th>
+                        <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($reviews as $review)
                         <tr>
-                            <td data-label="Organizer" data-wide>
+                            <td data-label="{{ __('Organizer') }}" data-wide>
                                 <span class="cv-identity-name">{{ $review->booking?->customer?->name ?? '—' }}</span>
                                 <span class="cv-identity-subtitle">Booking {{ $review->booking_id }}</span>
                             </td>
-                            <td data-label="Venue">{{ $review->booking?->venue?->name ?? '—' }}</td>
-                            <td data-label="Rating"><span class="dashboard-badge">{{ $review->rating }}</span></td>
+                            <td data-label="{{ __('Venue') }}">{{ $review->booking?->venue?->name ?? '—' }}</td>
+                            <td data-label="{{ __('Rating') }}"><span class="dashboard-badge">{{ $review->rating }}</span></td>
                             <td data-label="Reviewed on">{{ $review->created_at?->format('d M Y') ?? '—' }}</td>
                             <td class="admin-table-actions">
                                 <div class="admin-table-action-group">

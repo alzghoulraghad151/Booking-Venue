@@ -19,7 +19,7 @@
     background: #959BA3;
     background-position: 50%;
     background-size: cover;
-    color: #F7F5F0;
+    color: #FFFFFF;
     text-decoration: none;
     text-align: center;
     transition: transform .18s ease, box-shadow .18s ease;
@@ -54,7 +54,7 @@ a.listing-card:hover {
 
 .listing-card__title {
     margin: 0 0 10px;
-    color: #F7F5F0;
+    color: #FFFFFF;
     font-size: 24px;
     font-weight: 700;
     line-height: 1.2;

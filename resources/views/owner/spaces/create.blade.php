@@ -1,11 +1,11 @@
 @extends('layouts.owner')
 
-@section('title', 'Add space')
+@section('title', __('Add space'))
 @section('hide-layout-heading', '1')
 
 @section('content')
 <div>
-        <h1>Add a space</h1>
+        <h1>{{ __('Add a space') }}</h1>
         @if ($venues->isEmpty())
             <p>You need an existing venue before adding a space.</p>
         @else

@@ -3,7 +3,7 @@
 @section('title', "Sign in")
 
 @section('auth-form')
-        <h1>Sign in</h1>
+        <h1>{{ __('Sign in') }}</h1>
 
         @if (session('status'))
             <p role="status">{{ session('status') }}</p>
@@ -13,7 +13,7 @@
             @csrf
 
             <div>
-                <label for="email">Email</label>
+                <label for="email">{{ __('Email') }}</label>
                 <input id="email" name="email" type="email"
                        value="{{ old('email') }}" autocomplete="username" required>
 
@@ -23,7 +23,7 @@
             </div>
 
             <div>
-                <label for="password">Password</label>
+                <label for="password">{{ __('Password') }}</label>
 
                 <div class="password-field">
                     <input id="password" name="password" type="password"
@@ -48,11 +48,11 @@
             </div>
 
           <button type="submit" class="auth-submit" data-pending-label="Signing in…">
-    Sign in
+    {{ __('Sign in') }}
 </button>
         </form>
-<p><a href="{{ route('password.request') }}">Forgot password?</a></p>
-        <a href="{{ route('register') }}">Create an account</a>
+<p><a href="{{ route('password.request') }}">{{ __('Forgot password?') }}</a></p>
+        <a href="{{ route('register') }}">{{ __('Create an account') }}</a>
 @endsection
 
 @push('scripts')

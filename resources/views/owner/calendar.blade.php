@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Booking Calendar')
+@section('title', __('Booking Calendar'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
@@ -150,10 +150,10 @@
                     <colgroup><col style="width: 25%"><col style="width: 32%"><col style="width: 25%"><col></colgroup>
                     <thead>
                         <tr>
-                            <th scope="col">Organizer</th>
+                            <th scope="col">{{ __('Organizer') }}</th>
                             <th scope="col">Space</th>
-                            <th scope="col">Date and time</th>
-                            <th scope="col">Status</th>
+                            <th scope="col">{{ __('Date and time') }}</th>
+                            <th scope="col">{{ __('Status') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -164,7 +164,7 @@
                                 $rowTone = in_array($booking->status, ['cancelled', 'rejected'], true) ? 'closed' : $booking->status;
                             @endphp
                             <tr>
-                                <td data-label="Organizer">
+                                <td data-label="{{ __('Organizer') }}">
                                     <a class="cv-identity-name" href="{{ route('owner.bookings.show', $booking) }}">{{ $booking->customer?->name ?? 'Organizer unavailable' }}</a>
                                     <span class="cv-identity-subtitle">Booking #{{ $booking->id }}</span>
                                 </td>
@@ -172,14 +172,14 @@
                                     <span class="cv-identity-name">{{ $detail->space->name }}</span>
                                     <span class="cv-identity-subtitle">{{ $detail->space->venue?->name }}</span>
                                 </td>
-                                <td data-label="Date and time">
+                                <td data-label="{{ __('Date and time') }}">
                                     <time class="cv-identity-name" datetime="{{ $event['start']->toIso8601String() }}">{{ $event['start']->format('D, j M') }}</time>
                                     <span class="cv-identity-subtitle">{{ $event['start']->format('H:i') }}–{{ $event['end']->isStartOfDay() ? '24:00' : $event['end']->format('H:i') }}</span>
                                     @if ($event['overlap'])
                                         <span class="owner-calendar-overlap">Time overlap</span>
                                     @endif
                                 </td>
-                                <td data-label="Status">
+                                <td data-label="{{ __('Status') }}">
                                     <span class="owner-calendar-pill owner-calendar-tone--{{ $rowTone }}">{{ ucfirst($booking->status) }}</span>
                                 </td>
                             </tr>

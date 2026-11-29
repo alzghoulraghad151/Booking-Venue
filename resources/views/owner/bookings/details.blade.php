@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Booking #'.$booking->id)
+@section('title', __('Booking details'))
 @section('subtitle', 'Confirm or reject this booking for your venue.')
 
 @push('styles')
@@ -52,14 +52,14 @@
                 {{-- Overview --}}
                 <section class="panel">
                     <div class="panel-heading">
-                        <p class="eyebrow">BOOKING #{{ $booking->id }}</p>
+                        <p class="eyebrow">BOOKING DETAILS</p>
                         <h2>{{ $booking->venue?->name ?? 'Venue unavailable' }}</h2>
                         <p>Created {{ $booking->created_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</p>
                     </div>
 
                     <dl class="bk-facts">
                         <div>
-                            <dt>Organizer</dt>
+                            <dt>{{ __('Organizer') }}</dt>
                             <dd>
                                 {{ $booking->customer?->name ?? '—' }}
                                 @if ($booking->customer?->email)
@@ -68,11 +68,11 @@
                             </dd>
                         </div>
                         <div>
-                            <dt>Total guests</dt>
+                            <dt>{{ __('Total guests') }}</dt>
                             <dd>{{ number_format($totals['guests']) }}</dd>
                         </div>
                         <div>
-                            <dt>Payment status</dt>
+                            <dt>{{ __('Payment status') }}</dt>
                             <dd>{{ $paymentLabel }}</dd>
                         </div>
                     </dl>
@@ -99,8 +99,8 @@
                             <thead>
                                 <tr>
                                     <th scope="col">Space</th>
-                                    <th scope="col">Event type</th>
-                                    <th scope="col">Date and time</th>
+                                    <th scope="col">{{ __('Event type') }}</th>
+                                    <th scope="col">{{ __('Date and time') }}</th>
                                     <th scope="col" class="bk-number">Total</th>
                                 </tr>
                             </thead>
@@ -121,7 +121,7 @@
                                             @endif
                                         </td>
 
-                                        <td data-label="Event type" data-wide>
+                                        <td data-label="{{ __('Event type') }}" data-wide>
                                             <span class="cv-identity-name">{{ $detail->eventType?->name ?? '—' }}</span>
                                             <span class="cv-identity-subtitle">
                                                 {{ $detail->package?->name ?? ucfirst($detail->pricing_type) }} ·
@@ -129,7 +129,7 @@
                                             </span>
                                         </td>
 
-                                        <td data-label="Date and time">
+                                        <td data-label="{{ __('Date and time') }}">
                                             <span class="cv-identity-name">{{ $detailStart?->format('d M Y') ?? '—' }}</span>
                                             <span class="cv-identity-subtitle">{{ $detailStart?->format('H:i') ?? '—' }}–{{ $detailEnd?->format('H:i') ?? '—' }}</span>
                                         </td>
@@ -146,30 +146,31 @@
                             </tbody>
                         </table>
                     </div>
+                    <x-owner.table-pagination :count="$sortedDetails->count()" />
                 </section>
 
                 {{-- Payments --}}
                 <section class="panel">
                     <div class="panel-heading panel-heading--row">
                         <div>
-                            <h2>Payments</h2>
+                            <h2>{{ __('Payments') }}</h2>
                             <p>The organizer pays the full booking amount in one payment.</p>
                         </div>
                         <span class="result-count">Paid {{ number_format($totals['paid'], 2) }} JOD</span>
                     </div>
 
-                    <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="Payments">
+                    <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="{{ __('Payments') }}">
                         <table class="dashboard-table bk-detail-table bk-payment-table">
                             <thead>
                                 <tr>
-                                    <th scope="col">Amount</th>
-                                    <th scope="col">Paid at</th>
+                                    <th scope="col">{{ __('Amount') }}</th>
+                                    <th scope="col">{{ __('Paid at') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($booking->payments as $payment)
                                     <tr>
-                                        <td data-label="Amount">
+                                        <td data-label="{{ __('Amount') }}">
                                             <div class="bk-payment-amount">
                                                 <strong>{{ number_format((float) $payment->amount, 2) }} JOD</strong>
                                                 @if (filled($payment->transaction_reference))
@@ -185,7 +186,7 @@
                                                        value="{{ $payment->transaction_reference }}" hidden readonly>
                                             @endif
                                         </td>
-                                        <td data-label="Paid at">{{ $payment->paid_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</td>
+                                        <td data-label="{{ __('Paid at') }}">{{ $payment->paid_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</td>
                                     </tr>
                                 @empty
                                     <tr>
@@ -205,6 +206,7 @@
                             </tbody>
                         </table>
                     </div>
+                    <x-owner.table-pagination :count="$booking->payments->count()" />
                 </section>
             </div>
 
@@ -214,20 +216,20 @@
                 @if ($booking->status === 'pending')
                     <section class="panel bk-decision">
                         <p class="eyebrow">OWNER DECISION</p>
-                        <h2>Confirm or reject</h2>
+                        <h2>{{ __('Confirm or reject') }}</h2>
                         <p>This decision applies to the entire booking. Confirming checks venue status, capacity, layout, package, and space availability.</p>
 
                         <div class="bk-decision-actions">
-                            <form action="{{ route('owner.bookings.confirm', $booking) }}" method="POST" data-delete-action="Confirm booking" data-delete-tone="primary" data-delete-message="Confirm this whole booking? The organizer will then be able to pay." onsubmit="return confirm('Confirm this whole booking?');">
+                            <form action="{{ route('owner.bookings.confirm', $booking) }}" method="POST" data-delete-action="Confirm booking" data-delete-tone="primary" data-delete-message="Confirm this whole booking? The organizer will then be able to pay." data-confirm-title="Confirm this booking?">
                                 @csrf
                                 @method('PATCH')
-                                <button class="button button--primary" type="submit">Confirm booking</button>
+                                <button class="button button--primary" type="submit">{{ __('Confirm booking') }}</button>
                             </form>
 
-                            <form action="{{ route('owner.bookings.reject', $booking) }}" method="POST" data-delete-action="Reject booking" data-delete-message="Reject this whole booking? This cannot be undone." onsubmit="return confirm('Reject this whole booking?');">
+                            <form action="{{ route('owner.bookings.reject', $booking) }}" method="POST" data-delete-action="Reject booking" data-delete-message="Reject this whole booking? This cannot be undone." data-confirm-title="Reject this booking?">
                                 @csrf
                                 @method('PATCH')
-                                <button class="button button--danger" type="submit">Reject booking</button>
+                                <button class="button button--danger" type="submit">{{ __('Reject booking') }}</button>
                             </form>
                         </div>
                     </section>
@@ -235,17 +237,17 @@
 
                 <section class="panel bk-summary">
                     <div class="panel-heading">
-                        <h2>Earnings summary</h2>
+                        <h2>{{ __('Earnings summary') }}</h2>
                         <p>Amounts in JOD. Convene deducts a {{ $rate }}% commission.</p>
                     </div>
 
                     <dl class="bk-summary-list">
                         <div>
-                            <dt>Booking total</dt>
+                            <dt>{{ __('Booking total') }}</dt>
                             <dd>{{ number_format($totals['amount'], 2) }} JOD</dd>
                         </div>
                         <div>
-                            <dt>Amount paid</dt>
+                            <dt>{{ __('Amount paid') }}</dt>
                             <dd>{{ number_format($totals['paid'], 2) }} JOD</dd>
                         </div>
                         <div>
@@ -253,11 +255,11 @@
                             <dd class="amount--negative">-{{ number_format($totals['commission'], 2) }} JOD</dd>
                         </div>
                         <div class="bk-summary-total">
-                            <dt>Your net earnings</dt>
+                            <dt>{{ __('Your net earnings') }}</dt>
                             <dd class="amount--positive">{{ number_format($totals['owner_earnings'], 2) }} JOD</dd>
                         </div>
                         <div>
-                            <dt>Payout status</dt>
+                            <dt>{{ __('Payout status') }}</dt>
                             <dd>{{ $payoutLabel }}</dd>
                         </div>
                     </dl>

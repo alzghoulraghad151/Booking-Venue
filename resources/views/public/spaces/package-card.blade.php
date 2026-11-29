@@ -22,7 +22,7 @@
         <span class="package-option__sr-only">{{ $package->name }}</span>
     </label>
 
-    <button type="button" class="package-option__details" data-package-open aria-haspopup="dialog">View details</button>
+    <button type="button" class="package-option__details" data-package-open aria-haspopup="dialog">{{ __('View details') }}</button>
 
     <dialog class="site-dialog package-details-dialog" aria-labelledby="package-title-{{ $package->id }}">
         <header class="site-dialog__header">
@@ -34,7 +34,7 @@
                 <p class="package-details-dialog__description">{{ $package->description }}</p>
             @endif
             <p>{{ number_format((float) $package->price, 2) }} JOD · {{ $package->min_guests }}–{{ $package->max_guests }} guests</p>
-            <h4>Included Services</h4>
+            <h4>{{ __('Included Services') }}</h4>
             <ul>
                 @forelse ($package->items->whereNull('space_id') as $service)
                     <li>

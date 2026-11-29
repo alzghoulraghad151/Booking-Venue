@@ -1,9 +1,9 @@
 /* Styles for the Admin / Owner booking pages (everything is scoped under .bookings-page). */
 .bookings-standalone {
     --convene-navy: #192940;
-    --convene-cream: #F5F2ED;
+    --convene-cream: #FFFFFF;
     --convene-warm: #CFA6A7;
-    --convene-white: #F7F5F0;
+    --convene-white: #FFFFFF;
     --convene-sage: #5A6574;
     margin: 0;
     min-height: 100vh;
@@ -62,7 +62,7 @@
 .bookings-page .button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 14px; border: 1px solid transparent; border-radius: 8px; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; color: var(--convene-navy); background: var(--convene-white); }
 .bookings-page .button--primary { background: var(--convene-warm); }
 .bookings-page .button--quiet { border-color: var(--convene-sage); }
-.bookings-page .button--danger { background: #8A1F2C; color: #F7F5F0; }
+.bookings-page .button--danger { background: #8A1F2C; color: #FFFFFF; }
 
 /* Tables */
 .bookings-page .table-scroll { overflow-x: auto; }
@@ -76,7 +76,7 @@
 
 /* Status badges */
 .bookings-page .status-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-weight: 600; font-size: 12px; background: var(--convene-cream); }
-.bookings-page .status-badge--pending { color: #8B222F; background: #F5F2ED; }
+.bookings-page .status-badge--pending { color: #8B222F; background: #FFFFFF; }
 .bookings-page .status-badge--confirmed, .bookings-page .status-badge--paid { color: #2F3E52; background: #EBEAE6; }
 .bookings-page .status-badge--completed { background: #EAE9E6; }
 .bookings-page .status-badge--cancelled, .bookings-page .status-badge--refunded { color: #455263; background: #F1F0EB; }
@@ -105,7 +105,7 @@
 .bookings-page .owner-avatar { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; background: var(--convene-warm); font-weight: 700; }
 .bookings-page .owner-welcome > div:not(.owner-avatar) { display: grid; }
 .bookings-page .owner-id { margin-left: auto; color: var(--convene-sage); font-size: 13px; }
-.bookings-page .decision-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 16px; background: #F5F2ED; border: 1px solid var(--convene-warm); border-radius: 12px; }
+.bookings-page .decision-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; padding: 16px; background: #FFFFFF; border: 1px solid var(--convene-warm); border-radius: 12px; }
 .bookings-page .decision-banner > div:first-child { display: grid; gap: 2px; }
 .bookings-page .decision-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -183,7 +183,7 @@
     border: 1px solid var(--convene-navy);
     border-radius: 999px;
     background: var(--convene-navy);
-    color: var(--dar-ivory, #F7F5F0);
+    color: var(--dar-ivory, #FFFFFF);
     font: 700 14px/1.4 var(--admin-ui-body);
     transition: background-color .15s, border-color .15s, color .15s;
 }
@@ -191,7 +191,7 @@
 .convene-admin-ui #admin-content .bookings-page :is(a.button, button.button):hover {
     border-color: #233349;
     background: #233349;
-    color: var(--dar-ivory, #F7F5F0);
+    color: var(--dar-ivory, #FFFFFF);
 }
 
 /* secondary: "Back to bookings" */

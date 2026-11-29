@@ -1,0 +1,58 @@
+/* Convene · shared confirm / alert dialog (convene-dialog.js)
+   White panel, navy title, red for dangerous actions, navy 45% scrim; bottom sheet on phones. */
+.cv-dialog {
+    width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px);
+    margin: auto; padding: 28px 28px 22px;
+    border: 0; border-radius: 18px;
+    background: #FFFFFF !important; color: #0E1F38;
+    box-shadow: 0 30px 90px rgba(14, 31, 56, 0.35);
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    text-align: start;
+}
+.cv-dialog::before { display: none !important; content: none !important; }
+.cv-dialog::backdrop { background: rgba(14, 31, 56, 0.45); }
+.cv-dialog[open] { animation: cv-pop .22s cubic-bezier(.22, .8, .2, 1) both; }
+@keyframes cv-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+.cv-dialog__icon {
+    display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 14px;
+    border-radius: 50%; background: rgba(14, 31, 56, 0.07); color: #0E1F38;
+}
+.cv-dialog.is-danger .cv-dialog__icon { background: rgba(138, 31, 44, 0.1); color: #8A1F2C; }
+.cv-dialog__icon svg { width: 22px; height: 22px; }
+.convene-site .cv-dialog .cv-dialog__title, .convene-admin .cv-dialog .cv-dialog__title, .cv-dialog__title {
+    margin: 0 0 8px; color: #0E1F38 !important;
+    font: 600 20px/1.3 'IBM Plex Sans Arabic', system-ui, sans-serif !important;
+}
+.cv-dialog__message { margin: 0; color: rgba(14, 31, 56, 0.72); font-size: 15px; line-height: 1.6; }
+.cv-dialog__message[hidden] { display: none; }
+.cv-dialog__actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.cv-dialog__btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; min-width: 96px; padding: 0 20px;
+    border: 1px solid transparent; border-radius: 999px;
+    font: 600 14px 'IBM Plex Sans Arabic', system-ui, sans-serif; cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s;
+}
+.cv-dialog__btn[hidden] { display: none; }
+.cv-dialog__btn--ghost { background: transparent; border-color: rgba(14, 31, 56, 0.2); color: #0E1F38; }
+.cv-dialog__btn--ghost:hover { background: rgba(14, 31, 56, 0.06); }
+.cv-dialog__btn--primary { background: #0E1F38; color: #FFFFFF; }
+.cv-dialog__btn--primary:hover { background: #213047; }
+.cv-dialog__btn--danger { background: #8A1F2C; color: #FFFFFF; }
+.cv-dialog__btn--danger:hover { background: #6F1823; }
+.cv-dialog__btn:focus-visible { outline: 2px solid #8A1F2C; outline-offset: 2px; }
+.cv-dialog.is-danger .cv-dialog__btn:focus-visible { outline-color: #0E1F38; }
+
+@media (max-width: 600px) {
+    .cv-dialog {
+        width: 100%; max-width: 100%; margin: auto 0 0; padding: 24px 20px calc(18px + env(safe-area-inset-bottom));
+        border-radius: 18px 18px 0 0;
+    }
+    .cv-dialog[open] { animation-name: cv-sheet; }
+    @keyframes cv-sheet { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    .cv-dialog__actions { flex-direction: column-reverse; }
+    .cv-dialog__btn { width: 100%; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cv-dialog[open] { animation: none; }
+}

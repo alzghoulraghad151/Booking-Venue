@@ -75,7 +75,17 @@ Route::post('/my-bookings/{booking}/review', [BookingReviewController::class, 's
 Route::patch('/my-bookings/{booking}/review', [BookingReviewController::class, 'update'])
     ->middleware('auth')
     ->whereNumber('booking')
-    ->name('my-bookings.reviews.update');
+    ->name('my-bookings.reviews.update'); // always 403: reviews cannot be edited
+
+Route::delete('/my-bookings/{booking}/review', [BookingReviewController::class, 'destroy'])
+    ->middleware('auth')
+    ->whereNumber('booking')
+    ->name('my-bookings.reviews.destroy');
+
+Route::post('/my-bookings/{booking}/cancel', [MyBookingController::class, 'cancel'])
+    ->middleware('auth')
+    ->whereNumber('booking')
+    ->name('my-bookings.cancel');
 
 Route::get('/admin/profile', [AdminProfileController::class, 'edit'])
     ->middleware(['auth', 'admin'])

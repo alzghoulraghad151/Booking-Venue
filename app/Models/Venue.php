@@ -19,7 +19,12 @@ class Venue extends Model
             ->distinct()->orderBy('address')->pluck('address')->all();
     }
 
-    protected $fillable = ['name', 'description', 'address'];
+    protected $fillable = ['name', 'description', 'address', 'street_address', 'latitude', 'longitude'];
+
+    public function hasCoordinates(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
+    }
 
     public function owner(): BelongsTo
     {
@@ -45,8 +50,11 @@ class Venue extends Model
     {
         return [
             'is_active_by_owner' => 'boolean',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
+
 }
 
 

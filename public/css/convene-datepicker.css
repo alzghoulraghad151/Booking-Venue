@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Convene · Date picker (public/js/convene-datepicker.js)
+   Lives inside .cv-detail and uses its tokens: navy for text and the selected
+   day, shemagh red only as a soft hover wash and the "today" dot.
+   ========================================================================== */
+
+.dp { position: relative; }
+
+/* ---------- Trigger: looks and behaves like the other fields ---------- */
+.dp-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px 12px 16px;
+    border: 1px solid var(--cv-line-strong);
+    border-radius: 12px;
+    background: #FFFFFF;
+    color: var(--cv-navy);
+    font: inherit;
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s;
+}
+.dp-trigger.is-empty .dp-trigger__text { color: var(--cv-mute); }
+.dp-trigger__icon { display: grid; place-items: center; color: var(--cv-navy3); }
+.dp-trigger__icon svg { width: 20px; height: 20px; }
+.dp-trigger:hover { border-color: rgba(14, 31, 56, 0.42); }
+.cv-detail .dp-trigger:focus-visible,
+.dp.is-open .dp-trigger { border-color: var(--cv-navy); box-shadow: 0 0 0 3px rgba(14, 31, 56, 0.12); outline: none; }
+.dp-trigger[aria-invalid="true"] { border-color: var(--cv-red); }
+
+/* ---------- Popover ---------- */
+.dp-pop {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    z-index: 30;
+    width: min(348px, 100%);
+    min-width: 296px;
+    padding: 16px 16px 14px;
+    border: 1px solid var(--cv-line);
+    border-radius: 16px;
+    background: #FFFFFF;
+    box-shadow: 0 18px 44px rgba(14, 31, 56, 0.14), 0 2px 6px rgba(14, 31, 56, 0.05);
+    animation: dp-in .16s var(--cv-ease, ease) both;
+}
+.dp-pop[hidden] { display: none; }
+@keyframes dp-in { from { opacity: 0; transform: translateY(-4px); } }
+
+.dp-head { display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 8px; margin-bottom: 10px; }
+.dp-title { margin: 0; color: var(--cv-navy); font: 500 18px/1.2 var(--cv-serif) !important; text-align: center; }
+.dp-nav {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--cv-navy);
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+}
+.dp-nav svg { width: 18px; height: 18px; }
+.dp-nav:hover:not(:disabled) { border-color: var(--cv-line); background: var(--cv-tint); }
+.dp-nav:disabled { color: var(--cv-line-strong); cursor: not-allowed; }
+
+/* ---------- Grid ---------- */
+.dp-grid { width: 100%; border-collapse: separate; border-spacing: 0 2px; table-layout: fixed; }
+.dp-grid th { padding: 4px 0 8px; color: var(--cv-mute); font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-align: center; text-transform: uppercase; }
+.dp-grid td { padding: 0; text-align: center; }
+.dp-grid tbody.is-from-next { animation: dp-slide-next .2s var(--cv-ease, ease) both; }
+.dp-grid tbody.is-from-prev { animation: dp-slide-prev .2s var(--cv-ease, ease) both; }
+@keyframes dp-slide-next { from { opacity: 0; transform: translateX(10px); } }
+@keyframes dp-slide-prev { from { opacity: 0; transform: translateX(-10px); } }
+
+.dp-day {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    max-width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cv-navy);
+    font: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background .15s, color .15s, border-color .15s;
+}
+.dp-day:hover:not(.is-disabled, .is-selected) { background: var(--cv-red-soft); color: var(--cv-red); }
+.dp-day:focus-visible { outline: 2px solid var(--cv-navy); outline-offset: 2px; }
+
+/* Today: navy ring + red dot, never confused with the solid selected day. */
+.dp-day.is-today { border-color: var(--cv-navy); font-weight: 700; }
+.dp-day.is-today::after { content: ""; position: absolute; bottom: 5px; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--cv-red); }
+
+.dp-day.is-selected { border-color: var(--cv-navy); background: var(--cv-navy); color: #FFFFFF; font-weight: 700; }
+.dp-day.is-selected::after { background: #FFFFFF; }
+
+.dp-day.is-disabled { color: #B4B9C0; text-decoration: line-through; text-decoration-color: rgba(14, 31, 56, 0.25); cursor: not-allowed; }
+.dp-day.is-disabled.is-today { border-color: var(--cv-line-strong); }
+
+/* ---------- Footer ---------- */
+.dp-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--cv-line); }
+.dp-status { margin: 0; color: var(--cv-ink2); font-size: 12.5px; line-height: 1.4; }
+.dp-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.dp-link {
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cv-navy);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dp-link:hover:not(:disabled) { background: var(--cv-tint); text-decoration: underline; text-underline-offset: 3px; }
+.dp-link:disabled { color: var(--cv-line-strong); cursor: not-allowed; }
+
+/* ---------- Small screens: full field width, larger touch targets ---------- */
+@media (max-width: 480px) {
+    .dp-pop { width: 100%; min-width: 0; padding: 14px 10px 12px; }
+    .dp-day { width: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dp-pop, .dp-grid tbody { animation: none !important; }
+}

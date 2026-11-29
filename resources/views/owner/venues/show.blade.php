@@ -1,43 +1,53 @@
 @extends('layouts.owner')
 
-@section('title', 'Venue Details')
+@section('title', __('Venue Details'))
 @section('hide-layout-heading', '1')
 
 @push('styles')
-    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ filemtime(public_path('css/convene-venues.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-venues.css') }}?v={{ @filemtime(public_path('css/convene-venues.css')) }}">
 @endpush
 
 @section('content')
 <div class="venue-page venue-detail-page">
-        <a class="admin-button admin-button--navy" href="{{ route('owner.venues.index') }}">Back to My Venues</a>
+        <a class="admin-button admin-button--navy" href="{{ route('owner.venues.index') }}">{{ __('Back to My Venues') }}</a>
 
         <header class="venue-detail-heading">
             <h1>{{ $venue->name }}</h1>
             <div class="venue-detail-actions">
-        <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">Edit Venue</a>
+        <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">{{ __('Edit Venue') }}</a>
 <form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
-      onsubmit="return confirm('Archive this venue?')">
+      data-confirm-title="Archive this venue?" data-confirm="It will be hidden from organizers. You can restore it later." data-confirm-button="Archive venue">
     @csrf
     @method('DELETE')
 
-    <button class="admin-button admin-button--danger" type="submit">Archive Venue</button>
+    <button class="admin-button admin-button--danger" type="submit">{{ __('Archive Venue') }}</button>
 </form>
             </div>
         </header>
 
         <section class="venue-card">
-            <h2>Venue photos</h2>
+            <h2>{{ __('Venue photos') }}</h2>
             <x-venue-photo-gallery :venue="$venue" />
         </section>
 
         <dl class="venue-card venue-details">
-            <dt>Address</dt>
-            <dd>{{ $venue->address }}</dd>
+            <dt>{{ __('Address') }}</dt>
+            <dd>{{ collect([$venue->street_address, $venue->address])->filter()->implode(', ') }}</dd>
 
-            <dt>Status</dt>
+            <dt>Map pin</dt>
+            <dd>
+                @if ($venue->hasCoordinates())
+                    {{ number_format($venue->latitude, 5) }}, {{ number_format($venue->longitude, 5) }}
+                    &middot; <a href="https://www.google.com/maps/search/?api=1&amp;query={{ $venue->latitude }},{{ $venue->longitude }}" target="_blank" rel="noopener">Open in Google Maps</a>
+                @else
+                    Not set. Guests see an approximate area. <a href="{{ route('owner.venues.edit', $venue) }}">Add the map pin</a>
+                @endif
+            </dd>
+
+            <dt>{{ __('Status') }}</dt>
             <dd>{{ ucfirst($venue->status) }}</dd>
 
-            <dt>Description</dt>
+            <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
         </dl>
 

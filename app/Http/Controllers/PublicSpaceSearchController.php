@@ -166,7 +166,7 @@ class PublicSpaceSearchController extends Controller
                 ['summary' => $voiceSummary],
             );
 
-        return view('public.spaces.search', compact(
+        return view('public.spaces.search-navy', compact(
             'search',
             'address',
             'capacity',

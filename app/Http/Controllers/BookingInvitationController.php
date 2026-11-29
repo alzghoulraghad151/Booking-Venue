@@ -13,14 +13,13 @@ use RuntimeException;
 use App\Models\Space;
 use Carbon\CarbonImmutable;
 
-
 class BookingInvitationController extends Controller
 {
+
     public function analyze(Request $request, MeetingInvitationExtractor $extractor): Response
     {
         $data = $request->validate([
-            'invitation' => ['required', 'string', 'max:6000'],
-        ]);
+            'invitation' => ['required', 'string', 'max:6000'],]);
 
         try {
             $draft = $extractor->extract($data['invitation']);

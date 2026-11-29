@@ -17,11 +17,11 @@
                     <dd>{{ $layout->space->name }}</dd>
                 </div>
                 <div>
-                    <dt>Capacity</dt>
+                    <dt>{{ __('Capacity') }}</dt>
                     <dd>{{ number_format($layout->capacity) }} {{ Str::plural('guest', $layout->capacity) }}</dd>
                 </div>
                 <div>
-                    <dt>Event Types</dt>
+                    <dt>{{ __('Event Types') }}</dt>
                     <dd>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</dd>
                 </div>
             </dl>

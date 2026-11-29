@@ -8,6 +8,7 @@ use App\Models\Space;
 use App\Models\SpaceLayout;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class OwnerSpaceLayoutController extends Controller
@@ -108,10 +109,15 @@ class OwnerSpaceLayoutController extends Controller
     {
         $data = $request->validate([
             'space_id' => 'required|integer|min:1',
-            'name' => 'required|string|max:100',
+            'type' => ['required', Rule::in(array_keys(SpaceLayout::TYPES))],
+            'custom_name' => ['nullable', 'required_if:type,' . SpaceLayout::CUSTOM_TYPE, 'string', 'max:60'],
             'capacity' => 'required|integer|min:1',
             'event_type_ids' => 'required|array|min:1',
             'event_type_ids.*' => 'required|integer|distinct|exists:event_types,id',
+        ], [
+            'type.required' => 'Choose a layout type.',
+            'type.in' => 'Choose a layout type from the list.',
+            'custom_name.required_if' => 'Write a name for the "Other" layout.',
         ]);
 
         $space = $this->ownerSpaces()->find($data['space_id']);
@@ -119,6 +125,31 @@ class OwnerSpaceLayoutController extends Controller
         if (!$space) {
             throw ValidationException::withMessages([
                 'space_id' => 'Choose a space that belongs to your venues.',
+            ]);
+        }
+
+        // Stored name stays "<space name> <type>" (names are unique site-wide); guests see the type label.
+        $label = $data['type'] === SpaceLayout::CUSTOM_TYPE
+            ? trim(preg_replace('/\s+/', ' ', $data['custom_name']))
+            : SpaceLayout::TYPES[$data['type']];
+        $data['name'] = $space->name . ' ' . $label;
+
+        if (mb_strlen($data['name']) > 100) {
+            throw ValidationException::withMessages([
+                'custom_name' => 'The space name and layout name together are too long. Use a shorter layout name.',
+            ]);
+        }
+
+        $taken = SpaceLayout::query()
+            ->where('name', $data['name'])
+            ->when($layout->exists, fn ($query) => $query->whereKeyNot($layout->id))
+            ->first();
+
+        if ($taken) {
+            throw ValidationException::withMessages([
+                'type' => (string) $taken->space_id === (string) $space->id
+                    ? 'This space already has a ' . $label . ' layout. Edit that layout instead.'
+                    : 'Another layout already uses the name "' . $data['name'] . '". Choose "Other" and give it a different name.',
             ]);
         }
 
@@ -142,6 +173,7 @@ class OwnerSpaceLayoutController extends Controller
 
             $layout->space_id = $data['space_id'];
             $layout->name = $data['name'];
+            $layout->type = $data['type'];
             $layout->capacity = $data['capacity'];
             $layout->save();
             $layout->eventTypes()->sync($data['event_type_ids']);

@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Space extends Model
 {
+    /** Maximum photos per space (owner form + public gallery of 1 large + 4 small). */
+    public const IMAGE_LIMIT = 5;
+
     protected $fillable = [
         'name',
         'description',

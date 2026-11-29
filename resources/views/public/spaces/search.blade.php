@@ -18,75 +18,75 @@
     {{-- Navy band with the search bar and filters --}}
     <section class="nvp-band" aria-labelledby="places-title">
         <div class="nvp-wrap">
-            <p class="nvp-eyebrow">Explore spaces</p>
-            <h1 id="places-title">Find the right space for your event</h1>
+            <p class="nvp-eyebrow">{{ __('Explore spaces') }}</p>
+            <h1 id="places-title">{{ __('Find the right space for your event') }}</h1>
             <p class="nvp-lead">Bookable rooms across our partner venues in Jordan. Filter by city, event type, guests and hourly rate.</p>
 
             <form class="nvp-filters" action="{{ route('spaces.search') }}" method="GET">
                 <div class="nvp-filters__main">
                     <label class="nvp-field nvp-field--wide">
-                        <span>Search</span>
+                        <span>{{ __('Search') }}</span>
                         <input id="search" name="search" type="search" value="{{ $search }}" placeholder="Name, venue, event type or details" autocomplete="off">
                     </label>
                     <label class="nvp-field">
-                        <span>City</span>
+                        <span>{{ __('City') }}</span>
                         <select id="address" name="address">
-                            <option value="">All of Jordan</option>
+                            <option value="">{{ __('All of Jordan') }}</option>
                             @foreach ($venues->pluck('address')->filter()->unique()->sort() as $venueAddress)
                                 <option value="{{ $venueAddress }}" @selected($address === $venueAddress)>{{ $venueAddress }}</option>
                             @endforeach
                         </select>
                     </label>
                     <label class="nvp-field">
-                        <span>Event type</span>
+                        <span>{{ __('Event type') }}</span>
                         <select id="filter-event-type" name="event_type_id">
-                            <option value="">Any type</option>
+                            <option value="">{{ __('Any type') }}</option>
                             @foreach ($eventTypes as $eventType)
                                 <option value="{{ $eventType->id }}" @selected((string) $eventTypeId === (string) $eventType->id)>{{ $eventType->name }}</option>
                             @endforeach
                         </select>
                     </label>
                     <label class="nvp-field nvp-field--narrow">
-                        <span>Guests</span>
+                        <span>{{ __('Guests') }}</span>
                         <input id="capacity" name="capacity" type="number" min="1" value="{{ $capacity }}" placeholder="Any size">
                     </label>
-                    <button class="nvp-go" type="submit" aria-label="Apply filters">
+                    <button class="nvp-go" type="submit" aria-label="{{ __('Apply filters') }}">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                        <span>Search</span>
+                        <span>{{ __('Search') }}</span>
                     </button>
                 </div>
 
                 <div class="nvp-filters__more">
                     <label class="nvp-chipfield">
-                        <span>Venue</span>
+                        <span>{{ __('Venue') }}</span>
                         <select id="filter-venue" name="venue_id">
-                            <option value="">All venues</option>
+                            <option value="">{{ __('All venues') }}</option>
                             @foreach ($venues as $venue)
                                 <option value="{{ $venue->id }}" @selected((string) $venueId === (string) $venue->id)>{{ $venue->name }}</option>
                             @endforeach
                         </select>
                     </label>
                     <label class="nvp-chipfield">
-                        <span>From (JOD/hr)</span>
+                        <span>{{ __('From (JOD/hr)') }}</span>
                         <input id="filter-min-rate" name="min_rate" type="number" min="0" step="0.01" value="{{ $minRate }}" placeholder="Min">
                     </label>
                     <label class="nvp-chipfield">
-                        <span>To (JOD/hr)</span>
+                        <span>{{ __('To (JOD/hr)') }}</span>
                         <input name="max_rate" type="number" min="0" step="0.01" value="{{ $maxRate }}" placeholder="Max" aria-label="Maximum hourly rate">
                     </label>
                     <label class="nvp-chipfield">
-                        <span>Sort</span>
+                        <span>{{ __('Sort') }}</span>
                         <select id="filter-sort" name="sort">
                             <option value="newest" @selected($sort === 'newest')>Recently added</option>
-                            <option value="price_low" @selected($sort === 'price_low')>Price: low to high</option>
-                            <option value="price_high" @selected($sort === 'price_high')>Price: high to low</option>
-                            <option value="capacity" @selected($sort === 'capacity')>Guest capacity</option>
+                            <option value="price_low" @selected($sort === 'price_low')>{{ __('Price: low to high') }}</option>
+                            <option value="price_high" @selected($sort === 'price_high')>{{ __('Price: high to low') }}</option>
+                            <option value="capacity" @selected($sort === 'capacity')>{{ __('Guest capacity') }}</option>
                             <option value="rating" @selected($sort === 'rating')>Top rated</option>
-                            <option value="name" @selected($sort === 'name')>Name</option>
+                            <option value="name" @selected($sort === 'name')>{{ __('Name') }}</option>
                         </select>
                     </label>
                     @if ($searched)
-                        <a class="nvp-reset" href="{{ route('spaces.search') }}">Clear filters</a>
+                        <a class="nvp-reset" href="{{ route('spaces.search') }}">{{ __('Clear filters') }}</a>
                     @endif
                 </div>
             </form>
@@ -105,7 +105,7 @@
                     <p>{{ $voiceSummary }}</p>
                     @if ($voiceSummaryAudioUrl)
                         <audio id="voice-summary-audio" src="{{ $voiceSummaryAudioUrl }}" preload="none"></audio>
-                        <button type="button" class="nvp-pill" id="voice-summary-play">Play summary</button>
+                        <button type="button" class="nvp-pill" id="voice-summary-play">{{ __('Play summary') }}</button>
                         <p id="voice-summary-status" role="status"></p>
                     @endif
                 </div>
@@ -171,9 +171,9 @@
                 </article>
             @empty
                 <div class="nvp-empty">
-                    <h3>No places match these filters</h3>
+                    <h3>{{ __('No places match these filters') }}</h3>
                     <p>Try another city, number of guests, event type or price range.</p>
-                    <a class="nvp-pill nvp-pill--dark" href="{{ route('spaces.search') }}">See all places</a>
+                    <a class="nvp-pill nvp-pill--dark" href="{{ route('spaces.search') }}">{{ __('See all places') }}</a>
                 </div>
             @endforelse
         </section>
