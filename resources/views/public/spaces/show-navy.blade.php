@@ -572,11 +572,15 @@
 
                         <p class="sd-book__status" data-booking-status role="status"></p>
 
-                        <button class="sd-book__submit" type="submit" data-booking-submit disabled>
-                            {{ __('Continue to booking') }}
-                            @include('public.spaces.partials.icon', ['name' => 'arrow-right'])
-                        </button>
-                        <p class="sd-book__fine">{{ __('You pick the date and time next. Nothing is charged yet.') }}</p>
+                        @if (auth()->guest() || (auth()->user()->role === 'organizer' && auth()->user()->status === 'active'))
+                            <button class="sd-book__submit" type="submit" data-booking-submit disabled>
+                                {{ __('Continue to booking') }}
+                                @include('public.spaces.partials.icon', ['name' => 'arrow-right'])
+                            </button>
+                            <p class="sd-book__fine">{{ __('You pick the date and time next. Nothing is charged yet.') }}</p>
+                        @else
+                            <p class="sd-book__fine">{{ __('Bookings are available to organizers.') }}</p>
+                        @endif
                     </div>
                 </form>
             </aside>
