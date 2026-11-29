@@ -1,6 +1,12 @@
-<form method="POST" action="{{ route('locale.update', ['locale' => app()->isLocale('ar') ? 'en' : 'ar']) }}">
+@php
+    $targetLocale = app()->isLocale('ar') ? 'en' : 'ar';
+    $languageName = $targetLocale === 'en' ? 'English' : 'العربية';
+    $compactLocaleSwitch = $compactLocaleSwitch ?? false;
+@endphp
+<form method="POST" action="{{ route('locale.update', ['locale' => $targetLocale]) }}">
     @csrf
-    <button class="{{ $localeSwitchClass ?? 'site-link' }}" type="submit" lang="{{ app()->isLocale('ar') ? 'en' : 'ar' }}">
-        {{ app()->isLocale('ar') ? 'English' : 'العربية' }}
+    <button class="{{ $localeSwitchClass ?? 'site-link' }}" type="submit" lang="{{ $targetLocale }}"
+            @if ($compactLocaleSwitch) aria-label="{{ $languageName }}" @endif>
+        {{ $compactLocaleSwitch ? ($targetLocale === 'en' ? 'EN' : 'عر') : $languageName }}
     </button>
 </form>

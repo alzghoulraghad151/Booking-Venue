@@ -6,7 +6,9 @@
 @section('content')
     <div class="admin-record owner-record cv-detail-page">
         <header class="admin-record-header">
-            <h1>{{ $layout->name }}</h1>
+            <x-admin.title-row>
+                <h1>{{ $layout->name }}</h1>
+            </x-admin.title-row>
             <a class="admin-button admin-button--outline" href="{{ route('owner.space-layouts.index') }}">{{ __('Back to Space Layouts') }}</a>
         </header>
 

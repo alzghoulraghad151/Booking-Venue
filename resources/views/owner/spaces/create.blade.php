@@ -5,7 +5,9 @@
 
 @section('content')
 <div>
-        <h1>{{ __('Add a space') }}</h1>
+        <x-admin.title-row>
+            <h1>{{ __('Add a space') }}</h1>
+        </x-admin.title-row>
         @if ($venues->isEmpty())
             <p>{{ __('You need an existing venue before adding a space.') }}</p>
         @else

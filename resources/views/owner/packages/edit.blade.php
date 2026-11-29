@@ -4,7 +4,9 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <h1>{{ __('Edit Package') }}</h1>
+    <x-admin.title-row>
+        <h1>{{ __('Edit Package') }}</h1>
+    </x-admin.title-row>
 
     <form class="admin-edit-form owner-editor package-editor package-editor--edit" method="POST" action="{{ route('owner.packages.update', ['id' => $package->id]) }}">
         @csrf

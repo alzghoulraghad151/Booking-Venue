@@ -4,7 +4,9 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-<h1>{{ __('Add Space Layout') }}</h1>
+<x-admin.title-row>
+    <h1>{{ __('Add Space Layout') }}</h1>
+</x-admin.title-row>
 
 <form class="admin-edit-form owner-editor" action="{{ route('owner.space-layouts.store') }}" method="POST">
     @csrf
