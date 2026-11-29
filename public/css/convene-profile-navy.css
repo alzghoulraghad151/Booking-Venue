@@ -27,7 +27,7 @@
 /* ---------- Left: navy overview ---------- */
 .npf-left {
     display: flex; flex-direction: column;
-    padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px);
+    padding: 20px clamp(20px, 3vw, 40px);
     background:
         radial-gradient(60% 50% at 0% 100%, rgba(138, 31, 44, 0.22), transparent 70%),
         var(--navy);
@@ -65,7 +65,7 @@ html[dir="rtl"] .npf-links a svg:last-child { transform: scaleX(-1); }
 .npf-left :focus-visible { outline: 2px solid var(--ivory); outline-offset: 2px; }
 
 /* ---------- Right: ivory ledger ---------- */
-.npf-right { padding: clamp(32px, 5vw, 64px) clamp(20px, 5vw, 72px); }
+.npf-right { padding: 20px clamp(20px, 3vw, 40px); }
 .convene-site .npf-label {
     margin: 0 0 6px; padding-top: 6px; color: var(--red) !important;
     font: 600 12px/1.4 'IBM Plex Sans Arabic', sans-serif !important; letter-spacing: .16em; text-transform: uppercase;
@@ -151,7 +151,7 @@ html[dir="rtl"] .npf-links a svg:last-child { transform: scaleX(-1); }
 /* ---------- Stacked under 900px ---------- */
 @media (max-width: 899px) {
     .npf { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .npf-left, .npf-right { padding: 28px 18px; }
+    .npf-left, .npf-right { padding: 20px 18px; }
     .npf-row { grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; min-height: 0; padding: 12px 0; }
     .npf-row__label { grid-column: 1; grid-row: 1; }
     .npf-row__value, .npf-row__field { grid-column: 1; grid-row: 2; }
