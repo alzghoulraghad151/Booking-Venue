@@ -36,8 +36,12 @@ class CloudinaryImages
         return $url;
     }
 
-    public function destroy(string $publicId): void
+    public function destroy(?string $publicId): void
     {
+        if (blank($publicId)) {
+            return;
+        }
+
         $result = $this->client()->asForm()
             ->post('destroy', ['public_id' => $publicId])
             ->throw()
