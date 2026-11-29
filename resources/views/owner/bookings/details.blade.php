@@ -1,6 +1,6 @@
 @extends('layouts.owner')
 
-@section('title', 'Booking #'.$booking->id)
+@section('title', 'Booking details')
 @section('subtitle', 'Confirm or reject this booking for your venue.')
 
 @push('styles')
@@ -55,7 +55,7 @@
                 {{-- Overview --}}
                 <section class="panel">
                     <div class="panel-heading">
-                        <p class="eyebrow">BOOKING #{{ $booking->id }}</p>
+                        <p class="eyebrow">BOOKING DETAILS</p>
                         <h2>{{ $booking->venue?->name ?? 'Venue unavailable' }}</h2>
                         <p>Owner: {{ $owner->name }} · Created {{ $booking->created_at?->copy()->timezone($tz)->format('d M Y, H:i') ?? '—' }}</p>
                     </div>
@@ -110,14 +110,12 @@
                     </div>
 
                     <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="Reserved spaces">
-                        <table class="data-table">
+                        <table class="data-table cv-owner-detail-table">
                             <thead>
                                 <tr>
-                                    <th>Space</th>
-                                    <th>{{ __('Layout') }}</th>
-                                    <th>{{ __('Event type') }}</th>
-                                    <th>Package / pricing</th>
-                                    <th>{{ __('Date and time') }}</th>
+                                    <th scope="col">Space / Layout</th>
+                                    <th scope="col">Event / Package</th>
+                                    <th>Date and time</th>
                                     <th>Total</th>
                                 </tr>
                             </thead>
@@ -129,21 +127,18 @@
                                         $detailEnd = $detail->end_at?->copy()->timezone($tz);
                                     @endphp
                                     <tr>
-                                        <td data-label="Space">
+                                        <td data-label="Space / Layout">
                                             <span class="cell-primary">{{ $detail->space?->name ?? '—' }}</span>
                                             <span class="cell-secondary">{{ $detail->space?->venue?->name ?? $booking->venue?->name ?? '—' }}</span>
-                                        </td>
-
-                                        <td data-label="{{ __('Layout') }}">
+                                            <span class="cell-secondary cv-owner-detail-layout">Layout</span>
                                             <span class="cell-primary">{{ $detail->spaceLayout?->name ?? '—' }}</span>
                                             @if ($detail->spaceLayout)
                                                 <span class="cell-secondary">Capacity {{ number_format((int) $detail->spaceLayout->capacity) }}</span>
                                             @endif
                                         </td>
 
-                                        <td data-label="{{ __('Event type') }}">{{ $detail->eventType?->name ?? '—' }}</td>
-
-                                        <td data-label="Package / pricing">
+                                        <td data-label="Event / Package">
+                                            <span class="cell-primary">{{ $detail->eventType?->name ?? '—' }}</span>
                                             <span class="cell-primary">{{ $detail->package?->name ?? ucfirst($detail->pricing_type) }}</span>
                                             <span class="cell-secondary">{{ number_format((float) $detail->unit_price, 2) }} JOD per {{ $detail->pricing_type === 'hourly' ? 'hour' : 'package' }}</span>
                                         </td>
@@ -157,7 +152,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="6">
+                                        <td colspan="4">
                                             <div class="empty-inline">No booking details are recorded.</div>
                                         </td>
                                     </tr>
@@ -165,6 +160,7 @@
                             </tbody>
                         </table>
                     </div>
+                    <x-owner.table-pagination :count="$sortedDetails->count()" />
                 </section>
 
                 {{-- Payments --}}
@@ -177,8 +173,8 @@
                         <span class="result-count">Paid {{ number_format($totals['paid'], 2) }} JOD</span>
                     </div>
 
-                    <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="{{ __('Payments') }}">
-                        <table class="data-table">
+                    <div class="table-scroll dashboard-table-wrap bk-stack" tabindex="0" role="region" aria-label="Payments">
+                        <table class="data-table cv-owner-detail-table">
                             <thead>
                                 <tr>
                                     <th>{{ __('Amount') }}</th>
@@ -197,7 +193,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="4">
+                                        <td colspan="3">
                                             <div class="empty-inline">
                                                 @if ($booking->status === 'pending')
                                                     No payment yet. The organizer can pay after you confirm the booking.
@@ -213,6 +209,7 @@
                             </tbody>
                         </table>
                     </div>
+                    <x-owner.table-pagination :count="$booking->payments->count()" />
                 </section>
             </div>
 

@@ -25,7 +25,7 @@
     <title>@yield('title', 'Admin') | Convene</title>
     <link rel="stylesheet" href="{{ asset('css/convene-admin.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-admin-lists.css') }}">
-    @if (request()->routeIs('owner.*'))
+    @if (request()->routeIs('owner.*') && ! request()->routeIs('owner.dashboard'))
         <link rel="stylesheet" href="{{ asset('css/convene-owner.css') }}">
     @endif
     @stack('styles')
@@ -38,7 +38,7 @@
         <script src="{{ asset('js/convene-admin-actions.js') }}" defer></script>
     @endif
     <link rel="stylesheet" href="{{ asset('css/convene-toasts.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/convene-management-dar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/convene-management-dar.css') }}?v={{ filemtime(public_path('css/convene-management-dar.css')) }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;500;700;800&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Unbounded:wght@200;300;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Amiri:wght@400;700&display=swap">

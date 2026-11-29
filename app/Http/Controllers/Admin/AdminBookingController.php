@@ -61,7 +61,7 @@ class AdminBookingController extends Controller
             default => $query->orderByDesc('created_at')->orderByDesc('id'),
         };
 
-        $bookings = $query->paginate(10)
+        $bookings = $query->paginate(6)
             ->withQueryString();
 
         // withTrashed(): venues deleted later can still be used to filter their old bookings.

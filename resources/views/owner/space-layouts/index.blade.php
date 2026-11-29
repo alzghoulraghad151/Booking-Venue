@@ -6,6 +6,7 @@
 @section('content')
     <x-admin.list-heading title="{{ __('Space Layouts') }}" description="Manage seating arrangements, capacities, and event types."
         :action-url="route('owner.space-layouts.create')" action-label="Add space layout" />
+    <div class="cv-data-list">
 
     <x-owner.filter-panel form-id="owner-space-layouts-filters" :action="route('owner.space-layouts.index')">
         <div>
@@ -13,10 +14,9 @@
             <input id="search" name="search" type="search" maxlength="100"
                    value="{{ $search }}">
         </div>
-
-        <div>
-            <label for="space_id">Space</label>
-            <select id="space_id" name="space_id">
+        <div class="cv-field">
+            <label for="owner-space-layouts-index-space_id">Space</label>
+            <select id="owner-space-layouts-index-space_id" name="space_id">
                 <option value="">All spaces</option>
 
                 @foreach ($spaces as $space)
@@ -27,7 +27,7 @@
                 @endforeach
             </select>
         </div>
-    </x-owner.filter-panel>
+    </x-admin.table-filters>
 
     @error('layout')
         <p role="alert">{{ $message }}</p>
@@ -35,7 +35,8 @@
 
     <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Space Layouts table">
-        <table class="dashboard-table">
+        <table class="dashboard-table cv-table-balanced cv-table-aligned" data-table-kind="owner-space-layouts-index">
+            <colgroup><col style="width: 25%"><col style="width: 24%"><col style="width: 10%"><col style="width: 21%"><col style="width: 20%"></colgroup>
         <thead>
             <tr>
                 <th scope="col">{{ __('Layout Name') }}</th>
@@ -49,7 +50,7 @@
         <tbody>
             @forelse ($layouts as $layout)
                 <tr>
-                    <td>{{ $layout->name }}</td>
+                    <td><x-admin.table-identity :name="$layout->name" /></td>
                     <td>{{ $layout->space->name }}</td>
                     <td>{{ $layout->capacity }}</td>
                     <td>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</td>
@@ -76,5 +77,8 @@
         </tbody>
     </table>
         </div>
+        {{ $layouts->onEachSide(1)->links('components.admin.pagination') }}
+    </div>
+
     </div>
 @endsection

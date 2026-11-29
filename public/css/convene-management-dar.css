@@ -96,7 +96,6 @@
 .convene-admin-ui.convene-dar-management .admin-sidebar.admin-sidebar--management :is(a, button, span).admin-nav-item:is(:hover, [aria-current="page"]) {
     border-inline-start-color: var(--rail-current);
     background: var(--rail-active);
-    color: var(--rail-current);
     box-shadow: none;
 }
 

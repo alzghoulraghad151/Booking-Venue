@@ -380,6 +380,16 @@ body:is(.convene-site, .convene-admin) :is(h1, h2, h3) :is(a, span, strong, smal
     --rail-border: rgba(247, 245, 240, 0.1);
 }
 .convene-dar-management .admin-sidebar { position: relative; }
+.convene-dar-management .admin-sidebar::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: 4px;
+    background: var(--nv-sh) center / 160px repeat;
+    opacity: .85;
+    pointer-events: none;
+}
 .convene-dar-management .admin-sidebar a[aria-current="page"] { border-radius: 12px; }
 #admin-content { background: var(--nv-cream); }
 #admin-content > h1 { font-weight: 500; }

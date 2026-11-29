@@ -68,7 +68,8 @@
 
         <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="My Spaces table">
-        <table class="dashboard-table">
+        <table class="dashboard-table cv-table-balanced cv-table-aligned" data-table-kind="owner-spaces-index">
+            <colgroup><col style="width: 32%"><col style="width: 22%"><col style="width: 9%"><col style="width: 11%"><col style="width: 11%"><col style="width: 15%"></colgroup>
             <thead>
                 <tr>
                     <th>{{ __('Image') }}</th>
@@ -85,17 +86,19 @@
                     @php($image = $space->images->firstWhere('is_primary', true) ?? $space->images->first())
                     <tr id="space-{{ $space->id }}">
                         <td>
-                            @if ($image)
-                                <img src="{{ $image->image_url }}" alt="{{ $space->name }}" width="100">
-                            @else
-                                No image
-                            @endif
+                            <span class="cv-identity">
+                                @if ($image)
+                                    <img class="cv-owner-space-photo" src="{{ $image->image_url }}" alt="" width="36" height="36" loading="lazy">
+                                @else
+                                    <span class="cv-identity-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($space->name, 0, 1)) }}</span>
+                                @endif
+                                <span class="cv-identity-copy"><span class="cv-identity-name">{{ $space->name }}</span></span>
+                            </span>
                         </td>
-                        <td>{{ $space->name }}</td>
                         <td>{{ $space->venue->name }}</td>
                         <td>{{ $space->capacity }}</td>
                         <td>{{ number_format((float) $space->hourly_rate, 2) }}</td>
-                        <td>{{ ucfirst($space->status) }}</td>
+                        <td><x-admin.table-status :status="$space->status" /></td>
                         <td class="admin-table-actions">
                         <div class="admin-table-action-group">
                             <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.spaces.edit', $space) }}" aria-label="{{ __('Edit') }}" title="{{ __('Edit') }}"><x-admin.table-action-icon name="edit" /></a>
@@ -114,6 +117,8 @@
         </table>
         </div>
         {{ $spaces->links('components.admin.pagination') }}
+    </div>
+
     </div>
 
     </div>

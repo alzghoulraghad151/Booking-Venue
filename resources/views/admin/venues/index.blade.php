@@ -22,12 +22,15 @@
 
 @section('content')
 <x-admin.list-heading title="Manage Venues" description="Find venues and review pending listings before approving or rejecting them." />
+    <div class="cv-data-list">
+
     <div>
 
 
-        <form method="GET" action="{{ route('admin.venues.index') }}">
-    <label for="search">Venue or owner name</label>
-    <input id="search" name="search" type="search"
+        <x-admin.table-filters :action="route('admin.venues.index')">
+        <div class="cv-field cv-field--search">
+            <label for="admin-venues-index-search">Search</label>
+            <input type="search" placeholder="Venue or owner name" id="admin-venues-index-search" name="search"
            value="{{ $search }}" maxlength="100">
     @error('search')
         <p>{{ $message }}</p>
@@ -54,7 +57,8 @@
 
     <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Venues table">
-        <table>
+        <table class="cv-table-aligned" data-table-kind="admin-venues-index">
+            <colgroup><col style="width: 27%"><col style="width: 20%"><col style="width: 18%"><col style="width: 15%"><col style="width: 10%"><col style="width: 10%"></colgroup>
             <thead>
                 <tr>
                     <th scope="col">{{ __('Venue') }}</th>
@@ -68,7 +72,7 @@
             <tbody>
                 @forelse ($venues as $venue)
                     <tr>
-                        <td>{{ $venue->name }}</td>
+                        <td><x-admin.table-identity :name="$venue->name" /></td>
                         <td>{{ $venue->owner?->name ?? 'Unknown owner' }}</td>
                         <td>{{ $venue->address }}</td>
                         <td>{{ $venue->created_at?->format('d M Y') ?? '—' }}</td>
@@ -93,5 +97,7 @@
         </div>
         {{ $venues->links('components.admin.pagination') }}
     </div>
+    </div>
+
     </div>
 @endsection

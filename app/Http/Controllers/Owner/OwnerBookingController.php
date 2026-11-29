@@ -126,7 +126,7 @@ class OwnerBookingController extends Controller
                 ->orderByDesc('id'),
         };
 
-        $bookings = $query->paginate(10)->withQueryString();
+        $bookings = $query->paginate(6)->withQueryString();
 
 
         $spaces = Space::query()

@@ -1,0 +1,145 @@
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table {
+    color: var(--dt-ink);
+    background: var(--dt-surface);
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table thead th {
+    background: var(--dt-header);
+    color: var(--dt-muted);
+    padding: 12px;
+    vertical-align: middle;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table tbody :is(td, th) {
+    height: auto;
+    padding: 10px 12px;
+    vertical-align: middle;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table:is([data-table-kind="owner-spaces-index"], [data-table-kind="owner-space-layouts-index"], [data-table-kind="owner-packages-index"]) tr > :first-child {
+    padding-inline: 24px 12px;
+    text-align: start;
+}
+.convene-admin.cv-owner-area #admin-content .dashboard-table-wrap table:is([data-table-kind="owner-spaces-index"], [data-table-kind="owner-space-layouts-index"], [data-table-kind="owner-packages-index"]) .cv-identity {
+    justify-content: flex-start;
+    text-align: start;
+    margin-inline: 0;
+}
+.convene-admin.cv-owner-area #admin-content .cv-owner-space-photo {
+    display: block;
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap .cv-owner-space-photo { width: 36px; height: 36px; }
+.convene-admin.cv-owner-area #admin-content .dashboard-table-wrap .admin-table-action-group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: 4px;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-dashboard-table table {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    table-layout: fixed;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-dashboard-table table :is(th, td) {
+    width: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-dashboard-table table tr > :first-child {
+    width: 28%;
+    text-align: start;
+    padding-inline-start: 24px;
+}
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table .convene-booking-sort {
+    width: 100%;
+    min-height: 32px;
+    justify-content: center;
+    padding: 0;
+    font-size: 10px;
+    letter-spacing: .03em;
+}
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table th:first-child .convene-booking-sort { justify-content: flex-start; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table tbody td:first-child a { color: var(--dt-ink); font-weight: 600; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table .convene-dashboard-badge[data-status] {
+    display: inline-flex;
+    padding: 5px 10px;
+    background: #E9E8E6;
+    color: #556070;
+    border: 0;
+    border-radius: 999px;
+    font: 500 12px/1.4 var(--nv-body);
+}
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table .convene-dashboard-badge:is([data-status="confirmed"], [data-status="completed"]) { background: #E1EEE8; color: #184C45; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table .convene-dashboard-badge[data-status="pending"] { background: #F4E9D3; color: #80500B; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-dashboard-table .convene-dashboard-badge:is([data-status="rejected"], [data-status="cancelled"]) { background: #F5E3E4; color: #9B2635; }
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table.cv-owner-detail-table {
+    table-layout: fixed;
+    min-width: 0;
+    width: 100%;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-detail-table :is(th, td) {
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-detail-table tr > :first-child { text-align: start; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-table .cell-primary { font-weight: 600; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-table .cell-secondary { margin-top: 3px; font-size: 12px; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-layout { color: var(--dt-muted); font-size: 10px; }
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-table .cell-primary,
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-table .cell-secondary { display: block; white-space: normal; }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] { border-radius: 0 0 18px 18px; }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] button { cursor: pointer; }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] button:disabled { cursor: default; opacity: .45; }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] button[aria-current="page"] { background: var(--dt-ink); color: var(--dt-surface); }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] [hidden],
+.convene-admin.cv-owner-area #admin-content .cv-owner-detail-table tr[hidden] { display: none !important; }
+@media (max-width: 767px) {
+    .convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table.cv-bookings-table tbody td,
+    .convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table.cv-bookings-table tbody td.admin-table-actions { padding: 6px 0 6px 105px; }
+    .convene-admin.convene-admin-ui.cv-owner-area #admin-content .dashboard-table-wrap table.cv-bookings-table tbody td[colspan] { padding: 20px 0; }
+    .convene-admin.convene-admin-ui.cv-owner-area #admin-content .cv-owner-dashboard-table table { min-width: 0; }
+}
+
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] .admin-pagination-links button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    border: 1px solid var(--dt-line);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--dt-ink);
+    font: 500 14px/1 var(--nv-body);
+    box-sizing: border-box;
+}
+.convene-admin.cv-owner-area #admin-content [data-owner-table-pagination] .admin-pagination-links button[aria-current="page"] { background: var(--dt-ink); color: var(--dt-surface); }
+
+@container (max-width: 640px) {
+    .convene-admin.convene-admin-ui.cv-owner-area #admin-content .owner-booking-page .bk-stack table.cv-owner-detail-table tbody td[data-label] {
+        display: block;
+        position: relative;
+        padding: 8px 0 8px 116px;
+        text-align: start;
+    }
+    .convene-admin.cv-owner-area #admin-content .owner-booking-page .cv-owner-detail-table td[data-label]::before {
+        position: absolute;
+        inset-inline-start: 0;
+        top: 10px;
+        width: 102px;
+        font-size: 10px;
+        line-height: 1.4;
+    }
+    .convene-admin.cv-owner-area #admin-content .owner-booking-page .cv-owner-detail-table .cell-primary,
+    .convene-admin.cv-owner-area #admin-content .owner-booking-page .cv-owner-detail-table .cell-secondary { text-align: start; }
+}
