@@ -8,10 +8,10 @@
 .nex :focus-visible { outline: 2px solid #8A1F2C; outline-offset: 2px; }
 
 /* ---------- Search header ---------- */
-.nex-band { padding: 44px 0 30px; color: var(--nv-navy, #0E1F38); }
+.nex-band { padding: 15px 0 30px; color: var(--nv-navy, #0E1F38); }
 .convene-site .nex-band h1 {
     margin: 0 0 22px; color: inherit;
-    font: 500 clamp(30px, 3.6vw, 48px)/1.12 'Playfair Display', 'Amiri', Georgia, serif !important;
+    font: 500 clamp(26px, 3.2vw, 44px)/1.12 'Playfair Display', 'Amiri', Georgia, serif !important;
 }
 .nex-sbar {
     display: flex; align-items: stretch; padding: 8px;
@@ -28,11 +28,11 @@
 .nex-field--kw { flex-grow: 1.4; }
 .nex-field--guests { flex-grow: .75; border-inline-end: 0; }
 .nex-field > span { display: grid; min-width: 0; flex: 1; }
-.nex-field b { color: var(--nv-navy, #0E1F38); font-size: 13.5px; font-weight: 600; }
+.nex-field b { color: var(--nv-navy, #0E1F38); font-size: 14px; font-weight: 600; }
 .convene-site #site-content .nex-sbar :is(input, select) {
     width: 100%; min-height: 0; padding: 0; border: 0 !important; border-radius: 0 !important;
     background: transparent !important; box-shadow: none !important; outline: 0;
-    color: var(--nv-navy, #0E1F38); font: 400 13.5px/1.6 'IBM Plex Sans Arabic', sans-serif;
+    color: var(--nv-navy, #0E1F38); font: 400 14px/1.6 'IBM Plex Sans Arabic', sans-serif;
 }
 .convene-site #site-content .nex-sbar input::placeholder { color: #556070; opacity: 1; }
 .nex-go {
@@ -70,12 +70,12 @@
 html[dir="rtl"] .convene-site #site-content .nex-sort select { padding: 0 38px 0 16px; }
 
 /* ---------- Results ---------- */
-.nex-body { padding: 24px 0 64px; }
+.nex-body { padding: 24px 0 48px; }
 .nex-note, .nex-voice { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: rgba(14, 31, 56, 0.05); }
 .nex-voice p { margin: 0 0 8px; }
-.nex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.nex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .nex-tile {
-    position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: 22px;
+    position: relative; overflow: hidden; aspect-ratio: 4 / 3; min-width: 0; border-radius: 22px;
     background: #213047; isolation: isolate;
 }
 .nex-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(.22, .8, .2, 1); }
@@ -83,14 +83,14 @@ html[dir="rtl"] .convene-site #site-content .nex-sort select { padding: 0 38px 0
 .nex-tile::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(14, 31, 56, 0.12) 0%, transparent 35%, rgba(14, 31, 56, 0.25) 55%, rgba(14, 31, 56, 0.9) 100%); pointer-events: none; }
 .nex-tile__link {
     position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px;
-    padding: 22px 24px; color: #FFFFFF; text-decoration: none;
+    padding: 18px; color: #FFFFFF; text-decoration: none;
 }
 .nex-tile__link:focus-visible { outline: 3px solid #FFFFFF; outline-offset: -6px; border-radius: 22px; }
-.nex-tile__name { font: 500 clamp(22px, 2.2vw, 30px)/1.15 'Playfair Display', 'Amiri', Georgia, serif; }
+.nex-tile__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 500 clamp(18px, 1.5vw, 22px)/1.3 'Playfair Display', 'Amiri', Georgia, serif; }
 .nex-tile__meta { color: rgba(255, 255, 255, 0.85); font-size: 14px; }
 .nex-price {
     position: absolute; top: 16px; inset-inline-start: 16px; z-index: 3;
-    padding: 6px 14px; border-radius: 999px; background: #FFFFFF; color: #0E1F38; font-size: 13.5px; font-weight: 600; pointer-events: none;
+    padding: 6px 14px; border-radius: 999px; background: #FFFFFF; color: #0E1F38; font-size: 14px; font-weight: 600; pointer-events: none;
 }
 .nex-rating {
     position: absolute; top: 16px; inset-inline-start: calc(16px + 8px); transform: translateY(40px); z-index: 3;
@@ -141,6 +141,9 @@ html[dir="rtl"] .convene-site dialog.nex-panel { inset: 0 auto 0 0; }
 .nex-btn--navy:hover { background: #8A1F2C; }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+    .nex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 980px) {
     .nex-sbar { display: grid; grid-template-columns: 1fr 1fr; padding: 6px; }
     .nex-field { border: 0; border-bottom: 1px solid rgba(14, 31, 56, 0.1); border-radius: 12px; padding: 10px 12px; min-height: 56px; }
@@ -148,7 +151,7 @@ html[dir="rtl"] .convene-site dialog.nex-panel { inset: 0 auto 0 0; }
     .nex-go { grid-column: 1 / -1; justify-content: center; margin-top: 6px; }
 }
 @media (max-width: 700px) {
-    .nex-band { padding: 30px 0 28px; }
+    .nex-band { padding: 15px 0 28px; }
     .nex-grid { grid-template-columns: minmax(0, 1fr); }
     .nex-tile { aspect-ratio: 4 / 3; }
     .nex-tools { width: 100%; margin: 0; }

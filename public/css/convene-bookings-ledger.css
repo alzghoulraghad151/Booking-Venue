@@ -25,7 +25,7 @@
 
 /* ---------- Band ---------- */
 .nbl-band {
-    padding-block: clamp(24px, 4vw, 48px) 24px;
+    padding-block: 15px 24px;
     background: var(--ivory);
     color: var(--navy);
 }
@@ -65,7 +65,7 @@
 .nbl-flash--error { color: var(--red); }
 
 /* ---------- Ledger + spine ---------- */
-.nbl-ledger { padding: 4px 0 64px; }
+.nbl-ledger { padding: 4px 0 48px; }
 .nbl-spine { position: relative; }
 .nbl-spine::before {
     content: ""; position: absolute; top: 0; bottom: 0; left: var(--spine);
@@ -245,7 +245,7 @@ html[dir="rtl"] .nbl-empty .nbl-node { left: auto; right: calc(var(--spine) - 7p
 /* ---------- Small screens: spine at 22px, dialog as a full-screen sheet ---------- */
 @media (max-width: 767px) {
     .nbl { --spine: 22px; }
-    .nbl-band { padding: 22px 0 24px; }
+    .nbl-band { padding: 15px 0 24px; }
     .nbl-stats { gap: 6px 22px; }
     .nbl-stats dd { font-size: 22px; }
     .nbl-row { grid-template-columns: 44px minmax(0, 1fr); row-gap: 8px; padding: 18px 0; }

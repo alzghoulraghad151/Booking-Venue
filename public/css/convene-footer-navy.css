@@ -12,7 +12,7 @@
 
 .nft-cta {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px 40px;
-    padding: 56px 0 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 20px 0 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 .convene-site .nft-cta h2 {
     max-width: 18ch; margin: 0; color: #FFFFFF !important;
@@ -54,7 +54,7 @@
     .nft-col--brand { grid-column: 1 / -1; }
 }
 @media (max-width: 560px) {
-    .nft-cta { padding: 40px 0 30px; }
+    .nft-cta { padding: 20px 0 30px; }
     .nft-cta__actions { width: 100%; }
     .nft-btn { flex: 1 1 100%; }
     .nft-cols { grid-template-columns: 1fr; gap: 26px; padding: 32px 0; }
