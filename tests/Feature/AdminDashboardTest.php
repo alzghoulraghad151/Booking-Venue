@@ -243,7 +243,7 @@ class AdminDashboardTest extends TestCase
 
         $this->get(route('admin.reviews.index'))
             ->assertOk()
-            ->assertSee('Average rating: 4.0 / 5')
+            ->assertSee('Overall average: 4.0')
             ->assertSee('Good space for a workshop.');
 
         $this->actingAs((new User())->forceFill(['role' => 'venue_owner', 'status' => 'active']));

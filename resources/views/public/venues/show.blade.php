@@ -6,7 +6,18 @@
     <div class="site-container site-page nvp-venue">
         <header>
             <h1>{{ $venue->name }}</h1>
-            <p>{{ $venue->address }}</p>
+            <p>
+                @if (filled($venue->street_address))
+                    {{ $venue->street_address }},
+                @endif
+                {{ $venue->address }}
+            </p>
+            @if ($venue->hasCoordinates())
+                <p>
+                    <a href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($venue->latitude.','.$venue->longitude) }}"
+                       target="_blank" rel="noopener">{{ __('Open in Google Maps') }}</a>
+                </p>
+            @endif
             @if (filled($venue->description))
                 <p>{{ $venue->description }}</p>
             @endif

@@ -8,10 +8,10 @@
         :action-url="route('owner.space-layouts.create')" action-label="Add space layout" />
     <div class="cv-data-list">
 
-    <x-owner.filter-panel form-id="owner-space-layouts-filters" :action="route('owner.space-layouts.index')">
-        <div>
-            <label for="search">{{ __('Layout Name') }}</label>
-            <input id="search" name="search" type="search" maxlength="100"
+    <x-admin.table-filters :action="route('owner.space-layouts.index')">
+        <div class="cv-field cv-field--search">
+            <label for="owner-space-layouts-index-search">{{ __('Layout Name') }}</label>
+            <input id="owner-space-layouts-index-search" name="search" type="search" placeholder="{{ __('Layout Name') }}" maxlength="100"
                    value="{{ $search }}">
         </div>
         <div class="cv-field">

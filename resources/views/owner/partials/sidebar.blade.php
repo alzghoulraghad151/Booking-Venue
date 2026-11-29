@@ -17,20 +17,20 @@
             <x-admin.nav-item label="{{ __('Bookings') }}" route-name="owner.bookings.index" active-pattern="owner.bookings.*" />
             <x-admin.nav-item label="{{ __('Calendar') }}" route-name="owner.calendar.index" active-pattern="owner.calendar.*" />
         </div>
-
-        <div class="admin-nav-group">
+    </nav>
+    <div class="admin-sidebar-account">
+        <nav class="admin-nav-group" aria-label="{{ __('Account') }}">
             <h2>{{ __('Account') }}</h2>
             <x-admin.nav-item label="{{ __('Profile') }}" route-name="owner.profile.edit" active-pattern="owner.profile.*" />
-        </div>
-    </nav>
+        </nav>
 
-    @include('partials.site.locale-switch')
-
-    <form class="admin-sidebar-logout" method="POST" action="{{ route('admin.logout') }}">
-        @csrf
-        <button class="admin-nav-item" type="submit">
-            <x-admin.management-nav-icon name="logout" />
-            {{ __('Logout') }}
-        </button>
-    </form>
+        @include('partials.site.locale-switch', ['localeSwitchClass' => 'admin-nav-item'])
+        <form class="admin-sidebar-logout" method="POST" action="{{ route('admin.logout') }}">
+            @csrf
+            <button class="admin-nav-item" type="submit">
+                <x-admin.management-nav-icon name="logout" />
+                {{ __('Logout') }}
+            </button>
+        </form>
+    </div>
 </aside>
