@@ -15,7 +15,7 @@ class StripeBookingCheckout
 {
     public const DEMO_USD_PER_JOD = 1.41;
 
-    public function start(Booking $booking, int $customerId): string
+    public function start(Booking $booking, int $customerId): ?string
     {
         $key = (string) config('services.stripe.secret');
 
@@ -25,12 +25,32 @@ class StripeBookingCheckout
 
         $stripe = new StripeClient($key);
 
-       
-        $payment = DB::transaction(function () use ($booking, $customerId): Payment {
+        for ($attempt = 0; $attempt < 2; $attempt++) {
+            $payment = $this->preparePayment($booking, $customerId);
+            if ($payment === null) {
+                return null;
+            }
+
+            $url = $this->checkoutUrl($stripe, $payment);
+            if ($url !== false) {
+                return $url;
+            }
+        }
+
+        throw ValidationException::withMessages(['payment' => 'Could not restart checkout. Please try again.']);
+    }
+
+    private function preparePayment(Booking $booking, int $customerId): ?Payment
+    {
+        return DB::transaction(function () use ($booking, $customerId): ?Payment {
             $booking = Booking::query()->lockForUpdate()->findOrFail($booking->getKey());
             abort_unless((int) $booking->customer_id === $customerId, 404);
 
-            if ($booking->status !== 'confirmed' || $booking->payments()->where('status', 'paid')->exists()) {
+            if ($booking->payments()->where('status', 'paid')->exists()) {
+                return null;
+            }
+
+            if ($booking->status !== 'confirmed') {
                 throw ValidationException::withMessages(['payment' => 'This booking is not eligible for payment.']);
             }
 
@@ -57,31 +77,31 @@ class StripeBookingCheckout
 
             return $payment;
         });
+    }
 
-        $url = DB::transaction(function () use ($stripe, $payment): ?string {
+    // False means the attempt is closed and can safely be replaced. Null means it is paid.
+    private function checkoutUrl(StripeClient $stripe, Payment $payment): string|false|null
+    {
+        return DB::transaction(function () use ($stripe, $payment): string|false|null {
             $payment = Payment::query()->lockForUpdate()->findOrFail($payment->getKey());
 
-            if ($payment->status !== 'pending') {
+            if ($payment->status === 'paid') {
                 return null;
+            }
+
+            if ($payment->status !== 'pending') {
+                return false;
             }
 
             if ($payment->transaction_reference) {
                 $session = $stripe->checkout->sessions->retrieve($payment->transaction_reference);
-
-                if ($session->status === 'expired') {
-                    $payment->update(['status' => 'failed']);
-
-                    return null;
-                }
             } else {
-                
                 if ($payment->created_at->lt(now()->subHours(23))) {
-                    return null;
+                    throw ValidationException::withMessages(['payment' => 'Stripe could not verify the previous payment attempt. Contact support before paying again.']);
                 }
 
                 $session = $stripe->checkout->sessions->create([
                     'mode' => 'payment',
-                  
                     'line_items' => [[
                         'quantity' => 1,
                         'price_data' => [
@@ -91,39 +111,58 @@ class StripeBookingCheckout
                         ],
                     ]],
                     'metadata' => ['convene_payment_id' => (string) $payment->getKey()],
-                    'success_url' => route('my-bookings.index', ['checkout' => 'submitted']),
+                    'success_url' => route('my-bookings.index', ['checkout' => 'submitted']).'&session_id={CHECKOUT_SESSION_ID}',
                     'cancel_url' => route('my-bookings.index', ['checkout' => 'cancelled']),
                 ], ['idempotency_key' => 'convene-checkout-'.($payment->stripe_checkout_key ?? $payment->getKey())]);
 
                 $payment->update(['transaction_reference' => $session->id]);
             }
 
-            return $session->status === 'open' ? $session->url : null;
+            if ($session->status === 'open' && filled($session->url)) {
+                return $session->url;
+            }
+
+            if ($this->recordPaid($session)) {
+                return null;
+            }
+
+            if ($session->status === 'expired' && $session->payment_status === 'unpaid') {
+                $payment->update(['status' => 'failed']);
+
+                return false;
+            }
+
+            throw ValidationException::withMessages(['payment' => 'Stripe has not confirmed this payment yet. Check My Bookings again shortly.']);
         });
-
-        if ($url === null) {
-            throw ValidationException::withMessages(['payment' => 'This payment session is unavailable. Refresh My Bookings before trying again.']);
-        }
-
-        return $url;
     }
 
-    public function reconcileReturnedPayments(int $customerId): void
+    public function reconcileReturnedPayments(int $customerId, ?string $sessionId = null): bool
     {
         $key = (string) config('services.stripe.secret');
         if (! str_starts_with($key, 'sk_test_')) {
-            return;
+            return false;
         }
 
         $stripe = new StripeClient($key);
         $payments = Payment::query()
-            ->where('status', 'pending')
+            ->whereIn('status', $sessionId === null ? ['pending'] : ['pending', 'paid'])
             ->whereNotNull('stripe_usd_cents')
-            ->where('transaction_reference', 'like', 'cs_test_%')
+            ->when($sessionId === null,
+                fn ($query) => $query->where('transaction_reference', 'like', 'cs_test_%'),
+                fn ($query) => $query->where('transaction_reference', $sessionId))
             ->whereHas('booking', fn ($booking) => $booking->where('customer_id', $customerId))
             ->lazyById();
 
+        $paid = false;
         foreach ($payments as $payment) {
+            if (! str_starts_with($payment->transaction_reference, 'cs_test_')) {
+                continue;
+            }
+
+            if ($payment->status === 'paid') {
+                return true;
+            }
+
             try {
                 $session = $stripe->checkout->sessions->retrieve($payment->transaction_reference);
             } catch (ApiErrorException $exception) {
@@ -132,29 +171,39 @@ class StripeBookingCheckout
                 continue;
             }
 
-            $this->recordPaid($session);
+            if ($this->recordPaid($session)) {
+                $paid = true;
+            }
         }
+
+        return $paid;
     }
 
-    public function recordPaid(Session $session): void
+    public function recordPaid(Session $session): bool
     {
-        if ($session->livemode || $session->payment_status !== 'paid' || $session->currency !== 'usd') {
-            return;
+        if ($session->livemode !== false || $session->payment_status !== 'paid' || $session->currency !== 'usd') {
+            return false;
         }
 
         $id = $session->metadata->convene_payment_id ?? null;
         if (! is_string($id) || ! ctype_digit($id)) {
-            return;
+            return false;
         }
 
-        DB::transaction(function () use ($id, $session): void {
+        return DB::transaction(function () use ($id, $session): bool {
             $payment = Payment::query()->lockForUpdate()->find($id);
 
-            if ($payment?->status === 'pending'
-                && $payment->transaction_reference === $session->id
-                && (int) $payment->stripe_usd_cents === $session->amount_total) {
+            if (! $payment
+                || $payment->transaction_reference !== $session->id
+                || (int) $payment->stripe_usd_cents !== $session->amount_total) {
+                return false;
+            }
+
+            if ($payment->status === 'pending') {
                 $payment->update(['status' => 'paid', 'paid_at' => now()]);
             }
+
+            return $payment->status === 'paid';
         });
     }
 }
