@@ -36,7 +36,7 @@ class OwnerVenueController extends Controller
             ->when(filled($filters['search'] ?? null), fn ($query) => $query->where('name', 'like', '%'.$filters['search'].'%'))
             ->when(filled($filters['status'] ?? null), fn ($query) => $query->where('status', $filters['status']))
             ->orderBy('created_at', $direction)->orderBy('id', $direction)
-            ->paginate(9)->withQueryString();
+            ->paginate(6)->withQueryString();
 
         return view('owner.venues.index', compact('venues', 'filters'));
     }

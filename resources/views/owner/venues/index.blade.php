@@ -10,6 +10,8 @@
 @section('content')
     <x-admin.list-heading title="{{ __('My Venues') }}" description="Manage your venue listings and their availability."
         :action-url="route('owner.venues.create')" action-label="Add venue" />
+    <div class="cv-data-list">
+
 <div class="venue-page">
     <x-owner.filter-panel form-id="owner-venues-filters" :action="route('owner.venues.index')">
         <div>
@@ -40,7 +42,8 @@
 
 <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="My Venues table">
-        <table class="dashboard-table">
+        <table class="dashboard-table cv-table-aligned" data-table-kind="owner-venues-index">
+            <colgroup><col style="width: 35%"><col style="width: 35%"><col style="width: 15%"><col style="width: 15%"></colgroup>
     <thead>
         <tr>
             <th scope="col">{{ __('Venue') }}</th>
@@ -52,7 +55,7 @@
     <tbody>
         @forelse ($venues as $venue)
             <tr>
-                <th scope="row">{{ $venue->name }}</th>
+                <th scope="row"><x-admin.table-identity :name="$venue->name" /></th>
                 <td>{{ $venue->address }}</td>
                 <td><span class="venue-status venue-status--{{ $venue->status }}">{{ ucfirst($venue->status) }}</span></td>
                 <td class="admin-table-actions">
@@ -74,5 +77,7 @@
     </div>
 
         
+    </div>
+
     </div>
 @endsection

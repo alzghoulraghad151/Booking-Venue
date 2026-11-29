@@ -5,6 +5,9 @@
 
 @section('content')
     <x-admin.list-heading title="{{ __('Manage Users') }}" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="{{ __('Create user') }}" />
+    <x-admin.list-heading title="Manage Users" description="Find accounts by name, email, or phone and manage their roles and status." :action-url="route('admin.users.create')" action-label="Create user" />
+    <div class="cv-data-list">
+
 
     @if (session('success'))
         <p role="status">{{ session('success') }}</p>
@@ -17,6 +20,15 @@
 
             <select name="role" aria-label="{{ __('Role') }}">
                 <option value="">{{ __('All Roles') }}</option>
+        <x-admin.table-filters :action="route('admin.users.index')">
+        <div class="cv-field cv-field--search">
+            <label for="admin-users-index-search">Search</label>
+            <input type="search" placeholder="Name, email, or phone" id="admin-users-index-search" name="search" aria-label="Search users" value="{{ $filters['search'] }}">
+        </div>
+        <div class="cv-field">
+            <label for="admin-users-index-role">Role</label>
+            <select id="admin-users-index-role" name="role" aria-label="Role">
+                <option value="">All Roles</option>
                 <option value="organizer" @selected($filters['role'] === 'organizer')>
                     {{ __('Organizer') }}
                 </option>
@@ -29,6 +41,10 @@
             </select>
 
             <select name="status" aria-label="{{ __('Status') }}">
+        </div>
+        <div class="cv-field">
+            <label for="admin-users-index-status">Status</label>
+            <select id="admin-users-index-status" name="status" aria-label="Status">
                 <option value="">All Statuses</option>
                 <option value="active" @selected($filters['status'] === 'active')>
                     {{ __('Active') }}
@@ -83,12 +99,15 @@
             <button class="admin-button admin-filter-submit" type="submit">{{ __('Apply filters') }}</button>
 
         </form>
+        </div>
+    </x-admin.table-filters>
     </div>
 
 
     <div class="admin-list-panel">
     <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Users table">
-    <table>
+    <table class="cv-table-balanced cv-table-aligned" data-table-kind="admin-users-index">
+            <colgroup><col style="width: 26%"><col style="width: 15%"><col style="width: 12%"><col style="width: 14%"><col style="width: 15%"><col style="width: 18%"></colgroup>
 
         <thead>
             <tr>
@@ -98,6 +117,10 @@
                 <th>{{ __('Phone') }}</th>
                 <th>{{ __('Role') }}</th>
                 <th>{{ __('Status') }}</th>
+                <th>User</th>
+                <th>Phone</th>
+                <th>Role</th>
+                <th>Status</th>
                 <th>Registration Date</th>
                 <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
             </tr>
@@ -106,12 +129,10 @@
         <tbody>
             @forelse ($users as $user)
                 <tr>
-                    <td>{{ $user->id }}</td>
-                    <td>{{ $user->name }}</td>
-                    <td>{{ $user->email }}</td>
+                    <td><x-admin.table-identity :name="$user->name" :subtitle="$user->email" /></td>
                     <td>{{ $user->phone ?? 'Not provided' }}</td>
-                    <td>{{ $user->role }}</td>
-                    <td>{{ $user->status }}</td>
+                    <td><span class="cv-role">{{ ucwords(str_replace('_', ' ', $user->role)) }}</span></td>
+                    <td><x-admin.table-status :status="$user->status" /></td>
                     <td>{{ $user->created_at->format('Y-m-d') }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
@@ -139,6 +160,7 @@
             @empty
                 <tr>
                     <td colspan="8">{{ __('No users found.') }}</td>
+                    <td colspan="6">No users found.</td>
                 </tr>
             @endforelse
         </tbody>
@@ -146,5 +168,7 @@
     </table>
     </div>
     {{ $users->links('components.admin.pagination') }}
+    </div>
+
     </div>
 @endsection
