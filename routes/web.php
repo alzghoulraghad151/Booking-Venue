@@ -13,7 +13,6 @@ use App\Http\Middleware\AdminMiddleware;
 use App\Http\Controllers\Admin\AdminBookingController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\RegisteredUserController;
-
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\SpaceVoiceSearchController;
 use App\Http\Controllers\BookingInvitationController;
@@ -75,7 +74,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
 Route::get('/spaces/search', [PublicSpaceSearchController::class, 'index'])
     ->name('spaces.search');
 
-
     Route::post('/spaces/search/voice', [SpaceVoiceSearchController::class, 'transcribe'])
     ->middleware('throttle:5,1')
     ->name('spaces.search.voice');
@@ -123,10 +121,12 @@ Route::prefix('owner')
             Route::delete('/{venue}/images/{image}', [OwnerVenueImageController::class, 'destroy'])
                 ->whereNumber('image')
                 ->name('images.destroy');
+
         });
+
     });
 
-
+  Route::get('/review_ii', [AdminVenueController::class, 'reviewdata'])->name('review');
 
 
 Route::middleware('auth')->group(function (): void {

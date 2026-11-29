@@ -33,7 +33,6 @@ class OwnerBookingController extends Controller
     public function index(Request $request): View
     {
         $owner = $request->user();
-
         $ownerVenueIds = Venue::withTrashed()
             ->where('owner_id', $owner->getKey())
             ->pluck('id');
@@ -104,7 +103,6 @@ class OwnerBookingController extends Controller
 
         match ($filters['sort'] ?? 'newest') {
             'oldest' => $query->orderBy('created_at')->orderBy('id'),
-
             'event_date_asc' => $query
                 ->orderBy('details_min_start_at')
                 ->orderByDesc('id'),
@@ -167,7 +165,6 @@ class OwnerBookingController extends Controller
             compact('booking', 'owner', 'totals')
         );
     }
-
 
     private function totals(Booking $booking): array
     {
