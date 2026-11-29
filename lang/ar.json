@@ -1,4 +1,7 @@
 {
+    "Delete this venue?": "هل تريدين حذف هذا المكان؟",
+    "It will be hidden from organizers.": "سيختفي المكان من واجهة المنظمين.",
+    "Delete Venue": "حذف المكان",
     "Home": "الرئيسية",
     "Menu": "القائمة",
     "Explore Spaces": "استكشف المساحات",
@@ -286,7 +289,7 @@
     "Newest first": "الأحدث أولاً",
     "Oldest first": "الأقدم أولاً",
     "Back to My Venues": "العودة إلى أماكني",
-    "Archive Venue": "أرشفة المكان",
+    "Archive Venue": "حذف المكان",
     "Venue images": "صور المكان",
     "No images have been uploaded yet.": "لم تُرفع صور بعد.",
     "Select a city": "اختاري مدينة",

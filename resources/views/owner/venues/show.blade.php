@@ -17,12 +17,12 @@
             </x-admin.title-row>
             <div class="venue-detail-actions">
         <a data-edit-dialog class="admin-button admin-button--primary admin-button--page" href="{{ route('owner.venues.edit', $venue) }}">{{ __('Edit Venue') }}</a>
-<form data-delete-message="Archive this venue?" data-delete-action="Archive" method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
-      data-confirm-title="Archive this venue?" data-confirm="{{ __('It will be hidden from organizers. You can restore it later.') }}" data-confirm-button="Archive venue">
+<form method="POST" action="{{ route('owner.venues.destroy', $venue) }}"
+      data-confirm-title="{{ __('Delete this venue?') }}" data-confirm="{{ __('It will be hidden from organizers.') }}" data-confirm-button="{{ __('Delete Venue') }}" data-confirm-cancel="{{ __('Cancel') }}">
     @csrf
     @method('DELETE')
 
-    <button class="admin-button admin-button--danger" type="submit">{{ __('Archive Venue') }}</button>
+    <button class="admin-button admin-button--danger" type="submit">{{ __('Delete Venue') }}</button>
 </form>
             </div>
         </header>
