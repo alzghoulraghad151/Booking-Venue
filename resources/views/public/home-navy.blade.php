@@ -330,6 +330,7 @@
             <span id="voice-transcript" dir="auto"></span>
         </div>
     </div>
+
 </div>
 @endsection
 

@@ -12,7 +12,7 @@
 .favourites-page__content {
     width: min(100% - 2rem, 76rem);
     margin-inline: auto;
-    padding-block: clamp(2rem, 5vw, 4rem) 4rem;
+    padding-block: 15px 4rem;
     overflow-wrap: anywhere;
 }
 

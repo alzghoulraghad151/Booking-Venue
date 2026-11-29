@@ -12,7 +12,7 @@
 .bc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Hero (white, part of the page) ---------- */
-.bc-hero { padding: 40px 0 0; background: #FFFFFF; color: var(--cv-navy); }
+.bc-hero { padding: 15px 0 0; background: #FFFFFF; color: var(--cv-navy); }
 .bc-hero__inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
@@ -61,7 +61,7 @@
 .bc-progress__step.is-current .bc-progress__dot { border-color: var(--cv-red); background: var(--cv-red); color: #FFFFFF; box-shadow: 0 0 0 5px var(--cv-red-soft); }
 
 /* ---------- Body ---------- */
-.bc-body { display: grid; gap: 20px; padding: 28px 0 72px; }
+.bc-body { display: grid; gap: 20px; padding: 24px 0 48px; }
 
 .bc-alert { padding: 14px 18px; border: 1px solid; border-radius: 14px; font-size: 14px; }
 .bc-alert ul { margin: 0; padding-inline-start: 18px; }
@@ -147,7 +147,7 @@
 }
 
 @media (max-width: 720px) {
-    .bc-hero { padding-top: 26px; }
+    .bc-hero { padding-top: 15px; }
     .bc-hero__inner { gap: 22px; padding-bottom: 22px; }
     .bc-hero__lead { font-size: 15px; }
     .bc-progress__step { gap: 8px; padding: 0 2px; font-size: 12px; }
