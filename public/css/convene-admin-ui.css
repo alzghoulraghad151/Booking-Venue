@@ -205,7 +205,8 @@
 }
 .convene-admin-ui .admin-nav-toggle:hover { background: var(--convene-cream); }
 .convene-admin-ui .admin-nav-drawer {
-    inset: 0 auto 0 0;
+    inset-block: 0;
+    inset-inline: 0 auto;
     width: min(260px, calc(100vw - 48px));
     max-width: none;
     height: 100dvh;

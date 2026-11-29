@@ -79,6 +79,8 @@
 
 .convene-dar-management .admin-nav-group h2 { margin: 10px 12px 6px; }
 .convene-dar-management .admin-sidebar-account { border-top: 1px solid var(--rail-border); }
+.convene-dar-management .admin-sidebar-account form { margin: 0; }
+.convene-dar-management .admin-sidebar-account button { width: 100%; text-align: start; cursor: pointer; }
 
 .convene-admin-ui.convene-dar-management .admin-sidebar.admin-sidebar--management :is(a, button, span).admin-nav-item {
     justify-content: flex-start;

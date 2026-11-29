@@ -876,6 +876,14 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap table.cv-admin-list-table tr > :is(th, td):first-child {
+    text-align: start;
+}
+
+.convene-admin.convene-admin-ui #admin-content .dashboard-table-wrap table.cv-table-aligned:is([data-table-kind="owner-spaces-index"], [data-table-kind="owner-space-layouts-index"], [data-table-kind="owner-packages-index"]) tr > :first-child {
+    text-align: start;
+}
 .convene-admin #admin-content table[data-table-kind="admin-users-index"] .cv-role {
     max-width: 100%;
     padding: 4px 6px;

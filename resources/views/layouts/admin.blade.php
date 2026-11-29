@@ -46,6 +46,8 @@
     <link rel="stylesheet" href="{{ asset('css/convene-overrides.css') }}?v={{ @filemtime(public_path('css/convene-overrides.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-dialog.css') }}?v={{ @filemtime(public_path('css/convene-dialog.css')) }}">
     <script src="{{ asset('js/convene-dialog.js') }}?v={{ @filemtime(public_path('js/convene-dialog.js')) }}"></script>
+    <link rel="stylesheet" href="{{ asset('css/convene-data-tables.css') }}?v={{ filemtime(public_path('css/convene-data-tables.css')) }}">
+    <script src="{{ asset('js/convene-data-tables.js') }}?v={{ filemtime(public_path('js/convene-data-tables.js')) }}" defer></script>
 </head>
 <body class="convene-admin convene-admin-ui convene-dar-management{{ request()->routeIs('admin.dashboard', 'admin.users.*', 'admin.venues.*', 'admin.event-types.*', 'admin.reviews.*', 'admin.profile.*', 'admin.bookings.*', 'owner.*') ? ' admin-warm-actions' : '' }}">
     <a class="admin-skip" href="#admin-content">{{ __('Skip to content') }}</a>

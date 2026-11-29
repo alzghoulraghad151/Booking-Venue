@@ -372,7 +372,6 @@ body:is(.convene-site, .convene-admin) :is(h1, h2, h3) :is(a, span, strong, smal
     --rail-current: var(--nv-gold);
     --rail-border: rgba(247, 245, 240, 0.1);
 }
-.convene-dar-management .admin-sidebar { position: relative; }
 .convene-dar-management .admin-sidebar::after {
     content: "";
     position: absolute;

@@ -6,7 +6,6 @@
 
 @section('content')
     <x-admin.list-heading title="{{ __('Event Types') }}" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
-    <x-admin.list-heading title="Event Types" description="Find, add, or update the event types available for bookings." :action-url="route('admin.event-types.create')" action-label="Add event type" />
     <div class="cv-data-list">
 
 
@@ -18,17 +17,9 @@
         <p role="alert" class="event-types-error">{{ $message }}</p>
     @enderror
 
-    <form action="{{ route('admin.event-types.index') }}" method="GET">
-        <label for="event-type-search">{{ __('Search by name') }}</label>
-        <input id="event-type-search" name="search" value="{{ $search }}" maxlength="100">
-        <button class="admin-button admin-button--outline" type="submit">{{ __('Search') }}</button>
-        @if ($search !== '')
-            <a class="admin-button admin-button--text" href="{{ route('admin.event-types.index') }}">{{ __('Clear') }}</a>
-        @endif
-    </form>
     <x-admin.table-filters :action="route('admin.event-types.index')">
         <div class="cv-field cv-field--search">
-            <label for="admin-event-types-index-search">Search</label>
+            <label for="admin-event-types-index-search">{{ __('Search by name') }}</label>
             <input type="search" placeholder="Event type name" id="admin-event-types-index-search" name="search" value="{{ $search }}" maxlength="100">
         </div>
     </x-admin.table-filters>
