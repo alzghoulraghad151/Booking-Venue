@@ -129,7 +129,7 @@
         const form = event.target;
         if (!(form instanceof HTMLFormElement) || confirmed.has(form)) return;
         const submitter = event.submitter;
-        const source = submitter?.dataset.confirm ? submitter
+        const source = (submitter?.dataset.confirm || submitter?.dataset.deleteMessage) ? submitter
             : (form.dataset.confirm || form.dataset.deleteMessage) ? form : null;
         if (!source) return;
 
@@ -149,11 +149,15 @@
         if (!ok) return;
 
         confirmed.add(form);
+        const hasNativeConfirmation = form.getAttribute('onsubmit')?.includes('confirm(');
+        const nativeConfirmation = hasNativeConfirmation ? form.onsubmit : null;
+        if (hasNativeConfirmation) form.onsubmit = null;
         try {
             if (submitter && form.requestSubmit) form.requestSubmit(submitter);
             else if (form.requestSubmit) form.requestSubmit();
             else form.submit();
         } finally {
+            if (hasNativeConfirmation) form.onsubmit = nativeConfirmation;
             confirmed.delete(form);
         }
     }, true);

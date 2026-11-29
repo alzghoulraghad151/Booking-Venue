@@ -6,7 +6,7 @@
 @section('content')
     <x-admin.list-heading title="{{ __('My Spaces') }}" description="Find and manage spaces across your venues."
         :action-url="route('owner.spaces.create')" action-label="{{ __('Add space') }}" />
-<div>
+    <div class="cv-data-list">
 
         @if (session('success'))
             <p role="status">{{ session('success') }}</p>
@@ -19,14 +19,16 @@
             </ul>
         @endif
 
-        <x-owner.filter-panel form-id="owner-spaces-filters" :action="route('owner.spaces.index')"
-            description="Find spaces by name or venue and filter by status.">
-            <div>
+        <x-admin.table-filters :action="route('owner.spaces.index')">
+            @if (isset($filters['space']))
+                <input type="hidden" name="space" value="{{ $filters['space'] }}">
+            @endif
+            <div class="cv-field cv-field--search">
                 <label for="search">{{ __('Search') }}</label>
-                <input id="search" type="search" name="search" placeholder="Search by space or venue name" value="{{ $filters['search'] }}">
+                <input id="search" type="search" name="search" placeholder="Space or venue name" value="{{ $filters['search'] }}" maxlength="100">
             </div>
 
-            <div>
+            <div class="cv-field">
                 <label for="status">{{ __('Status') }}</label>
                 <select id="status" name="status">
                     <option value="">{{ __('All statuses') }}</option>
@@ -36,10 +38,10 @@
                 </select>
             </div>
 
-            <div>
+            <div class="cv-field">
                 <label for="sort">{{ __('Sort by') }}</label>
                 <select id="sort" name="sort">
-                    <option value="created_at" @selected($filters['sort'] === 'created_at')>Date added</option>
+                    <option value="">Date added</option>
                     <option value="name" @selected($filters['sort'] === 'name')>{{ __('Name') }}</option>
                     <option value="capacity" @selected($filters['sort'] === 'capacity')>{{ __('Capacity') }}</option>
                     <option value="hourly_rate" @selected($filters['sort'] === 'hourly_rate')>{{ __('Hourly rate') }}</option>
@@ -47,24 +49,15 @@
                 </select>
             </div>
 
-            <div>
+            <div class="cv-field">
                 <label for="direction">Direction</label>
                 <select id="direction" name="direction">
+                    <option value="">{{ __('Descending') }}</option>
                     <option value="asc" @selected($filters['direction'] === 'asc')>{{ __('Ascending') }}</option>
-                    <option value="desc" @selected($filters['direction'] === 'desc')>{{ __('Descending') }}</option>
                 </select>
             </div>
 
-            <div>
-                <label for="per_page">Spaces per page</label>
-                <select id="per_page" name="per_page">
-                    <option value="5" @selected($filters['per_page'] === '5')>5 spaces</option>
-                    <option value="10" @selected($filters['per_page'] === '10')>10 spaces</option>
-                    <option value="20" @selected($filters['per_page'] === '20')>20 spaces</option>
-                    <option value="50" @selected($filters['per_page'] === '50')>50 spaces</option>
-                </select>
-            </div>
-        </x-owner.filter-panel>
+        </x-admin.table-filters>
 
         <div class="admin-list-panel">
         <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="My Spaces table">
@@ -72,7 +65,6 @@
             <colgroup><col style="width: 32%"><col style="width: 22%"><col style="width: 9%"><col style="width: 11%"><col style="width: 11%"><col style="width: 15%"></colgroup>
             <thead>
                 <tr>
-                    <th>{{ __('Image') }}</th>
                     <th>{{ __('Name') }}</th>
                     <th>{{ __('Venue') }}</th>
                     <th>{{ __('Capacity') }}</th>
@@ -111,14 +103,12 @@
                     </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7">{{ __('No spaces match these filters.') }}</td></tr>
+                    <tr><td colspan="6">{{ __('No spaces match these filters.') }}</td></tr>
                 @endforelse
             </tbody>
         </table>
         </div>
         {{ $spaces->links('components.admin.pagination') }}
-    </div>
-
     </div>
 
     </div>

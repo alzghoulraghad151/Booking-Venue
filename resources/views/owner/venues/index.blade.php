@@ -13,12 +13,12 @@
     <div class="cv-data-list">
 
 <div class="venue-page">
-    <x-owner.filter-panel form-id="owner-venues-filters" :action="route('owner.venues.index')">
-        <div>
+    <x-admin.table-filters :action="route('owner.venues.index')">
+        <div class="cv-field cv-field--search">
             <label for="venue-search">{{ __('Venue name') }}</label>
-            <input id="venue-search" name="search" value="{{ $filters['search'] ?? '' }}" maxlength="255">
+            <input id="venue-search" type="search" name="search" placeholder="{{ __('Venue name') }}" value="{{ $filters['search'] ?? '' }}" maxlength="255">
         </div>
-        <div>
+        <div class="cv-field">
             <label for="venue-status">{{ __('Status') }}</label>
             <select id="venue-status" name="status">
                 <option value="">{{ __('All statuses') }}</option>
@@ -27,14 +27,14 @@
                 @endforeach
             </select>
         </div>
-        <div>
+        <div class="cv-field">
             <label for="venue-sort">Date added</label>
             <select id="venue-sort" name="sort">
-                <option value="newest" @selected(($filters['sort'] ?? 'newest') === 'newest')>{{ __('Newest first') }}</option>
+                <option value="">{{ __('Newest first') }}</option>
                 <option value="oldest" @selected(($filters['sort'] ?? '') === 'oldest')>{{ __('Oldest first') }}</option>
             </select>
         </div>
-    </x-owner.filter-panel>
+    </x-admin.table-filters>
 
         @if (session('success'))
     <p role="status">{{ session('success') }}</p>

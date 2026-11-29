@@ -37,8 +37,9 @@
         <div class="cv-field">
             <label for="review-sort">{{ __('Sort by') }}</label>
         <select id="review-sort" name="sort">
-            @foreach (['newest' => 'Newest first', 'oldest' => 'Oldest first', 'highest' => 'Highest rating', 'lowest' => 'Lowest rating'] as $value => $label)
-                <option value="{{ $value }}" @selected($sort === $value)>{{ $label }}</option>
+            <option value="" @selected($sort === 'newest')>{{ __('Newest first') }}</option>
+            @foreach (['oldest' => 'Oldest first', 'highest' => 'Highest rating', 'lowest' => 'Lowest rating'] as $value => $label)
+                <option value="{{ $value }}" @selected($sort === $value)>{{ __($label) }}</option>
             @endforeach
         </select>
         </div>
