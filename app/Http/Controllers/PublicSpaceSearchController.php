@@ -131,6 +131,8 @@ class PublicSpaceSearchController extends Controller
 
         $selectedVenue = $venueId === null ? null : $venues->firstWhere('id', (int) $venueId);
         $voiceSummary = null;
+        $voiceSummaryIntro = null;
+        $voiceSummaryItems = [];
 
         if ($searched && $request->boolean('voice') && $spaces->currentPage() === 1) {
             $topSpaces = $spaces->getCollection()->take(3);
@@ -139,6 +141,7 @@ class PublicSpaceSearchController extends Controller
                 $voiceSummary = $isEnglish
                     ? 'We found no matching places. Try changing your address or guest count.'
                     : 'ما لقينا مساحات بتناسب طلبك. جرّبي تعدّلي الموقع أو عدد الأشخاص.';
+                $voiceSummaryIntro = $voiceSummary;
             } else {
                 $intro = match ($topSpaces->count()) {
                     1 => $isEnglish ? 'We found one matching place.' : 'لقينا إلك مساحة مناسبة.',
@@ -146,15 +149,20 @@ class PublicSpaceSearchController extends Controller
                     default => $isEnglish ? 'Here are the three closest matches.' : 'هاي أقرب ثلاث مساحات للعدد اللي طلبته.',
                 };
 
-                $details = $topSpaces->map(function (Space $space) use ($isEnglish): string {
-                    $name = \Illuminate\Support\Str::limit($space->name, 60);
-                    $venue = \Illuminate\Support\Str::limit($space->venue->name, 60);
+                // One entry per space so the page can show them as bullet points.
+                $voiceSummaryItems = $topSpaces->map(fn (Space $space): array => [
+                    'name' => \Illuminate\Support\Str::limit($space->name, 60),
+                    'venue' => \Illuminate\Support\Str::limit($space->venue->name, 60),
+                    'capacity' => $space->capacity,
+                ])->all();
 
-                    return $isEnglish
-                        ? "{$name} at {$venue} can accommodate {$space->capacity} guests."
-                        : "مساحة {$name} في {$venue}، بتسع {$space->capacity} شخص.";
-                })->implode(' ');
+                // The spoken (audio) version stays one flowing sentence.
+                $details = collect($voiceSummaryItems)->map(fn (array $item): string => $isEnglish
+                    ? "{$item['name']} at {$item['venue']} can accommodate {$item['capacity']} guests."
+                    : "مساحة {$item['name']} في {$item['venue']}، بتسع {$item['capacity']} شخص."
+                )->implode(' ');
 
+                $voiceSummaryIntro = $intro;
                 $voiceSummary = $intro.' '.$details;
             }
         }
@@ -183,6 +191,8 @@ class PublicSpaceSearchController extends Controller
             'eventTypes',
             'selectedVenue',
             'voiceSummary',
+            'voiceSummaryIntro',
+            'voiceSummaryItems',
             'voiceSummaryAudioUrl',
             'isEnglish',
         ));
