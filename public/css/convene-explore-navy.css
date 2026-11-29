@@ -73,6 +73,16 @@ html[dir="rtl"] .convene-site #site-content .nex-sort select { padding: 0 38px 0
 .nex-body { padding: 24px 0 48px; }
 .nex-note, .nex-voice { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 18px; padding: 14px 16px; border-radius: 14px; background: rgba(14, 31, 56, 0.05); }
 .nex-voice p { margin: 0 0 8px; }
+.nex-voice-intro { font-weight: 600; color: var(--nv-navy, #0E1F38); }
+.nex-voice-list { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.nex-voice-list li { position: relative; padding-inline-start: 18px; line-height: 1.6; }
+.nex-voice-list li::before {
+    content: ""; position: absolute; inset-inline-start: 2px; top: 0.6em;
+    width: 7px; height: 7px; border-radius: 50%; background: var(--nv-wine, #8A1F2C);
+}
+.nex-voice-list strong { color: var(--nv-navy, #0E1F38); }
+.nex-voice-cap { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 6px; font-size: 0.92em; opacity: 0.8; }
+.nex-voice-cap svg { width: 14px; height: 14px; }
 .nex-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .nex-tile {
     position: relative; overflow: hidden; aspect-ratio: 4 / 3; min-width: 0; border-radius: 22px;

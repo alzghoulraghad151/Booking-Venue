@@ -133,7 +133,18 @@
             <section class="nex-voice" aria-live="polite">
                 <i data-lucide="mic"></i>
                 <div>
-                    <p>{{ $voiceSummary }}</p>
+                    <p class="nex-voice-intro">{{ $voiceSummaryIntro }}</p>
+                    @if (! empty($voiceSummaryItems))
+                        <ul class="nex-voice-list">
+                            @foreach ($voiceSummaryItems as $item)
+                                <li>
+                                    <strong>{{ $item['name'] }}</strong>
+                                    <span>{{ $isEnglish ? 'at' : 'في' }} {{ $item['venue'] }}</span>
+                                    <span class="nex-voice-cap"><i data-lucide="users"></i> {{ $item['capacity'] }} {{ $isEnglish ? 'guests' : 'شخص' }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
                     @if ($voiceSummaryAudioUrl)
                         <audio id="voice-summary-audio" src="{{ $voiceSummaryAudioUrl }}" preload="none"></audio>
                         <button type="button" class="nex-tool" id="voice-summary-play">{{ __('Play summary') }}</button>
