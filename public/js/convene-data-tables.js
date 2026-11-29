@@ -23,7 +23,7 @@
         request = new AbortController();
         const current = ++sequence;
         list.setAttribute('aria-busy', 'true');
-        feedback.textContent = 'Updating results…';
+        feedback.textContent = window.conveneTranslate('Updating results…');
         syncReset();
         try {
             const response = await fetch(url, {
@@ -49,7 +49,7 @@
             if (historyMode === 'push') history.pushState({}, '', url);
             else if (historyMode === 'replace') history.replaceState({}, '', url);
             const summary = list.querySelector('.admin-pagination p')?.textContent;
-            feedback.textContent = summary || 'Results updated.';
+            feedback.textContent = summary || window.conveneTranslate('Results updated.');
             list.querySelectorAll('[data-review-comment]').forEach(link => link.setAttribute('aria-haspopup', 'dialog'));
             if (focusPage) {
                 const page = list.querySelector('.admin-pagination [aria-current="page"]');
@@ -58,7 +58,7 @@
             }
         } catch (error) {
             if (error.name !== 'AbortError' && current === sequence) {
-                feedback.textContent = 'Could not update results. Press Enter to retry or reload the page.';
+                feedback.textContent = window.conveneTranslate('Could not update results. Press Enter to retry or reload the page.');
                 form.dataset.failed = 'true';
             }
         } finally {

@@ -3,7 +3,7 @@
         <div class="site-footer-grid">
             <div class="site-footer-brand" id="about">
                 @include('partials.site.brand')
-                <p>Discover and book individual event spaces for business gatherings across Jordan.</p>
+                <p>{{ __('Discover and book individual event spaces for business gatherings across Jordan.') }}</p>
             </div>
 
             <nav class="site-footer-group" aria-labelledby="site-footer-explore">

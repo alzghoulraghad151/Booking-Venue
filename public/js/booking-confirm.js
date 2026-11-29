@@ -38,11 +38,11 @@
             if (extraHoursEl) { extraHoursEl.textContent = '\u2014'; }
             showTotal('\u2014');
             if (s === null || e === null) {
-                hintEl.textContent = 'Select a start and end time — the final total appears here.';
+                hintEl.textContent = window.conveneTranslate('Select a start and end time — the final total appears here.');
             } else if (e <= s) {
-                hintEl.textContent = 'The end time must be after the start time.';
+                hintEl.textContent = window.conveneTranslate('The end time must be after the start time.');
             } else {
-                hintEl.textContent = 'The minimum booking duration is 1 hour.';
+                hintEl.textContent = window.conveneTranslate('The minimum booking duration is 1 hour.');
             }
             return;
         }

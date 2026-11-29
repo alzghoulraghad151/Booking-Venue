@@ -27,8 +27,8 @@ if (bookingForm && eventType) {
         if (layoutStatus) {
             layoutStatus.hidden = hasMatch;
             layoutStatus.textContent = selectedType
-                ? 'No layouts match this event type for this space.'
-                : 'Choose an event type to see matching layouts.';
+                ? window.conveneTranslate('No layouts match this event type for this space.')
+                : window.conveneTranslate('Choose an event type to see matching layouts.');
         }
     }
 
@@ -71,7 +71,7 @@ if (bookingForm && eventType) {
                 button.type = 'button';
                 button.dataset.page = String(page);
                 button.textContent = String(page);
-                button.setAttribute('aria-label', 'Package page ' + page);
+                button.setAttribute('aria-label', window.conveneTranslate('Package page :page', { page }));
                 if (page === currentPage) button.setAttribute('aria-current', 'page');
                 pagination.append(button);
             }
@@ -79,8 +79,8 @@ if (bookingForm && eventType) {
 
         status.hidden = matchingCount > 0;
         status.textContent = selectedType
-            ? 'No packages match this event type for this space.'
-            : 'Choose an event type to see matching packages.';
+            ? window.conveneTranslate('No packages match this event type for this space.')
+            : window.conveneTranslate('Choose an event type to see matching packages.');
     }
 
     eventType.addEventListener('change', () => {

@@ -13,13 +13,13 @@
 @endphp
 
 @if ($notifications->isNotEmpty())
-    <aside class="convene-toasts" aria-label="Notifications">
+    <aside class="convene-toasts" aria-label="{{ __('Notifications') }}">
         @foreach ($notifications as $type => $message)
             <div class="convene-toast convene-toast--{{ $type }}"
                  role="{{ in_array($type, ['error', 'warning'], true) ? 'alert' : 'status' }}"
                  data-convene-toast>
-                <span dir="auto">{{ $message }}</span>
-                <button type="button" aria-label="Dismiss notification" data-convene-toast-close>×</button>
+                <span dir="auto">{{ __($message) }}</span>
+                <button type="button" aria-label="{{ __('Dismiss notification') }}" data-convene-toast-close>×</button>
             </div>
         @endforeach
     </aside>

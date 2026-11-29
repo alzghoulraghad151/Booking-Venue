@@ -12,7 +12,7 @@
         <a class="admin-button admin-button--outline" href="{{ route('admin.venues.index') }}">{{ __('Back to Manage Venues') }}</a>
 
         <h1>{{ $venue->name }}</h1>
-        <p class="admin-description">Check the listing details and decide whether it should be available for bookings.</p>
+        <p class="admin-description">{{ __('Check the listing details and decide whether it should be available for bookings.') }}</p>
 
         <dl>
             <dt>{{ __('Owner') }}</dt>
@@ -22,7 +22,7 @@
             <dd>{{ $venue->address }}</dd>
 
             <dt>{{ __('Status') }}</dt>
-            <dd>{{ ucfirst($venue->status) }}</dd>
+            <dd>{{ __(ucfirst($venue->status)) }}</dd>
 
             <dt>{{ __('Description') }}</dt>
             <dd>{{ $venue->description ?: 'No description provided.' }}</dd>
@@ -38,7 +38,7 @@
 
 
         @if (session('success'))
-    <p role="status">{{ session('success') }}</p>
+    <p role="status">{{ __(session('success')) }}</p>
 @endif
 
 @error('review')
@@ -47,7 +47,7 @@
 
 @if ($venue->status === 'pending')
     <form method="POST" action="{{ route('admin.venues.approve', $venue) }}"
-          data-confirm-title="Approve this venue?" data-confirm="It will become visible to organizers on Convene." data-confirm-button="Approve venue" data-confirm-danger="false">
+          data-confirm-title="Approve this venue?" data-confirm="{{ __('It will become visible to organizers on Convene.') }}" data-confirm-button="Approve venue" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 
@@ -55,7 +55,7 @@
     </form>
 
     <form method="POST" action="{{ route('admin.venues.reject', $venue) }}"
-          data-confirm-title="Reject this venue?" data-confirm="The owner will see that the venue was rejected." data-confirm-button="Reject venue">
+          data-confirm-title="Reject this venue?" data-confirm="{{ __('The owner will see that the venue was rejected.') }}" data-confirm-button="Reject venue">
         @csrf
         @method('PATCH')
 
@@ -65,8 +65,8 @@
 
 
 
-        <h2>Spaces</h2>
-        <p class="admin-description">See the spaces listed at this venue and their guest capacities.</p>
+        <h2>{{ __('Spaces') }}</h2>
+        <p class="admin-description">{{ __('See the spaces listed at this venue and their guest capacities.') }}</p>
 
 
         @error('status')
@@ -75,13 +75,13 @@
 
 @if (in_array($venue->status, ['approved', 'inactive'], true))
     <form method="POST" action="{{ route('admin.venues.status', $venue) }}"
-          data-confirm-title="Change this venue's status?" data-confirm="This changes whether organizers can find and book it." data-confirm-button="Change status" data-confirm-danger="false">
+          data-confirm-title="Change this venue's status?" data-confirm="{{ __('This changes whether organizers can find and book it.') }}" data-confirm-button="Change status" data-confirm-danger="false">
         @csrf
         @method('PATCH')
 
         <button class="admin-button admin-button--outline" type="submit" name="status"
                 value="{{ $venue->status === 'approved' ? 'inactive' : 'approved' }}">
-            {{ $venue->status === 'approved' ? 'Deactivate' : 'Activate' }}
+            {{ __($venue->status === 'approved' ? 'Deactivate' : 'Activate') }}
         </button>
     </form>
 @endif
@@ -90,7 +90,7 @@
             @forelse ($venue->spaces as $space)
                 <li>{{ $space->name }} (capacity: {{ $space->capacity }})</li>
             @empty
-                <li>No spaces have been added to this venue.</li>
+                <li>{{ __('No spaces have been added to this venue.') }}</li>
             @endforelse
         </ul>
     </div>

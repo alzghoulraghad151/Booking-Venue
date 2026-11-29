@@ -7,7 +7,7 @@
     <div class="admin-record cv-detail-page">
 
         @if (session('success'))
-            <p role="status">{{ session('success') }}</p>
+            <p role="status">{{ __(session('success')) }}</p>
         @endif
         @if ($errors->any())
             <ul role="alert">
@@ -20,24 +20,24 @@
         <header class="admin-record-header">
             <div>
                 <h1>{{ $user->name }}</h1>
-                <p class="admin-description">Review the account’s contact details, access role, and current status.</p>
+                <p class="admin-description">{{ __('Review the account’s contact details, access role, and current status.') }}</p>
             </div>
 
 
             <a class="admin-button admin-button--outline" href="{{ route('admin.users.index') }}">
-                Back to Users
+                {{ __('Back to Users') }}
             </a>
             <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">{{ __('Edit user') }}</a>
             <form data-delete-message="Move this user to trash? They will be hidden from active user lists." data-delete-action="Move to trash" action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                data-confirm-title="Move this user to trash?" data-confirm="They will be hidden from the active user lists." data-confirm-button="Move to trash">
+                data-confirm-title="Move this user to trash?" data-confirm="{{ __('They will be hidden from the active user lists.') }}" data-confirm-button="Move to trash">
                 @csrf
                 @method('DELETE')
-                <button class="admin-button admin-button--danger" type="submit">Move to trash</button>
+                <button class="admin-button admin-button--danger" type="submit">{{ __('Move to trash') }}</button>
             </form>
         </header>
 
         <section class="dashboard-panel" aria-labelledby="user-details-title">
-            <h2 id="user-details-title">Account details</h2>
+            <h2 id="user-details-title">{{ __('Account details') }}</h2>
             <dl class="cv-detail-facts">
                 <div>
                     <dt>{{ __('Email') }}</dt>
@@ -60,7 +60,7 @@
                     <dd>{{ $user->id }}</dd>
                 </div>
                 <div>
-                    <dt>Registered on</dt>
+                    <dt>{{ __('Registered on') }}</dt>
                     <dd>{{ $user->created_at->format('d M Y, H:i') }}</dd>
                 </div>
             </dl>

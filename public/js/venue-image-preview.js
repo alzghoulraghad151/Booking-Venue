@@ -55,7 +55,7 @@
             const removeButton = document.createElement('button');
             removeButton.type = 'button';
             removeButton.className = 'venue-photo-remove';
-            removeButton.setAttribute('aria-label', 'Remove ' + photoLabel);
+            removeButton.setAttribute('aria-label', window.conveneTranslate('Remove :photo', { photo: photoLabel }));
             removeButton.textContent = '×';
             removeButton.addEventListener('click', () => {
                 if (photos.length <= 1) return;
@@ -71,7 +71,7 @@
             const radio = document.createElement('input');
             radio.type = 'radio';
             radio.name = 'primary_image';
-            radio.setAttribute('aria-label', 'Make ' + photoLabel + ' primary');
+            radio.setAttribute('aria-label', window.conveneTranslate('Make :photo primary', { photo: photoLabel }));
             radio.value = photo.id ? 'saved:' + photo.id : 'new:' + uploads.indexOf(photo);
             radio.checked = primary === photo;
             radio.addEventListener('change', () => { primary = photo; });
@@ -79,9 +79,9 @@
             badge.className = 'venue-photo-badge';
             badge.setAttribute('aria-hidden', 'true');
             const choose = document.createElement('span');
-            choose.textContent = 'Make primary';
+            choose.textContent = window.conveneTranslate('Make primary');
             const selected = document.createElement('span');
-            selected.textContent = '✓ Primary';
+            selected.textContent = window.conveneTranslate('✓ Primary');
             badge.append(choose, selected);
             label.append(radio, image, badge);
             card.append(label, removeButton);

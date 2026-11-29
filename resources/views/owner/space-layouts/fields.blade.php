@@ -7,13 +7,13 @@
 @endif
 
 <div>
-    <label for="space_id">Space</label>
+    <label for="space_id">{{ __('Space') }}</label>
     <select id="space_id" name="space_id" required>
         <option value="">{{ __('Select a space') }}</option>
         @foreach ($spaces as $space)
             <option value="{{ $space->id }}"
                     @selected((string) old('space_id', $layout->space_id ?? '') === (string) $space->id)>
-                {{ $space->name }} (capacity: {{ $space->capacity }})
+                {{ __(':name (capacity: :capacity)', ['name' => $space->name, 'capacity' => $space->capacity]) }}
             </option>
         @endforeach
     </select>
@@ -28,7 +28,7 @@
         ? $layout->shortName($layout->space->name ?? '') : '');
 @endphp
 <div class="owner-layout-type">
-    <label for="type">Layout type</label>
+    <label for="type">{{ __('Layout type') }}</label>
     <div class="owner-layout-type__control">
         <span class="owner-layout-type__icons" aria-hidden="true">
             @foreach (\App\Models\SpaceLayout::TYPES as $typeKey => $typeLabel)
@@ -36,18 +36,18 @@
             @endforeach
         </span>
         <select id="type" name="type" required>
-            <option value="">Select a layout type</option>
+            <option value="">{{ __('Select a layout type') }}</option>
             @foreach (\App\Models\SpaceLayout::TYPES as $typeKey => $typeLabel)
-                <option value="{{ $typeKey }}" @selected($selectedType === $typeKey)>{{ $typeLabel }}</option>
+                <option value="{{ $typeKey }}" @selected($selectedType === $typeKey)>{{ __($typeLabel) }}</option>
             @endforeach
         </select>
     </div>
-    <p class="owner-layout-type__hint">Guests see this name and its icon on your space page.</p>
+    <p class="owner-layout-type__hint">{{ __('Guests see this name and its icon on your space page.') }}</p>
 </div>
 
 <div class="owner-layout-custom">
-    <label for="custom_name">Layout name <span>(for "Other")</span></label>
-    <input id="custom_name" name="custom_name" maxlength="60" value="{{ $customName }}" placeholder="e.g. Hollow square">
+    <label for="custom_name">{{ __('Layout name') }} <span>{{ __('(for "Other")') }}</span></label>
+    <input id="custom_name" name="custom_name" maxlength="60" value="{{ $customName }}" placeholder="{{ __('e.g. Hollow square') }}">
 </div>
 
 <div>
@@ -55,7 +55,7 @@
     <input id="capacity" name="capacity" type="number" min="1"
            value="{{ old('capacity', $layout->capacity ?? '') }}"
            aria-describedby="capacity-hint" required>
-    <p id="capacity-hint">Use the capacity shown next to the selected space as the maximum.</p>
+    <p id="capacity-hint">{{ __('Use the capacity shown next to the selected space as the maximum.') }}</p>
 </div>
 
 <div>
@@ -65,7 +65,7 @@
         @foreach ($eventTypes as $eventType)
             <option value="{{ $eventType->id }}"
                     @selected(in_array($eventType->id, (array) old('event_type_ids', isset($layout) && !$errors->any() ? $layout->eventTypes->modelKeys() : [])))>
-                {{ $eventType->name }}
+                {{ __($eventType->name) }}
             </option>
         @endforeach
     </select>

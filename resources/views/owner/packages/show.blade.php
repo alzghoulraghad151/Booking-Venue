@@ -7,17 +7,17 @@
     <div class="admin-record owner-record cv-detail-page">
         <header class="admin-record-header">
             <h1>{{ $package->name }}</h1>
-            <a class="admin-button admin-button--outline" href="{{ route('owner.packages.index') }}">Back to Packages</a>
+            <a class="admin-button admin-button--outline" href="{{ route('owner.packages.index') }}">{{ __('Back to Packages') }}</a>
         </header>
 
-        <section class="dashboard-panel" aria-label="Package details">
+        <section class="dashboard-panel" aria-label="{{ __('Package details') }}">
             @if (filled($package->description))
                 <p>{{ $package->description }}</p>
             @endif
             <dl class="cv-detail-facts">
                 <div>
                     <dt>{{ __('Price') }}</dt>
-                    <dd>{{ $package->price }} JOD</dd>
+                    <dd>{{ $package->price }} {{ __('JOD') }}</dd>
                 </div>
                 <div>
                     <dt>{{ __('Duration') }}</dt>
@@ -36,12 +36,12 @@
 
         <div class="cv-detail-panels">
             <section class="dashboard-panel" aria-labelledby="package-spaces">
-                <h2 id="package-spaces">Eligible Spaces</h2>
+                <h2 id="package-spaces">{{ __('Eligible Spaces') }}</h2>
                 <ul class="cv-detail-list">
                     @forelse ($package->items->whereNotNull('space_id') as $item)
                         <li>{{ $item->space?->name ?? $item->name }}</li>
                     @empty
-                        <li class="cv-detail-empty">No eligible spaces.</li>
+                        <li class="cv-detail-empty">{{ __('No eligible spaces.') }}</li>
                     @endforelse
                 </ul>
             </section>
@@ -52,7 +52,7 @@
                     @forelse ($package->items->whereNull('space_id') as $service)
                         <li>{{ $service->name }}</li>
                     @empty
-                        <li class="cv-detail-empty">No services included.</li>
+                        <li class="cv-detail-empty">{{ __('No services included.') }}</li>
                     @endforelse
                 </ul>
             </section>
@@ -61,9 +61,9 @@
                 <h2 id="package-event-types">{{ __('Event Types') }}</h2>
                 <ul class="cv-detail-list">
                     @forelse ($package->eventTypes as $eventType)
-                        <li>{{ $eventType->name }}</li>
+                        <li>{{ __($eventType->name) }}</li>
                     @empty
-                        <li class="cv-detail-empty">No event types selected.</li>
+                        <li class="cv-detail-empty">{{ __('No event types selected.') }}</li>
                     @endforelse
                 </ul>
             </section>

@@ -59,7 +59,7 @@
                     <p class="invite-error" role="alert">{{ $message }}</p>
                 @enderror
                 @isset($analysisError)
-                    <p class="invite-error" role="alert">We couldn’t analyze the invitation. Please try again.</p>
+                    <p class="invite-error" role="alert">{{ __('We couldn’t analyze the invitation. Please try again.') }}</p>
                 @endisset
                 <div class="invite-actions">
                     <button class="invite-primary" type="submit">

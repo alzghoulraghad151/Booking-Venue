@@ -4,8 +4,8 @@
 @section('hide-layout-heading', '1')
 
 @section('content')
-    <x-admin.list-heading title="{{ __('Space Layouts') }}" description="Manage seating arrangements, capacities, and event types."
-        :action-url="route('owner.space-layouts.create')" action-label="Add space layout" />
+    <x-admin.list-heading title="{{ __('Space Layouts') }}" description="{{ __('Manage seating arrangements, capacities, and event types.') }}"
+        :action-url="route('owner.space-layouts.create')" action-label="{{ __('Add space layout') }}" />
     <div class="cv-data-list">
 
     <x-admin.table-filters :action="route('owner.space-layouts.index')">
@@ -15,9 +15,9 @@
                    value="{{ $search }}">
         </div>
         <div class="cv-field">
-            <label for="owner-space-layouts-index-space_id">Space</label>
+            <label for="owner-space-layouts-index-space_id">{{ __('Space') }}</label>
             <select id="owner-space-layouts-index-space_id" name="space_id">
-                <option value="">All spaces</option>
+                <option value="">{{ __('All spaces') }}</option>
 
                 @foreach ($spaces as $space)
                     <option value="{{ $space->id }}"
@@ -34,13 +34,13 @@
     @enderror
 
     <div class="admin-list-panel">
-        <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="Space Layouts table">
+        <div class="dashboard-table-wrap" tabindex="0" role="region" aria-label="{{ __('Space Layouts table') }}">
         <table class="dashboard-table cv-table-balanced cv-table-aligned" data-table-kind="owner-space-layouts-index">
             <colgroup><col style="width: 25%"><col style="width: 24%"><col style="width: 10%"><col style="width: 21%"><col style="width: 20%"></colgroup>
         <thead>
             <tr>
                 <th scope="col">{{ __('Layout Name') }}</th>
-                <th scope="col">Space</th>
+                <th scope="col">{{ __('Space') }}</th>
                 <th scope="col">{{ __('Capacity') }}</th>
                 <th scope="col">{{ __('Event Types') }}</th>
                 <th scope="col" class="admin-table-actions">{{ __('Actions') }}</th>
@@ -56,7 +56,7 @@
                     <td>{{ $layout->eventTypes->pluck('name')->join(', ') ?: 'No event types' }}</td>
                     <td class="admin-table-actions">
                         <div class="admin-table-action-group">
-                            <a class="admin-table-icon" href="{{ route('owner.space-layouts.show', ['id' => $layout->id]) }}" aria-label="View" title="View"><x-admin.table-action-icon name="view" /></a>
+                            <a class="admin-table-icon" href="{{ route('owner.space-layouts.show', ['id' => $layout->id]) }}" aria-label="{{ __('View') }}" title="{{ __('View') }}"><x-admin.table-action-icon name="view" /></a>
                         <a data-edit-dialog class="admin-table-icon" href="{{ route('owner.space-layouts.edit', ['id' => $layout->id]) }}" aria-label="{{ __('Edit') }}" title="{{ __('Edit') }}"><x-admin.table-action-icon name="edit" /></a>
 
                         <form data-delete-message="Delete this space layout?" data-delete-action="Delete" data-confirm-title="Delete this layout?" method="POST"
@@ -71,7 +71,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">No space layouts found.</td>
+                    <td colspan="5">{{ __('No space layouts found.') }}</td>
                 </tr>
             @endforelse
         </tbody>

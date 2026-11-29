@@ -56,7 +56,7 @@ class BookingReviewController extends Controller
             ]);
         }
 
-        return to_route('my-bookings.index')->with('success', 'Thank you, your review is published.');
+        return to_route('my-bookings.index')->with('success', __('Thank you, your review is published.'));
     }
 
     public function update(): never
@@ -74,6 +74,6 @@ class BookingReviewController extends Controller
         abort_unless($review, 404);
         $review->delete();
 
-        return to_route('my-bookings.index')->with('success', 'Your review was deleted.');
+        return to_route('my-bookings.index')->with('success', __('Your review was deleted.'));
     }
 }

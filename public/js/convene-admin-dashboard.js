@@ -43,11 +43,11 @@
     }
 
     function formatAmount(amount) {
-        return formatWholeAmount(amount) + ' JOD';
+        return formatWholeAmount(amount) + ' ' + window.conveneTranslate('JOD');
     }
 
     function venueCount(total) {
-        return formatter.format(total) + (Number(total) === 1 ? ' venue' : ' venues');
+        return window.conveneTranslate(Number(total) === 1 ? ':count venue' : ':count venues', { count: formatter.format(total) });
     }
 
     function updateFinancials(name, totals, range) {
@@ -66,9 +66,9 @@
         unassignedAmount.textContent = formatAmount(range.unassignedTotal);
 
         const daily = range.bucketSize === 1;
-        chartTitle.textContent = daily ? 'Daily ' + financialLabel : financialLabel + ' by Date';
+        chartTitle.textContent = window.conveneTranslate(daily ? 'Daily :label' : ':label by Date', { label: financialLabel });
         groupingNote.hidden = daily;
-        chart.setAttribute('aria-label', daily ? 'Daily ' + financialNoun + ' in JOD, Jordan time' : financialLabel + ' in JOD by five-day group, Jordan time');
+        chart.setAttribute('aria-label', window.conveneTranslate(daily ? 'Daily :label in JOD, Jordan time' : ':label in JOD by five-day group, Jordan time', { label: daily ? financialNoun : financialLabel }));
         chart.style.setProperty('--revenue-columns', totals.current.length);
         const axisMaximum = totals.axisTicks[0];
         axisLabels.forEach((label, index) => {
@@ -90,14 +90,14 @@
             previousBar.style.setProperty('--bar-height', Math.max(0, (previous?.amount ?? 0) / axisMaximum * 100) + '%');
             element.querySelector('[data-revenue-day-label]').textContent = current.label;
             element.querySelector('[data-revenue-tooltip="current"]').textContent = current.date + ' · ' + currentAmount;
-            element.querySelector('[data-revenue-tooltip="previous"]').textContent = previous ? previous.date + ' · ' + previousAmount : 'No matching dates in prior period';
-            element.setAttribute('aria-label', current.date + ', ' + currentAmount + '. ' + (previous ? previous.date + ', ' + previousAmount + '.' : 'No matching dates in prior period.'));
+            element.querySelector('[data-revenue-tooltip="previous"]').textContent = previous ? previous.date + ' · ' + previousAmount : window.conveneTranslate('No matching dates in prior period.');
+            element.setAttribute('aria-label', current.date + ', ' + currentAmount + '. ' + (previous ? previous.date + ', ' + previousAmount + '.' : window.conveneTranslate('No matching dates in prior period.')));
         });
     }
 
     function selectRegion(code) {
         const selected = regions.find(region => region.dataset.region === code);
-        const name = selected?.dataset.name ?? 'All governorates';
+        const name = selected?.dataset.name ?? window.conveneTranslate('All governorates');
         const range = financialData[rangeSelect.value];
 
         for (const region of regions) {
@@ -105,7 +105,7 @@
             const { name, total, pending, region: regionCode } = region.dataset;
             const amount = range.regions[regionCode].currentTotal;
             region.dataset.hasAmount = String(amount !== 0);
-            region.setAttribute('aria-label', name + ', ' + venueCount(total) + ', ' + formatter.format(pending) + ' awaiting review, '
+            region.setAttribute('aria-label', name + ', ' + venueCount(total) + ', ' + window.conveneTranslate(':count awaiting review', { count: formatter.format(pending) }) + ', '
                 + formatAmount(amount) + ' ' + financialNoun + ' · ' + range.label);
         }
 
@@ -113,7 +113,7 @@
         summaryName.textContent = name;
 
         const counts = selected?.dataset ?? summary.dataset;
-        summaryCount.textContent = venueCount(counts.total) + ' · ' + formatter.format(counts.pending) + ' awaiting review';
+        summaryCount.textContent = venueCount(counts.total) + ' · ' + window.conveneTranslate(':count awaiting review', { count: formatter.format(counts.pending) });
         updateFinancials(name, selected ? range.regions[code] : range.overall, range);
     }
 
