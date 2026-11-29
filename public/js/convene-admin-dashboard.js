@@ -171,7 +171,7 @@
         row,
         position,
         values: [
-            table.dataset.firstColumn === 'text' ? row.cells[0].textContent.trim() : Number(row.cells[0].textContent),
+            Number(row.cells[0].textContent),
             row.cells[1].textContent.trim(),
             Number(row.dataset.requestedAt),
             row.cells[3].textContent.trim(),
