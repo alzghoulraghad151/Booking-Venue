@@ -86,14 +86,55 @@
 .bc-field--date { grid-column: 1 / -1; }
 .bc-field label { color: var(--cv-ink2); font-size: 13px; font-weight: 600; }
 /* Colours and states (hover, focus, disabled, error) come from convene-detail-pages.css. */
-.bc .bc-field input {
+.bc .bc-field > input {
     width: 100%;
     padding: 12px 16px;
     font-size: 16px;
     font-variant-numeric: tabular-nums;
 }
-.convene-site #site-content .bc .bc-field input { min-height: 52px; }
+.convene-site #site-content .bc .bc-field > input { min-height: 52px; }
 .bc-field-error { color: var(--cv-red); font-size: 13px; font-weight: 600; }
+
+.bc-time { min-width: 0; }
+.bc-time [data-time-picker] { position: relative; }
+.bc-time__trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    width: 100%; min-height: 52px; padding: 12px 16px;
+    border: 1px solid var(--cv-line-strong); border-radius: 12px;
+    background: #fff; color: var(--cv-navy); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.bc-time__trigger[aria-expanded="true"], .bc-time__trigger:hover { border-color: var(--cv-navy); }
+.bc-time__trigger[aria-invalid="true"] { border-color: var(--cv-red); }
+.bc-time__panel {
+    position: absolute; z-index: 5; inset-block-start: calc(100% + 6px); inset-inline-start: 0;
+    display: grid; gap: 12px; width: min(15rem, calc(100vw - 4rem)); padding: 12px;
+    border: 1px solid var(--cv-line); border-radius: 16px; background: #fff;
+    box-shadow: 0 14px 32px rgba(14, 31, 56, .16);
+}
+.bc-time:last-child .bc-time__panel { inset-inline: auto 0; }
+.bc-time__columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.bc-time__unit { min-width: 0; margin: 0; padding: 0; border: 0; }
+.bc-time__unit legend { width: 100%; margin-bottom: 5px; color: var(--cv-mute); font-size: 13px; text-align: center; }
+.bc-time__choices {
+    position: relative; max-height: min(11rem, 32vh); overflow: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; padding: 3px; border: 1px solid var(--cv-line); border-radius: 10px;
+}
+.bc-time__choices label { position: relative; display: block; cursor: pointer; }
+.bc-time__choices span {
+    display: grid; min-height: 36px; place-items: center; border-radius: 7px;
+    color: var(--cv-navy); font-size: 15px; font-variant-numeric: tabular-nums;
+}
+.bc-time__choices label:hover span { background: var(--cv-tint); }
+.bc-time__choices input:checked + span { background: var(--cv-navy); color: #fff; }
+.bc-time__apply {
+    min-height: 40px; padding: 6px 12px; border: 0; border-radius: 999px;
+    background: var(--cv-navy); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.bc-time__apply:hover { background: var(--cv-red); }
+.bc-time__trigger:focus-visible, .bc-time__apply:focus-visible, .bc-time__choices input:focus-visible + span {
+    outline: 2px solid var(--cv-red); outline-offset: 2px;
+}
+.bc-time__choices input:focus-visible + span { outline-offset: -2px; }
 
 /* Price summary */
 .bc-pricing { background: linear-gradient(180deg, #FFFFFF 0%, var(--cv-tint) 100%); }

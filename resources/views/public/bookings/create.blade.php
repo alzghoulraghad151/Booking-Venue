@@ -96,17 +96,9 @@
                             @error('date') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
                         </div>
 
-                        <div class="bc-field">
-                            <label for="start_time">{{ __('Start time') }}</label>
-                            <input id="start_time" name="start_time" type="time" step="60" value="{{ old('start_time', $bookingPrefill['start_time'] ?? '') }}" required @error('start_time') aria-invalid="true" @enderror>
-                            @error('start_time') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
-                        </div>
-
-                        <div class="bc-field">
-                            <label for="end_time">{{ __('End time') }}</label>
-                            <input id="end_time" name="end_time" type="time" step="60" value="{{ old('end_time', $bookingPrefill['end_time'] ?? '') }}" required @error('end_time') aria-invalid="true" @enderror>
-                            @error('end_time') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
-                        </div>
+                        @foreach (['start_time' => 'Start time', 'end_time' => 'End time'] as $field => $label)
+                            @include('public.bookings.time-field', ['field' => $field, 'label' => $label, 'value' => old($field, $bookingPrefill[$field] ?? '')])
+                        @endforeach
                     </div>
                 </section>
 
@@ -225,6 +217,7 @@
                 </section>
             </aside>
         </form>
+        <form id="bc-time-controls" hidden></form>
     </div>
 
     {{-- Phone: total + confirm stay in reach. Submits the same form. --}}
@@ -237,5 +230,6 @@
 
 @push('scripts')
     <script src="{{ asset('js/convene-datepicker.js') }}?v={{ @filemtime(public_path('js/convene-datepicker.js')) }}"></script>
+    <script src="{{ asset('js/convene-timepicker.js') }}?v={{ @filemtime(public_path('js/convene-timepicker.js')) }}" defer></script>
     <script src="{{ asset('js/booking-confirm.js') }}?v={{ @filemtime(public_path('js/booking-confirm.js')) }}"></script>
 @endpush
