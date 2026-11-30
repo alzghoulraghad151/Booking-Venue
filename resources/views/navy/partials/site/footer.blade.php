@@ -33,7 +33,7 @@
                 <p>{{ __('Business venues across Jordan: conference halls, workshop rooms and event spaces, booked in minutes.') }}</p>
             </section>
 
-            <nav class="nft-col" aria-labelledby="nft-explore">
+            <nav class="nft-col nft-col--explore" aria-labelledby="nft-explore">
                 <h3 id="nft-explore">{{ __('Explore') }}</h3>
                 <ul>
                     @foreach ($footerCities as $city)
