@@ -27,7 +27,7 @@ class AdminUserIndexRequest extends FormRequest
 
             'role' => ['nullable', 'in:organizer,venue_owner,admin'],
 
-            'status' => ['nullable', 'in:active,suspended'],
+            'status' => ['nullable', 'in:pending,active,suspended'],
 
             'sort' => ['nullable', 'in:name,email,role,status,created_at'],
 

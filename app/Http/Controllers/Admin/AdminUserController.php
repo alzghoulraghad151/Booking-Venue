@@ -78,7 +78,13 @@ class AdminUserController extends Controller
             ->paginate(6)
             ->withQueryString();
 
-        return view('admin.users.index', compact('users', 'filters'));
+        // Owners who signed up themselves and are waiting for approval.
+        $pendingOwners = User::query()
+            ->where('role', 'venue_owner')
+            ->where('status', 'pending')
+            ->count();
+
+        return view('admin.users.index', compact('users', 'filters', 'pendingOwners'));
     }
 
     public function create(): View
@@ -158,11 +164,17 @@ class AdminUserController extends Controller
             'You cannot suspend your own account.'
         );
 
+        $wasPending = $user->status === 'pending';
+
         $user->status = $status;
         $user->save();
 
-        return redirect()
-            ->route('admin.users.index')
-            ->with('success', 'User status updated successfully.');
+        $message = match (true) {
+            $wasPending && $status === 'active' => 'Owner account approved. They can now sign in.',
+            $wasPending => 'Owner request rejected. The account stays suspended.',
+            default => 'User status updated successfully.',
+        };
+
+        return back()->with('success', $message);
     }
 }

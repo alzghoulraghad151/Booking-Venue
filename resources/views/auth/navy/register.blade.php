@@ -7,7 +7,7 @@
      the first error opens. --}}
 @php
     $step2Fields = ['password', 'password_confirmation'];
-    $firstError = collect(['name', 'email', 'phone', 'password', 'password_confirmation'])->first(fn ($f) => $errors->has($f));
+    $firstError = collect(['account_type', 'name', 'email', 'phone', 'password', 'password_confirmation'])->first(fn ($f) => $errors->has($f));
     $startStep = $firstError && in_array($firstError, $step2Fields, true) ? 2 : 1;
 @endphp
 
@@ -23,6 +23,23 @@
 
         <fieldset class="nau-step" data-step="1" @if ($startStep !== 1) hidden @endif>
             <legend class="nau-sr">{{ __('Your details') }}</legend>
+
+            @php($accountType = old('account_type', request('as') === 'owner' ? 'venue_owner' : 'organizer'))
+            <div class="nau-field @error('account_type') has-error @enderror" role="radiogroup" aria-labelledby="account-type-label">
+                <span class="nau-choice-label" id="account-type-label">{{ __('I want to') }}</span>
+                <div class="nau-choices">
+                    <label class="nau-choice">
+                        <input type="radio" name="account_type" value="organizer" @checked($accountType === 'organizer')>
+                        <span><i data-lucide="calendar-check"></i> {{ __('Book a venue') }}</span>
+                    </label>
+                    <label class="nau-choice">
+                        <input type="radio" name="account_type" value="venue_owner" @checked($accountType === 'venue_owner')>
+                        <span><i data-lucide="building-2"></i> {{ __('List my venue') }}</span>
+                    </label>
+                </div>
+                <p class="nau-hint">{{ __('Venue owner accounts are reviewed by our team before you can sign in.') }}</p>
+                <p class="nau-error" role="alert" @error('account_type') @else hidden @enderror>@error('account_type'){{ $message }}@enderror</p>
+            </div>
 
             <div class="nau-field @error('name') has-error @enderror">
                 <label for="name">{{ __('Full name') }}</label>

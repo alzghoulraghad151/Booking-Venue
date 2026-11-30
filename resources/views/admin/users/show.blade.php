@@ -29,6 +29,21 @@
             <a class="admin-button admin-button--outline" href="{{ route('admin.users.index') }}">
                 {{ __('Back to Users') }}
             </a>
+            @if ($user->status === 'pending')
+                {{-- Owner sign-up waiting for approval. --}}
+                <form action="{{ route('admin.users.status', $user) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status" value="active">
+                    <button class="admin-button admin-button--primary" type="submit">{{ __('Approve owner') }}</button>
+                </form>
+                <form action="{{ route('admin.users.status', $user) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status" value="suspended">
+                    <button class="admin-button admin-button--danger" type="submit">{{ __('Reject') }}</button>
+                </form>
+            @endif
             <a data-edit-dialog class="admin-button admin-button--primary" href="{{ route('admin.users.edit', $user) }}">{{ __('Edit user') }}</a>
             <form data-delete-message="Move this user to trash? They will be hidden from active user lists." data-delete-action="Move to trash" action="{{ route('admin.users.destroy', $user) }}" method="POST"
                 data-confirm-title="Move this user to trash?" data-confirm="{{ __('They will be hidden from the active user lists.') }}" data-confirm-button="Move to trash">

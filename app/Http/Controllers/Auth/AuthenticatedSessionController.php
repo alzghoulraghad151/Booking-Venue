@@ -29,6 +29,14 @@ class AuthenticatedSessionController extends Controller
     ]);
 
     if (!Auth::attempt($credentials + ['status' => 'active'])) {
+        // Correct password but the owner account is not approved yet: tell them to wait.
+        // Auth::validate only checks the password, it does not sign the user in.
+        if (Auth::validate($credentials + ['status' => 'pending'])) {
+            throw ValidationException::withMessages([
+                'email' => 'Your venue owner account is waiting for admin approval. You can sign in once it is approved.',
+            ]);
+        }
+
         throw ValidationException::withMessages([
             'email' => 'The provided credentials do not match our records.',
         ]);

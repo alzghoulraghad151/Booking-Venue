@@ -12,6 +12,13 @@
         <p role="status">{{ __(session('success')) }}</p>
     @endif
 
+    @if ($pendingOwners > 0 && $filters['status'] !== 'pending')
+        <p role="status" class="admin-pending-owners">
+            {{ trans_choice(':count venue owner is waiting for approval.|:count venue owners are waiting for approval.', $pendingOwners, ['count' => $pendingOwners]) }}
+            <a href="{{ route('admin.users.index', ['role' => 'venue_owner', 'status' => 'pending']) }}">{{ __('Review requests') }}</a>
+        </p>
+    @endif
+
     <div class="admin-users-toolbar">
         <x-admin.table-filters :action="route('admin.users.index')">
         <div class="cv-field cv-field--search">
@@ -37,6 +44,9 @@
             <label for="admin-users-index-status">{{ __('Status') }}</label>
             <select id="admin-users-index-status" name="status" aria-label="{{ __('Status') }}">
                 <option value="">{{ __('All Statuses') }}</option>
+                <option value="pending" @selected($filters['status'] === 'pending')>
+                    {{ __('Pending') }}
+                </option>
                 <option value="active" @selected($filters['status'] === 'active')>
                     {{ __('Active') }}
                 </option>
@@ -79,7 +89,27 @@
                             <a data-edit-dialog class="admin-table-icon" href="{{ route('admin.users.edit', $user) }}" aria-label="Edit {{ $user->name }}" title="{{ __('Edit') }}">
                                 <x-admin.table-action-icon name="edit" />
                             </a>
-                            @if (auth()->id() !== $user->id && Route::has('admin.users.status'))
+                            @if ($user->status === 'pending' && Route::has('admin.users.status'))
+                                {{-- Owner sign-up waiting for approval: approve or reject. --}}
+                                <form action="{{ route('admin.users.status', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="active">
+                                    <button class="admin-button admin-table-icon" type="submit"
+                                            aria-label="{{ __('Approve') }} {{ $user->name }}" title="{{ __('Approve') }}">
+                                        <x-admin.table-action-icon name="activate" />
+                                    </button>
+                                </form>
+                                <form action="{{ route('admin.users.status', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="suspended">
+                                    <button class="admin-button admin-table-icon admin-table-icon--danger" type="submit"
+                                            aria-label="{{ __('Reject') }} {{ $user->name }}" title="{{ __('Reject') }}">
+                                        <x-admin.table-action-icon name="suspend" />
+                                    </button>
+                                </form>
+                            @elseif (auth()->id() !== $user->id && Route::has('admin.users.status'))
                                 <form action="{{ route('admin.users.status', $user) }}" method="POST">
                                     @csrf
                                     @method('PATCH')
