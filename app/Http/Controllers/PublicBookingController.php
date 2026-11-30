@@ -4,17 +4,30 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\PublicBookingDetailsRequest;
 use App\Models\Booking;
-use App\Models\BookingDetail;
 use App\Models\Space;
+use App\Services\AvailabilityService;
 use App\Services\BookingPriceCalculator;
 use Carbon\CarbonImmutable;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class PublicBookingController extends Controller
 {
+    public function availability(Request $request, Space $space, AvailabilityService $availability): JsonResponse
+    {
+        abort_unless($space->isBookable(), 404);
+        $date = $request->validate(['date' => 'required|date_format:Y-m-d'])['date'];
+        $day = CarbonImmutable::createFromFormat('!Y-m-d', $date, PublicBookingDetailsRequest::TIMEZONE);
+
+        return response()->json(['booked' => $availability->bookedMinutes($space->getKey(), $day)])
+            ->header('Cache-Control', 'no-store');
+    }
+
   
     public function create(PublicBookingDetailsRequest $request, Space $space): View
     {
@@ -40,7 +53,12 @@ class PublicBookingController extends Controller
         ]);
     }
 
-    public function store(PublicBookingDetailsRequest $request, Space $space, BookingPriceCalculator $calculator): RedirectResponse
+    public function store(
+        PublicBookingDetailsRequest $request,
+        Space $space,
+        BookingPriceCalculator $calculator,
+        AvailabilityService $availability,
+    ): RedirectResponse
     {
         $selection = $request->resolved();
         $space = $selection['space'];
@@ -56,15 +74,17 @@ class PublicBookingController extends Controller
      
         $price = $calculator->calculate($space, $package, $start, $end);
 
-       
-        $overlapsConfirmed = BookingDetail::query()
-            ->where('space_id', $space->getKey())
-            ->where('start_at', '<', $end)
-            ->where('end_at', '>', $start)
-            ->whereHas('booking', fn ($booking) => $booking->where('status', 'confirmed'))
-            ->exists();
+        DB::transaction(function () use ($request, $space, $layout, $eventType, $package, $guestCount, $start, $end, $price, $availability): void {
+            Space::query()->lockForUpdate()->findOrFail($space->getKey());
 
-        DB::transaction(function () use ($request, $space, $layout, $eventType, $package, $guestCount, $start, $end, $price): void {
+            if ($availability->hasConfirmedOverlap($space->getKey(), $start, $end)) {
+                throw ValidationException::withMessages([
+                    'start_time' => __('This space is already booked during that time. Choose a different time.'),
+                ])->redirectTo(route('bookings.create', ['space' => $space] + $request->safe()->only([
+                    'event_type_id', 'space_layout_id', 'package_id',
+                ])));
+            }
+
             $booking = Booking::query()->create([
                 'customer_id' => $request->user()->getKey(),
                 'venue_id' => $space->venue_id,
@@ -85,17 +105,10 @@ class PublicBookingController extends Controller
                 'commission_rate' => $price['commission_rate'],
                 'commission_amount' => $price['commission_amount'],
             ]);
-        });
+        }, 3);
 
-       
-        $redirect = redirect()->route('my-bookings.index')
+        return redirect()->route('my-bookings.index')
             ->with('success', __('Your booking request was sent. The venue owner will review it.'));
-
-        if ($overlapsConfirmed) {
-            $redirect->with('warning', __('This time overlaps an already confirmed booking, so the owner may reject your request.'));
-        }
-
-        return $redirect;
     }
 
    

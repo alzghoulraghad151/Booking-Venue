@@ -39,17 +39,7 @@ class PublicBookingDetailsRequest extends FormRequest
     {
         /** @var Space|null $space */
         $space = $this->route('space');
-        $venue = $space?->venue; // null when the venue is soft-deleted
-
-        abort_unless(
-            $space
-            && $venue
-            && $venue->status === 'approved'
-            && $venue->is_active_by_owner
-            && $space->status === 'active'
-            && ! $space->catalog_preview,
-            404
-        );
+        abort_unless($space?->isBookable(), 404);
     }
 
     public function rules(): array

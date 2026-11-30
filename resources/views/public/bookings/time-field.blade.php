@@ -6,7 +6,8 @@
     <div data-time-picker hidden>
         <button class="bc-time__trigger" id="{{ $field }}_trigger" type="button" data-time-trigger
                 aria-labelledby="{{ $field }}_label {{ $field }}_display" aria-controls="{{ $field }}_picker" aria-expanded="false"
-                @error($field) aria-invalid="true" aria-describedby="{{ $field }}_error" @enderror>
+                aria-describedby="booking-availability{{ $errors->has($field) ? ' '.$field.'_error' : '' }}"
+                @error($field) aria-invalid="true" @enderror>
             <bdi id="{{ $field }}_display" dir="ltr" data-time-display>--:--</bdi>
             <span aria-hidden="true">@include('public.spaces.partials.icon', ['name' => 'clock'])</span>
         </button>

@@ -25,6 +25,14 @@ class Space extends Model
         return ['catalog_preview' => 'boolean'];
     }
 
+    public function isBookable(): bool
+    {
+        return $this->status === 'active'
+            && ! $this->catalog_preview
+            && $this->venue?->status === 'approved'
+            && $this->venue->is_active_by_owner;
+    }
+
     public function scopeVisibleInCatalog(Builder $query): Builder
     {
         return $query->where(fn (Builder $visible) => $visible

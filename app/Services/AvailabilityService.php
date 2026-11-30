@@ -5,11 +5,47 @@ namespace App\Services;
 use App\Models\Booking;
 use App\Models\BookingDetail;
 use App\Models\Space;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
 
 
 class AvailabilityService
 {
+    public function hasConfirmedOverlap(int $spaceId, CarbonInterface $start, CarbonInterface $end, ?int $exceptBookingId = null): bool
+    {
+        return $this->confirmedOverlaps($spaceId, $start, $end)
+            ->when($exceptBookingId !== null, fn ($query) => $query->where('bookings.id', '!=', $exceptBookingId))
+            // A locking read sees confirmations committed while waiting for the space lock.
+            ->sharedLock()
+            ->first(['booking_details.id']) !== null;
+    }
+
+    public function bookedMinutes(int $spaceId, CarbonInterface $day): array
+    {
+        $start = $day->getTimestamp();
+        $end = $day->copy()->addDay();
+
+        return $this->confirmedOverlaps($spaceId, $day, $end)
+            ->orderBy('booking_details.start_at')
+            ->get(['booking_details.start_at', 'booking_details.end_at'])
+            ->map(fn (BookingDetail $detail) => [
+                max(0, (int) floor(($detail->start_at->getTimestamp() - $start) / 60)),
+                min(1440, (int) ceil(($detail->end_at->getTimestamp() - $start) / 60)),
+            ])
+            ->all();
+    }
+
+    private function confirmedOverlaps(int $spaceId, CarbonInterface $start, CarbonInterface $end): Builder
+    {
+        return BookingDetail::query()
+            ->join('bookings', 'bookings.id', '=', 'booking_details.booking_id')
+            ->where('booking_details.space_id', $spaceId)
+            ->where('booking_details.start_at', '<', $end->copy()->utc())
+            ->where('booking_details.end_at', '>', $start->copy()->utc())
+            ->where('bookings.status', 'confirmed');
+    }
+
     public function confirm(int $bookingId, int $ownerId): ?string
     {
         return DB::transaction(function () use ($bookingId, $ownerId): ?string {
@@ -36,6 +72,7 @@ class AvailabilityService
            
             Space::query()
                 ->whereIn('id', $booking->details->pluck('space_id')->unique())
+                ->orderBy('id')
                 ->lockForUpdate()
                 ->get();
 
@@ -50,7 +87,7 @@ class AvailabilityService
             $booking->update(['status' => 'confirmed']);
 
             return null;
-        });
+        }, 3);
     }
 
     private function validateDetail(Booking $booking, BookingDetail $detail): ?string
@@ -108,15 +145,7 @@ class AvailabilityService
             }
         }
 
-        $conflict = BookingDetail::query()
-            ->where('space_id', $detail->space_id)
-            ->where('booking_id', '!=', $booking->getKey())
-            ->where('start_at', '<', $detail->end_at)
-            ->where('end_at', '>', $detail->start_at)
-            ->whereHas('booking', fn ($query) => $query->where('status', 'confirmed'))
-            ->exists();
-
-        if ($conflict) {
+        if ($this->hasConfirmedOverlap($detail->space_id, $detail->start_at, $detail->end_at, $booking->getKey())) {
             return "{$name} is already booked (confirmed) for the requested time.";
         }
 
