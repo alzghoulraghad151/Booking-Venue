@@ -43,22 +43,29 @@
     border-block: 1px solid var(--hair);
     margin-block-end: 12px;
 }
-.nbl-tabs__inner { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 12px; }
+.nbl-tabs__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
+.nbl-filters, .nbl-sort { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nbl-sort { margin: 0; color: var(--navy); font-size: 14px; }
+.nbl-sort select {
+    min-width: 0; max-width: 100%; min-height: 44px; padding-inline: 12px;
+    border: 1px solid var(--hair); border-radius: 8px; background: var(--ivory);
+    color: var(--navy); font: inherit;
+}
 .nbl-tab {
     flex: none; display: inline-flex; align-items: center; gap: 8px;
     min-height: 44px; padding: 0 16px;
     border: 1px solid var(--hair); border-radius: 999px; background: transparent;
-    color: var(--navy); font: 500 14px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer;
+    color: var(--navy); font: 500 14px 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; text-decoration: none;
     transition: background .25s, color .25s, border-color .25s;
 }
 .nbl-tab:hover { border-color: rgba(14, 31, 56, 0.35); }
-.nbl-tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
+.nbl-tab[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: var(--ivory); }
 .nbl-tab__count {
     min-width: 22px; padding: 1px 7px; border-radius: 999px;
     background: rgba(14, 31, 56, 0.08); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center;
 }
-.nbl-tab[aria-selected="true"] .nbl-tab__count { background: rgba(247, 245, 240, 0.18); }
-.nbl-tab:focus-visible, .nbl-icon:focus-visible, .nbl-star:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+.nbl-tab[aria-current="page"] .nbl-tab__count { background: rgba(247, 245, 240, 0.18); }
+.nbl-tab:focus-visible, .nbl-sort select:focus-visible, .nbl-icon:focus-visible, .nbl-star:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
 /* ---------- Flash messages ---------- */
 .nbl-flash { display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 10px 0; color: var(--navy); font-size: 14px; border-bottom: 1px solid var(--hair); }

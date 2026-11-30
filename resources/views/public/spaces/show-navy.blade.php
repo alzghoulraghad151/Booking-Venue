@@ -22,6 +22,7 @@
 
     $selectedLayoutId = (string) old('space_layout_id', request()->query('space_layout_id', $layouts->first()?->id));
     $selectedPackageId = (string) old('package_id', '');
+    $selectedEventTypeId = old('event_type_id', request()->query('event_type_id'));
     $viewer = auth()->user();
     $canStartBooking = $viewer === null || ($viewer->role === 'organizer' && $viewer->status === 'active');
 
@@ -545,10 +546,10 @@
 
                         <div class="sd-book__field">
                             <label for="event_type_id">{{ __('Event type') }}</label>
-                            <select id="event_type_id" name="event_type_id" required data-event-type>
-                                <option value="">{{ __('Select an event type') }}</option>
+                            <select id="event_type_id" name="event_type_id" required data-event-type @disabled($eventTypes->isEmpty())>
+                                <option value="">{{ __($eventTypes->isEmpty() ? 'No event types available.' : 'Select an event type') }}</option>
                                 @foreach ($eventTypes as $eventType)
-                                    <option value="{{ $eventType->id }}" @selected((string) old('event_type_id', request()->query('event_type_id')) === (string) $eventType->id)>{{ __($eventType->name) }}</option>
+                                    <option value="{{ $eventType->id }}" @selected(is_scalar($selectedEventTypeId) && (string) $selectedEventTypeId === (string) $eventType->id)>{{ __($eventType->name) }}</option>
                                 @endforeach
                             </select>
                             @error('event_type_id') <p class="sd-alert" role="alert">{{ $message }}</p> @enderror

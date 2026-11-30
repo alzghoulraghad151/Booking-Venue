@@ -1,5 +1,5 @@
 /* Convene · My bookings ledger
-   Instant filtering, a details dialog per row, inline star rating,
+   A details dialog per row, inline star rating,
    confirmations and .ics downloads. */
 (() => {
     const root = document.querySelector('[data-ledger]');
@@ -9,52 +9,6 @@
     icons();
 
     const rows = [...root.querySelectorAll('.nbl-row')];
-    const tabs = [...root.querySelectorAll('[data-filter]')];
-    const empty = root.querySelector('[data-empty]');
-    const emptyText = root.querySelector('[data-empty-text]');
-    const labels = { all: 'No bookings yet.', pending: 'No pending bookings.', confirmed: 'No confirmed bookings.', completed: 'No completed bookings yet.', cancelled: 'No cancelled bookings.' };
-
-    /* ---------- Filters ---------- */
-    function counts() {
-        const c = { all: rows.length, pending: 0, confirmed: 0, completed: 0, cancelled: 0 };
-        rows.forEach((r) => { c[r.dataset.group] = (c[r.dataset.group] || 0) + 1; });
-        Object.entries(c).forEach(([k, v]) => {
-            const el = root.querySelector(`[data-count="${k}"]`);
-            if (el) el.textContent = v;
-        });
-    }
-
-    function applyFilter(key) {
-        let visible = 0;
-        rows.forEach((r) => {
-            const show = key === 'all' || r.dataset.group === key;
-            r.hidden = !show;
-            if (show) visible++;
-        });
-        tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.filter === key)));
-        if (empty) {
-            empty.hidden = visible > 0;
-            if (emptyText) emptyText.textContent = labels[key] || labels.all;
-        }
-        try { sessionStorage.setItem('convene-bookings-filter', key); } catch { /* ignore */ }
-    }
-
-    tabs.forEach((t) => t.addEventListener('click', () => applyFilter(t.dataset.filter)));
-    root.querySelector('[role="tablist"]')?.addEventListener('keydown', (e) => {
-        if (!['ArrowRight', 'ArrowLeft'].includes(e.key)) return;
-        const i = tabs.indexOf(document.activeElement);
-        if (i < 0) return;
-        const rtl = document.documentElement.dir === 'rtl';
-        const step = (e.key === 'ArrowRight') !== rtl ? 1 : -1;
-        const next = tabs[(i + step + tabs.length) % tabs.length];
-        next.focus();
-        next.click();
-    });
-
-    counts();
-    let saved = 'all';
-    try { saved = sessionStorage.getItem('convene-bookings-filter') || 'all'; } catch { /* ignore */ }
-    applyFilter(tabs.some((t) => t.dataset.filter === saved) ? saved : 'all');
 
     /* ---------- Details dialog ---------- */
     const dialog = root.querySelector('[data-dialog]');

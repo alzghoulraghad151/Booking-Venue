@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\EventType;
 use App\Models\Package;
 use App\Models\Review;
 use App\Models\Space;
@@ -35,18 +34,20 @@ class PublicSpaceDetailsController extends Controller
             ->orderBy('id')
             ->get();
 
-        $eventTypes = EventType::query()
-            ->orderBy('name')
-            ->get(['id', 'name']);
+        $eventTypes = $layouts->flatMap(fn ($layout) => $layout->eventTypes)
+            ->unique('id')
+            ->sortBy('name')
+            ->values();
+        $eventTypeIds = $eventTypes->pluck('id');
 
         // Packages belong to the owner; a package applies to this space when one of
         // its items points at the space. Items without a space are included services.
         $packages = Package::query()
-            ->with(['items', 'eventTypes'])
+            ->with('items')
             ->where('is_active', true)
             ->where('owner_id', $venue->owner_id)
             ->whereHas('items', fn ($items) => $items->where('space_id', $space->getKey()))
-            ->whereHas('eventTypes')
+            ->withWhereHas('eventTypes', fn ($types) => $types->whereIn('event_types.id', $eventTypeIds))
             ->orderBy('price')
             ->orderBy('id')
             ->get();
