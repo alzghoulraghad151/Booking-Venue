@@ -51,6 +51,8 @@ Route::prefix('owner')
 
 Route::middleware(['auth', 'organizer'])->group(function () {
 
+    Route::get('/spaces/{space}/book/availability', [PublicBookingController::class, 'availability'])
+        ->name('bookings.availability');
     Route::get('/spaces/{space}/book', [PublicBookingController::class, 'create'])
         ->name('bookings.create');
 

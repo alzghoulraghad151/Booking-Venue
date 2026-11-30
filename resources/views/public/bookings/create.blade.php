@@ -68,6 +68,7 @@
               data-package-price="{{ $package?->price ?? 0 }}"
               data-has-package="{{ $package ? 1 : 0 }}"
               data-included-hours="{{ $includedHours }}"
+              data-availability-url="{{ route('bookings.availability', $space) }}"
               novalidate>
             @csrf
 
@@ -94,6 +95,8 @@
                             <label for="date">{{ __('Date') }}</label>
                             <input id="date" name="date" type="date" min="{{ $minDate }}" data-datepicker data-today="{{ $minDate }}" value="{{ old('date', $bookingPrefill['date'] ?? '') }}" required @error('date') aria-invalid="true" @enderror>
                             @error('date') <p class="bc-field-error" role="alert">{{ $message }}</p> @enderror
+                            <p class="bc-availability" id="booking-availability" data-availability-status role="status" dir="auto" hidden></p>
+                            <button class="bc-availability-retry" type="button" data-availability-retry hidden>{{ __('Retry') }}</button>
                         </div>
 
                         @foreach (['start_time' => 'Start time', 'end_time' => 'End time'] as $field => $label)

@@ -94,6 +94,8 @@
 }
 .convene-site #site-content .bc .bc-field > input { min-height: 52px; }
 .bc-field-error { color: var(--cv-red); font-size: 13px; font-weight: 600; }
+.bc-availability { margin: 0; color: var(--cv-ink2); font-size: 13px; }
+.bc-availability-retry { justify-self: start; }
 
 .bc-time { min-width: 0; }
 .bc-time [data-time-picker] { position: relative; }
@@ -126,6 +128,10 @@
 }
 .bc-time__choices label:hover span { background: var(--cv-tint); }
 .bc-time__choices input:checked + span { background: var(--cv-navy); color: #fff; }
+.bc-time__choices input:disabled + span {
+    background: transparent; color: var(--cv-mute); text-decoration: line-through; cursor: not-allowed;
+}
+.bc-time__trigger:disabled { cursor: not-allowed; opacity: .6; }
 .bc-time__apply {
     min-height: 40px; padding: 6px 12px; border: 0; border-radius: 999px;
     background: var(--cv-navy); color: #fff; font: inherit; font-weight: 600; cursor: pointer;
