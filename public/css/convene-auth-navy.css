@@ -76,3 +76,18 @@ html[dir="rtl"] .convene-site #site-content .nau-input input { padding: 0 44px 0
     .nau-rules { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .nau-progress span { transition: none; } }
+
+/* Account type choice on sign up (book a venue / list my venue) */
+.nau-choice-label { font-size: 13.5px; font-weight: 600; }
+.nau-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nau-choice { position: relative; cursor: pointer; }
+.nau-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.nau-choice span {
+    display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 8px 12px;
+    border: 1px solid rgba(14, 31, 56, 0.2); border-radius: 14px; font-size: 14.5px; font-weight: 600; text-align: center;
+    transition: border-color .2s, background .2s;
+}
+.nau-choice input:checked + span { border-color: #0E1F38; background: rgba(14, 31, 56, 0.06); box-shadow: inset 0 0 0 1px #0E1F38; }
+.nau-choice input:focus-visible + span { outline: 2px solid #8A1F2C; outline-offset: 2px; }
+.nau-hint { margin: 0; color: rgba(14, 31, 56, 0.6); font-size: 12.5px; line-height: 1.5; }
+@media (max-width: 380px) { .nau-choices { grid-template-columns: 1fr; } }

@@ -1093,5 +1093,17 @@
     "Delete this image?": "هل تريد حذف هذه الصورة؟",
     "Viewing only": "للاستعراض فقط",
     "Confirm rates and availability with the venue.": "تأكّد من السعر والتوفّر مع إدارة المكان.",
-    "Capacity to be confirmed": "السعة بحاجة إلى تأكيد"
+    "Capacity to be confirmed": "السعة بحاجة إلى تأكيد",
+    "I want to": "أريد أن",
+    "Book a venue": "أحجز قاعة",
+    "List my venue": "أعرض قاعتي",
+    "Venue owner accounts are reviewed by our team before you can sign in.": "تتم مراجعة حسابات أصحاب القاعات من فريقنا قبل أن تتمكن من تسجيل الدخول.",
+    "Choose how you will use Convene.": "اختر طريقة استخدامك لـ Convene.",
+    "Your venue owner account was created and is waiting for admin approval. You can sign in once it is approved.": "تم إنشاء حساب صاحب القاعة وهو بانتظار موافقة الإدارة. يمكنك تسجيل الدخول بعد الموافقة.",
+    "Your venue owner account is waiting for admin approval. You can sign in once it is approved.": "حساب صاحب القاعة بانتظار موافقة الإدارة. يمكنك تسجيل الدخول بعد الموافقة.",
+    ":count venue owner is waiting for approval.|:count venue owners are waiting for approval.": "صاحب قاعة واحد بانتظار الموافقة.|:count من أصحاب القاعات بانتظار الموافقة.",
+    "Review requests": "مراجعة الطلبات",
+    "Approve owner": "الموافقة على صاحب القاعة",
+    "Owner account approved. They can now sign in.": "تمت الموافقة على حساب صاحب القاعة. يمكنه الآن تسجيل الدخول.",
+    "Owner request rejected. The account stays suspended.": "تم رفض طلب صاحب القاعة. سيبقى الحساب موقوفًا."
 }
