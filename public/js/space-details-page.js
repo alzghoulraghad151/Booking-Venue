@@ -225,7 +225,7 @@
         submit.disabled = !(hasType && hasLayout) || mismatch !== '';
 
         if (status) {
-            status.textContent = !hasType
+            status.textContent = eventType?.disabled ? '' : !hasType
                 ? window.conveneTranslate('Select an event type to continue.')
                 : !hasLayout
                     ? (layoutOptions.some((o) => !radioOf(o).disabled)

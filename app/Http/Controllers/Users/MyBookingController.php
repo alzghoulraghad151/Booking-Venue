@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Models\BookingDetail;
 use App\Services\StripeBookingCheckout;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -29,24 +30,62 @@ class MyBookingController extends Controller
             $checkoutPending = $sessionId !== null;
         }
 
-        // The ledger filters on the client, so it needs every booking of this customer at once.
-        $bookings = Booking::query()
-            ->where('customer_id', $request->user()->getKey())
-            ->withExists(['payments as has_paid_payment' => fn ($payments) => $payments->where('status', 'paid')])
-            ->with([
-                'venue',
-                'review',
-                'details' => fn ($details) => $details->orderBy('start_at')->orderBy('id'),
-                'details.space',
-                'details.spaceLayout',
-                'details.eventType',
-                'details.package',
-            ])
-            ->latest()
-            ->orderByDesc('id')
-            ->get();
+        $status = $request->query('status');
+        $status = in_array($status, ['pending', 'confirmed', 'completed', 'cancelled'], true) ? $status : 'all';
+        $sort = $request->query('sort');
+        $sort = in_array($sort, ['newest', 'oldest', 'event_date'], true) ? $sort : 'newest';
+        $owned = Booking::query()->where('customer_id', $request->user()->getKey());
+        $paidPayment = fn ($payments) => $payments->where('status', 'paid');
+        $eventDate = BookingDetail::query()->selectRaw('MIN(start_at)')
+            ->whereColumn('booking_id', 'bookings.id');
+        $detailsInOrder = fn ($details) => $details->orderBy('start_at')->orderBy('id');
 
-        return view('users.bookings.ledger-navy', compact('bookings', 'checkoutPending'));
+        $statusCounts = (clone $owned)->selectRaw('status, COUNT(*) as total')->groupBy('status')->pluck('total', 'status');
+        $counts = [
+            'all' => $statusCounts->sum(),
+            'pending' => $statusCounts->get('pending', 0),
+            'confirmed' => $statusCounts->get('confirmed', 0),
+            'completed' => $statusCounts->get('completed', 0),
+            'cancelled' => $statusCounts->get('cancelled', 0) + $statusCounts->get('rejected', 0),
+        ];
+        $upcoming = (clone $owned)->whereNotIn('status', ['cancelled', 'rejected'])
+            ->where($eventDate, '>', now())->count();
+        $spent = (float) BookingDetail::query()->whereIn('booking_id', (clone $owned)
+            ->whereHas('payments', $paidPayment)->select('id'))->sum('total_price');
+
+        $query = (clone $owned)->withExists(['payments as has_paid_payment' => $paidPayment])->with([
+            'venue', 'review', 'details' => $detailsInOrder,
+            'details.space', 'details.spaceLayout', 'details.eventType', 'details.package',
+        ]);
+        if ($status === 'cancelled') {
+            $query->whereIn('status', ['cancelled', 'rejected']);
+        } elseif ($status !== 'all') {
+            $query->where('status', $status);
+        }
+
+        if ($sort === 'event_date') {
+            $query->orderByRaw('COALESCE(('.$eventDate->toSql().'), bookings.created_at) DESC', $eventDate->getBindings());
+        }
+        $direction = $sort === 'oldest' ? 'asc' : 'desc';
+        $bookings = $query->orderBy('created_at', $direction)->orderBy('id', $direction)
+            ->paginate(6)->appends(['status' => $status, 'sort' => $sort]);
+        if ($bookings->currentPage() > $bookings->lastPage()) {
+            return redirect()->to($bookings->url($bookings->lastPage()));
+        }
+
+        $waitingCount = 0;
+        $waitingBooking = null;
+        if (in_array($status, ['all', 'completed'], true)) {
+            $waiting = (clone $owned)->where('status', 'completed')->whereHas('payments', $paidPayment)->doesntHave('review');
+            $waitingCount = (clone $waiting)->count();
+            $waitingBooking = $waiting->with(['venue', 'review', 'details' => $detailsInOrder, 'details.space'])
+                ->orderByRaw('COALESCE(('.$eventDate->toSql().'), bookings.created_at) DESC', $eventDate->getBindings())
+                ->latest()->orderByDesc('id')->first();
+        }
+
+        return view('users.bookings.ledger-navy', compact(
+            'bookings', 'status', 'sort', 'counts', 'upcoming', 'spent', 'waitingCount', 'waitingBooking', 'checkoutPending',
+        ));
     }
 
     /**

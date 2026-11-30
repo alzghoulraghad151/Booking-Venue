@@ -2,16 +2,15 @@
 
 @section('title', __('My bookings'))
 
-{{-- "Ledger with a spine": every booking is one hairline row on a vertical spine, newest date first.
-     A click on a row opens its details in a dialog. Filtering runs on the client
-     (convene-bookings-ledger.js). Icons come from Lucide. --}}
-
 @php
     $tz = 'Asia/Amman';
     $stripeReady = str_starts_with((string) config('services.stripe.secret'), 'sk_test_')
         && filled(config('services.stripe.webhook_secret'));
 
-    $rows = $bookings->map(function ($booking) use ($tz) {
+    $spaceNames = fn ($booking) => $booking->details->map(fn ($detail) => $detail->space?->name)
+        ->filter()->unique()->join(', ') ?: __('Space unavailable');
+
+    $rows = $bookings->getCollection()->map(function ($booking) use ($tz, $spaceNames) {
         $details = $booking->details;
         $first = $details->first();
         $start = $first?->start_at?->copy()->timezone($tz);
@@ -27,7 +26,7 @@
             'start' => $start,
             'end' => $end,
             'space' => $first?->space,
-            'spaceNames' => $details->map(fn ($d) => $d->space?->name)->filter()->unique()->join(', ') ?: 'Space unavailable',
+            'spaceNames' => $spaceNames($booking),
             'venue' => $booking->venue,
             'guests' => $first?->guests,
             'eventType' => $first?->eventType?->name,
@@ -39,39 +38,27 @@
         ];
     });
 
-    // One continuous list: newest booking date first.
-    $rows = $rows->sortByDesc(fn ($r) => $r->start?->timestamp ?? $r->booking->created_at->timestamp)->values();
-
-    $counts = [
-        'all' => $rows->count(),
-        'pending' => $rows->where('group', 'pending')->count(),
-        'confirmed' => $rows->where('group', 'confirmed')->count(),
-        'completed' => $rows->where('group', 'completed')->count(),
-        'cancelled' => $rows->where('group', 'cancelled')->count(),
-    ];
-    $spent = $rows->where('paid', true)->sum('total');
     $money = fn (float $v) => number_format($v, 2);
-
-    // Reviews: completed + paid bookings of this customer. Newest first, so the bar starts with the latest one.
     $scoreWords = array_map(fn ($label) => __($label), [1 => 'Poor', 2 => 'Fair', 3 => 'Good', 4 => 'Very good', 5 => 'Excellent']);
-    $reviewable = $rows->filter(fn ($r) => $r->status === 'completed' && $r->paid);
-    $waiting = $reviewable->filter(fn ($r) => ! $r->review)->values();
-    $reviewData = $reviewable->mapWithKeys(fn ($r) => [$r->booking->id => [
-        'space' => $r->spaceNames,
-        'venue' => $r->venue?->name,
-        'city' => $r->venue?->address ? __($r->venue->address) : null,
-        'date' => $r->start?->locale(app()->getLocale())->translatedFormat('j M Y'),
-        'storeUrl' => route('my-bookings.reviews.store', $r->booking),
-        'deleteUrl' => route('my-bookings.reviews.destroy', $r->booking),
-        'review' => $r->review ? [
-            'rating' => (int) $r->review->rating,
-            'comment' => (string) $r->review->comment,
-            'published' => $r->review->created_at?->timezone($tz)->locale(app()->getLocale())->translatedFormat('j F Y'),
+    $reviewable = $bookings->getCollection()->filter(fn ($booking) => $booking->status === 'completed' && $booking->has_paid_payment)
+        ->keyBy('id')->union($waitingBooking ? [$waitingBooking->id => $waitingBooking] : []);
+    $reviewData = $reviewable->mapWithKeys(fn ($booking) => [$booking->id => [
+        'space' => $spaceNames($booking),
+        'venue' => $booking->venue?->name,
+        'city' => $booking->venue?->address ? __($booking->venue->address) : null,
+        'date' => $booking->details->first()?->start_at?->copy()->timezone($tz)->locale(app()->getLocale())->translatedFormat('j M Y'),
+        'storeUrl' => route('my-bookings.reviews.store', $booking),
+        'deleteUrl' => route('my-bookings.reviews.destroy', $booking),
+        'review' => $booking->review ? [
+            'rating' => (int) $booking->review->rating,
+            'comment' => (string) $booking->review->comment,
+            'published' => $booking->review->created_at?->timezone($tz)->locale(app()->getLocale())->translatedFormat('j F Y'),
         ] : null,
     ]]);
 @endphp
 
 @push('styles')
+    <link rel="stylesheet" href="{{ asset('css/convene-pagination.css') }}">
     <link rel="stylesheet" href="{{ asset('css/convene-bookings-ledger.css') }}?v={{ @filemtime(public_path('css/convene-bookings-ledger.css')) }}">
     <link rel="stylesheet" href="{{ asset('css/convene-bookings-reviews.css') }}?v={{ @filemtime(public_path('css/convene-bookings-reviews.css')) }}">
 @endpush
@@ -82,22 +69,34 @@
         <div class="nbl-wrap nbl-band__inner">
             <h1>{{ __('My bookings') }}</h1>
             <dl class="nbl-stats">
-                <div><dt>{{ __('Upcoming bookings') }}</dt><dd>{{ $rows->where('upcoming', true)->count() }}</dd></div>
+                <div><dt>{{ __('Upcoming bookings') }}</dt><dd>{{ $upcoming }}</dd></div>
                 <div><dt>{{ __('Completed') }}</dt><dd>{{ $counts['completed'] }}</dd></div>
                 <div><dt>{{ __('Total spent') }}</dt><dd><span class="nbl-num">{{ $money($spent) }}</span> <small>{{ __('JOD') }}</small></dd></div>
             </dl>
         </div>
     </header>
 
-    <nav class="nbl-tabs" aria-label="{{ __('Filter bookings') }}">
-        <div class="nbl-wrap nbl-tabs__inner" role="tablist">
-            @foreach (['all' => 'All', 'pending' => 'Pending', 'confirmed' => 'Confirmed', 'completed' => 'Completed', 'cancelled' => 'Cancelled'] as $key => $label)
-                <button type="button" class="nbl-tab" role="tab" data-filter="{{ $key }}" aria-selected="{{ $key === 'all' ? 'true' : 'false' }}">
-                    {{ __($label) }} <span class="nbl-tab__count" data-count="{{ $key }}">{{ $counts[$key] }}</span>
-                </button>
-            @endforeach
+    <div class="nbl-tabs">
+        <div class="nbl-wrap nbl-tabs__inner">
+            <nav class="nbl-filters" aria-label="{{ __('Filter bookings') }}">
+                @foreach (['all' => 'All', 'pending' => 'Pending', 'confirmed' => 'Confirmed', 'completed' => 'Completed', 'cancelled' => 'Cancelled'] as $key => $label)
+                    <a class="nbl-tab" href="{{ route('my-bookings.index', ['status' => $key, 'sort' => $sort]) }}" @if ($key === $status) aria-current="page" @endif>
+                        {{ __($label) }} <span class="nbl-tab__count">{{ $counts[$key] }}</span>
+                    </a>
+                @endforeach
+            </nav>
+            <form class="nbl-sort" method="GET" action="{{ route('my-bookings.index') }}">
+                <input type="hidden" name="status" value="{{ $status }}">
+                <label for="booking-sort">{{ __('Sort by') }}</label>
+                <select id="booking-sort" name="sort">
+                    @foreach (['newest' => 'Newest added', 'oldest' => 'Oldest added', 'event_date' => 'Event date (latest first)'] as $key => $label)
+                        <option value="{{ $key }}" @selected($key === $sort)>{{ __($label) }}</option>
+                    @endforeach
+                </select>
+                <button class="nbl-tab" type="submit">{{ __('Apply') }}</button>
+            </form>
         </div>
-    </nav>
+    </div>
 
     <div class="nbl-wrap">
         @if (session('success'))
@@ -116,13 +115,13 @@
         @endif
     </div>
 
-    @if ($waiting->isNotEmpty())
+    @if ($waitingBooking)
         <section class="nbr-bar" data-review-bar aria-label="{{ __('Events waiting for your review') }}" hidden>
             <div class="nbl-wrap nbr-bar__inner">
                 <button type="button" class="nbr-bar__text" data-review-bar-open>
                     <span class="nbr-bar__icon" aria-hidden="true"><i data-lucide="star"></i></span>
                     <span>
-                        <b data-review-bar-title>{{ __($waiting->count() === 1 ? ':count event is waiting for your review' : ':count events are waiting for your review', ['count' => $waiting->count()]) }}</b>
+                        <b data-review-bar-title>{{ __($waitingCount === 1 ? ':count event is waiting for your review' : ':count events are waiting for your review', ['count' => $waitingCount]) }}</b>
                         <small data-review-bar-sub></small>
                     </span>
                 </button>
@@ -148,7 +147,7 @@
                     $place = collect([$row->venue?->name, $row->venue?->address ? __($row->venue->address) : null])->filter()->join(app()->isLocale('ar') ? '، ' : ', ');
                     $dateLabel = $row->start?->locale(app()->getLocale())->translatedFormat('l j F Y') ?? __('Date to be set');
                 @endphp
-                <article class="nbl-row nbl-row--{{ $row->group }}" data-group="{{ $row->group }}" data-details="details-{{ $b->id }}"
+                <article class="nbl-row nbl-row--{{ $row->group }}" data-details="details-{{ $b->id }}"
                          tabindex="0" aria-haspopup="dialog" aria-label="{{ $row->spaceNames }}, {{ $dateLabel }}, {{ __(ucfirst($row->status)) }}. {{ __('Open details') }}">
                     <div class="nbl-date" aria-hidden="true">
                         @if ($row->start)
@@ -244,12 +243,17 @@
                 </article>
             @endforeach
 
-            <p class="nbl-empty" data-empty @if ($rows->isNotEmpty()) hidden @endif>
-                <span class="nbl-node" aria-hidden="true"></span>
-                <i data-lucide="calendar-x"></i>
-                <span data-empty-text>{{ __('No bookings here yet.') }}</span>
-                <a href="{{ route('spaces.search') }}">{{ __('Browse spaces') }} <i data-lucide="arrow-right"></i></a>
-            </p>
+            @if ($rows->isEmpty())
+                <p class="nbl-empty">
+                    <span class="nbl-node" aria-hidden="true"></span>
+                    <i data-lucide="calendar-x"></i>
+                    <span>{{ __('No bookings here yet.') }}</span>
+                    <a href="{{ route('spaces.search') }}">{{ __('Browse spaces') }} <i data-lucide="arrow-right"></i></a>
+                </p>
+            @endif
+        </div>
+        <div class="nbl-wrap">
+            @include('partials.site.pagination', ['paginator' => $bookings, 'label' => __('Booking pages')])
         </div>
     </section>
 
@@ -320,7 +324,7 @@
     @php
         $reviewPanelData = [
             'reviews' => $reviewData,
-            'waiting' => $waiting->map(fn ($row) => $row->booking->id)->values(),
+            'waiting' => $waitingBooking ? [$waitingBooking->id] : [],
             'words' => array_map(fn ($word) => __($word), $scoreWords),
         ];
     @endphp

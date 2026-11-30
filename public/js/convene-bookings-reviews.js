@@ -176,12 +176,8 @@
         showToast("We'll remind you next time");
     });
 
-    // Shown on the All and Completed filters only.
-    const tabs = [...root.querySelectorAll('[data-filter]')];
     function update() {
-        const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true')?.dataset.filter || 'all';
-        bar.hidden = later || !item || !['all', 'completed'].includes(active);
+        bar.hidden = later || !item;
     }
-    tabs.forEach((t) => t.addEventListener('click', () => setTimeout(update, 0)));
     update();
 })();
