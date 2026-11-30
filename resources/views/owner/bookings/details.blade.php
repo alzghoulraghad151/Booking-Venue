@@ -19,7 +19,7 @@
         };
         $payoutLabel = match ($totals['payout']) {
             'released' => 'Transferred to you',
-            'held' => 'Held until the event is completed',
+            'held' => $booking->status === 'completed' ? 'Awaiting transfer' : 'Held until the event is completed',
             default => $booking->status === 'rejected' ? 'Not applicable' : 'Not paid yet',
         };
     @endphp
